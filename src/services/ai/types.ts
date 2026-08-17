@@ -1,0 +1,43 @@
+import type { ScreenshotAnalysis } from '@/types';
+
+export interface AnalysisContext {
+  /** Platform asset id — lets a deterministic mock stay stable per screenshot. */
+  assetId?: string;
+  width?: number;
+  height?: number;
+  /** Epoch ms the screenshot was captured; used to resolve relative dates. */
+  capturedAt?: number;
+  fileName?: string | null;
+  /** Already-compressed image bytes, so the pipeline only prepares them once. */
+  base64?: string;
+  mimeType?: string;
+}
+
+/**
+ * The only way anything in Recall talks to an image model.
+ *
+ * React components never call this — the processing queue does, so analysis
+ * survives navigation, backgrounding and app restarts.
+ */
+export interface ScreenshotAIService {
+  readonly name: 'mock' | 'vision';
+  /** `true` when the service is configured and reachable enough to try. */
+  isConfigured(): boolean;
+  analyze(screenshotUri: string, context?: AnalysisContext): Promise<ScreenshotAnalysis>;
+}
+
+/** Thrown for failures worth retrying later (offline, 5xx, rate limits). */
+export class TransientAIError extends Error {
+  constructor(message: string, readonly retryAfterMs?: number) {
+    super(message);
+    this.name = 'TransientAIError';
+  }
+}
+
+/** Thrown when retrying cannot help (bad image, refusal, malformed config). */
+export class PermanentAIError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'PermanentAIError';
+  }
+}

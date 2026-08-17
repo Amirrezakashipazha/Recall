@@ -1,0 +1,67 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Tabs } from 'expo-router';
+import { Platform, type ColorValue } from 'react-native';
+
+import { useTheme } from '@/hooks/use-theme';
+import { useLibraryStore } from '@/store/libraryStore';
+
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
+/**
+ * Recall's bottom navigation.
+ *
+ * There is deliberately no "Add" tab: adding a screenshot is not something the
+ * user does in this app.
+ */
+export default function TabsLayout() {
+  const theme = useTheme();
+  const attentionCount = useLibraryStore((state) => state.attention.length);
+
+  const icon =
+    (name: IconName, filled: IconName) =>
+    ({ color, focused, size }: { color: ColorValue; focused: boolean; size: number }) => (
+      <Ionicons name={focused ? filled : name} size={size} color={color} />
+    );
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: theme.text,
+        tabBarInactiveTintColor: theme.textTertiary,
+        tabBarStyle: {
+          backgroundColor: theme.background,
+          borderTopColor: theme.hairline,
+          borderTopWidth: Platform.OS === 'ios' ? 0.5 : 1,
+          elevation: 0,
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '500' },
+        tabBarBadgeStyle: { backgroundColor: theme.accent, fontSize: 11 },
+      }}>
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Home', tabBarIcon: icon('home-outline', 'home') }}
+      />
+      <Tabs.Screen
+        name="library"
+        options={{ title: 'Library', tabBarIcon: icon('albums-outline', 'albums') }}
+      />
+      <Tabs.Screen
+        name="inbox"
+        options={{
+          title: 'Inbox',
+          tabBarIcon: icon('file-tray-outline', 'file-tray'),
+          tabBarBadge: attentionCount > 0 ? attentionCount : undefined,
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{ title: 'Search', tabBarIcon: icon('search-outline', 'search') }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{ title: 'Settings', tabBarIcon: icon('options-outline', 'options') }}
+      />
+    </Tabs>
+  );
+}

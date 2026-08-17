@@ -1,56 +1,228 @@
-# Welcome to your Expo app 👋
+# Recall
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Take the screenshot. Recall handles the rest.**
 
-## Get started
+Recall is a zero-input screenshot intelligence app. You never open it to add
+something. You take a screenshot the way you already do, and Recall discovers it,
+understands it, works out why you probably took it, files it, and — only when it
+genuinely matters — tells you.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+User takes a normal screenshot
+        ↓
+Recall discovers it            (native MediaStore / PhotoKit observer)
+        ↓
+Privacy pre-check              (on device, before anything is uploaded)
+        ↓
+AI analyses it                 (mock by default, real vision model when configured)
+        ↓
+Categorised + intent inferred
+        ↓
+Saved locally, synced later
+        ↓
+Suggested action, and a notification only if it's time-sensitive
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+There is no "Add screenshot" button, no picker, no share sheet. Those are
+fallbacks this project deliberately does not ship.
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Requirements
 
-## Learn more
+Recall depends on a native module, so **Expo Go will not run it**. You need a
+development build.
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node 20+
+- Android: JDK 17 and the Android SDK
+- iOS: macOS with Xcode 15+
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Getting started
 
-## Join the community
+```bash
+npm install
 
-Join our community of developers creating universal apps.
+# Build and install a development client, then start Metro against it
+npx expo run:android
+npx expo run:ios
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+After the first build, `npm start` is enough for day-to-day work — it starts
+Metro with `--dev-client`.
+
+On a fresh checkout there is nothing to configure: the analyzer defaults to a
+**mock** that never touches the network, so the end-to-end flow can be
+demonstrated immediately.
+
+### Proving the zero-input flow
+
+1. Launch Recall and complete onboarding, granting **full** photo access.
+2. Leave the app — go to the home screen, a browser, anywhere.
+3. Take a screenshot the normal way.
+4. Re-open Recall.
+
+The screenshot is already on Home under *Recently organised*, with a title, a
+category and — where it applies — a suggested action. You never picked it.
+
+On Android it is usually already there before you re-open the app, because the
+`ContentObserver` fires while Recall is still alive. On iOS the discovery
+happens the moment the app becomes active again — see *iOS reality check* below.
+
+---
+
+## Architecture
+
+```
+modules/screenshot-monitor/     Expo native module — the only native code
+  src/                          TypeScript API
+  android/ …/*.kt               MediaStore + ContentObserver detector
+  ios/*.swift                   PhotoKit detector
+
+src/
+  app/                          Expo Router routes
+    (tabs)/                     Home · Library · Inbox · Search · Settings
+    screenshot/[id].tsx         Detail
+    collection/[category].tsx   Smart collection
+    onboarding/                 5-step first run
+  components/                   UI, all styled with NativeWind
+  services/
+    ai/                         Analyzer abstraction: mock + vision
+    database/                   SQLite schema and repositories
+    screenshots/                Permissions, monitor, queue, pipeline
+    privacy/                    On-device sensitive-content scanner
+    notifications/              What is worth interrupting for
+    sync/                       Optional Supabase mirror
+  store/                        Zustand: settings + library read model
+  types/                        Domain types
+
+supabase/
+  functions/analyze-screenshot/ The only place a model API key exists
+  migrations/                   Table + row-level security
+```
+
+### The native module
+
+`modules/screenshot-monitor` exposes one small API:
+
+```ts
+ScreenshotMonitor.addListener('onScreenshotDetected', (asset) => queue.enqueue(asset));
+await ScreenshotMonitor.getRecentUnprocessedScreenshots(40); // catch-up
+await ScreenshotMonitor.markProcessed(asset.id);
+```
+
+**Android** watches `MediaStore.Images` with a `ContentObserver` and classifies
+new images conservatively — a plain photo must never be mistaken for a
+screenshot. The signals, strongest first: the system `RELATIVE_PATH`, a
+screenshot album name (including localised ones like `스크린샷` and
+`Capturas de pantalla`), the file name, and finally an exactly screen-sized PNG
+outside the camera folder. A `SharedPreferences` ledger records the last
+processed MediaStore id and timestamp, so a catch-up scan can replay everything
+missed while the process was dead.
+
+**iOS** identifies screenshots by PhotoKit's own `photoScreenshot` media
+subtype — never by file name — via the system Screenshots smart album, with the
+subtype flag as a fallback. Processed asset identifiers live in `UserDefaults`.
+
+### iOS reality check
+
+iOS does not let a React Native app stay alive in the background, and Recall
+does not pretend otherwise. Instead it takes every execution window iOS actually
+offers: the screenshot notification while the app is running, PhotoKit change
+callbacks, a catch-up sweep on every foreground, and a registered background
+task the system runs when it feels like it.
+
+The product promise still holds — **the user never selects a screenshot** — but
+on iOS the analysis may land when the app is next opened rather than instantly.
+
+### The processing queue
+
+The queue is persisted in SQLite, not held in memory, because Android kills the
+app routinely and iOS suspends it without warning. A screenshot that was
+mid-analysis when that happened is still queued on the next launch. Failures
+back off (30s → 2m → 8m → 32m) and jobs stranded in `processing` by a process
+kill are automatically requeued.
+
+Nothing is ever lost to a bad network: the screenshot is recorded locally first,
+and analysis is a separate, retryable step.
+
+### Duplicate protection
+
+Two layers. The platform asset id stops the same screenshot being re-detected;
+a SHA-256 of the compressed image stops the same picture being analysed twice
+under a new id.
+
+---
+
+## Connecting the real analyzer
+
+The mock analyzer is the default. To use a real vision model:
+
+```bash
+supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+supabase functions deploy analyze-screenshot
+```
+
+Then set the endpoint in `.env` (see `.env.example`):
+
+```
+EXPO_PUBLIC_RECALL_ANALYSIS_URL=https://<project>.functions.supabase.co/analyze-screenshot
+```
+
+**The model key never goes in the app.** Every `EXPO_PUBLIC_*` value is embedded
+in the bundle and readable by anyone who unzips the APK, so the model call
+happens in the edge function. The client sends a downscaled JPEG and gets
+schema-validated JSON back; the response is normalised again on device so a
+malformed analysis can never reach the database.
+
+Optional metadata backup:
+
+```
+EXPO_PUBLIC_SUPABASE_URL=...
+EXPO_PUBLIC_SUPABASE_ANON_KEY=...
+```
+
+Sync is one-directional and strictly optional — the local database is the source
+of truth, and only derived text and analysis are mirrored. **Screenshot images
+are never uploaded to Supabase.**
+
+---
+
+## Privacy
+
+Before anything leaves the device, every screenshot goes through
+`services/privacy/privacyScanner.ts`, which looks for passwords, one-time codes,
+recovery phrases, card and bank details, identity documents and medical records.
+Anything it flags is stored locally, marked *Kept private*, and never sent for
+analysis — its thumbnail is not even rendered.
+
+**Known limitation, stated plainly:** the shipped scanner is a heuristic that can
+only read file and album names, because there is no on-device text recognition
+in this build. It therefore reports `unknown` rather than `safe` for screenshots
+it cannot actually inspect, and it will miss a password that only exists in
+pixels. The `LocalTextExtractor` interface in the same file is the seam for a
+real fix — an ML Kit (Android) / Vision framework (iOS) native module. Until
+that lands, treat sensitive-content protection as partial, not a guarantee.
+
+---
+
+## Notifications
+
+Recall interrupts rarely: at most a handful a day, never twice within 20
+minutes, and only for things that are time-bound. "Saved Sony WH-1000XM6 to
+Shopping" is not worth a notification; "Flight tomorrow at 8:35 AM" is.
+
+---
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Metro against a development client |
+| `npm run android` / `npm run ios` | Build and install the dev client |
+| `npm run prebuild` | Regenerate native projects from config |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | Expo lint |
+| `eas build --profile development` | Cloud dev-client build |
+
+`android/` and `ios/` are generated and git-ignored — configuration lives in
+`app.json` and the module folder.

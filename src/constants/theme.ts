@@ -1,65 +1,78 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
+/**
+ * Recall's palette is deliberately narrow: two neutral surfaces, three text
+ * weights, one hairline and a single accent. Categories are told apart by
+ * typography and position, never by colour.
+ *
+ * These values mirror `tailwind.config.js` — the tokens here are for the places
+ * React Native needs a real colour (navigation themes, status bar, native
+ * pickers) rather than a class name.
+ */
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#FFFFFF',
+    sunken: '#F6F6F7',
+    raised: '#FFFFFF',
+    hairline: '#E7E7EA',
+    text: '#0B0B0F',
+    textSecondary: '#71717A',
+    textTertiary: '#A1A1AA',
+    accent: '#0A84FF',
+    live: '#16A34A',
+    warn: '#D97706',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    background: '#09090B',
+    sunken: '#0D0D10',
+    raised: '#141418',
+    hairline: '#212126',
+    text: '#FAFAFA',
+    textSecondary: '#A1A1AA',
+    textTertiary: '#71717A',
+    accent: '#409CFF',
+    live: '#22C55E',
+    warn: '#F59E0B',
   },
-} as const;
+};
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeName = keyof typeof Colors;
+export type ThemeColors = (typeof Colors)['light'];
 
 export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
+  ios: { sans: 'system-ui', rounded: 'ui-rounded', mono: 'ui-monospace' },
+  default: { sans: 'normal', rounded: 'normal', mono: 'monospace' },
+  web: { sans: 'var(--font-display)', rounded: 'var(--font-rounded)', mono: 'var(--font-mono)' },
 });
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+/** Human labels for the smart collections. */
+export const CategoryLabels: Record<string, string> = {
+  shopping: 'Shopping',
+  places: 'Places',
+  food: 'Food',
+  events: 'Events',
+  travel: 'Travel',
+  messages: 'Messages',
+  tasks: 'Tasks',
+  ideas: 'Ideas',
+  reading: 'Read Later',
+  entertainment: 'Watch',
+  receipts: 'Receipts',
+  other: 'Everything else',
+};
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+/** Order collections appear in on Home and Library. */
+export const CollectionOrder = [
+  'shopping',
+  'places',
+  'events',
+  'reading',
+  'messages',
+  'ideas',
+  'travel',
+  'food',
+  'tasks',
+  'entertainment',
+  'receipts',
+  'other',
+] as const;

@@ -1,0 +1,208 @@
+import * as Crypto from 'expo-crypto';
+
+import { jobRepository, screenshotRepository } from '@/services/database';
+import { log } from '@/services/logger';
+import { currentSettings, isPaused } from '@/store/settingsStore';
+import type { ScreenshotAsset, ScreenshotJobStatus } from '@/types';
+
+import { isRetryable, processJob, retryDelayMs } from './processingPipeline';
+
+const MAX_RETRIES = 4;
+/** A job stuck in `processing` this long was orphaned by a process kill. */
+const STALE_PROCESSING_MS = 5 * 60_000;
+
+export type QueueEvent =
+  | { type: 'enqueued'; assetId: string }
+  | { type: 'progress'; assetId: string }
+  | { type: 'settled'; assetId: string }
+  | { type: 'idle' };
+
+type Listener = (event: QueueEvent) => void;
+
+/**
+ * Durable, single-consumer processing queue.
+ *
+ * Persisted rather than in-memory: on Android the app is killed routinely, and
+ * on iOS it is suspended without warning. A screenshot that was mid-analysis
+ * when that happened must still be waiting when Recall comes back.
+ */
+class ScreenshotQueue {
+  private listeners = new Set<Listener>();
+  private draining: Promise<void> | null = null;
+  private wakeRequested = false;
+
+  subscribe(listener: Listener): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  /**
+   * Records a detected screenshot and schedules its analysis.
+   * Safe to call repeatedly for the same asset — the second call is a no-op.
+   */
+  async enqueue(asset: ScreenshotAsset): Promise<boolean> {
+    const now = Date.now();
+
+    const { record, created } = await screenshotRepository.insertIfAbsent({
+      id: Crypto.randomUUID(),
+      assetId: asset.id,
+      uri: asset.uri,
+      localUri: asset.localUri ?? null,
+      fileName: asset.fileName ?? null,
+      width: asset.width ?? null,
+      height: asset.height ?? null,
+      byteSize: asset.byteSize ?? null,
+      createdAt: asset.createdAt,
+      detectedAt: now,
+    });
+
+    if (!created && record.status !== 'failed') {
+      return false;
+    }
+
+    const { created: jobCreated } = await jobRepository.enqueue({
+      id: Crypto.randomUUID(),
+      assetId: asset.id,
+      uri: asset.uri,
+      localUri: asset.localUri ?? null,
+      createdAt: asset.createdAt,
+    });
+
+    if (jobCreated) {
+      log.info('queue', `enqueued ${asset.id} (${asset.detectionSource})`);
+      this.emit({ type: 'enqueued', assetId: asset.id });
+    }
+
+    void this.drain();
+    return jobCreated;
+  }
+
+  async enqueueMany(assets: ScreenshotAsset[]): Promise<number> {
+    let added = 0;
+    for (const asset of assets) {
+      if (await this.enqueue(asset)) added++;
+    }
+    return added;
+  }
+
+  /**
+   * Works the queue until it is empty. Concurrent callers join the run in
+   * progress instead of starting a second consumer.
+   */
+  drain(): Promise<void> {
+    if (this.draining) {
+      this.wakeRequested = true;
+      return this.draining;
+    }
+
+    this.draining = this.run().finally(() => {
+      this.draining = null;
+      if (this.wakeRequested) {
+        this.wakeRequested = false;
+        void this.drain();
+      }
+    });
+
+    return this.draining;
+  }
+
+  async counts(): Promise<Record<ScreenshotJobStatus, number>> {
+    return jobRepository.countByStatus();
+  }
+
+  /** Puts every failed job back in line — used by "Retry failed" in Settings. */
+  async retryFailed(): Promise<number> {
+    const failed = await jobRepository.listFailed(100);
+    for (const job of failed) {
+      await jobRepository.update(job.id, {
+        status: 'pending',
+        retries: 0,
+        nextAttemptAt: 0,
+        lastError: null,
+      });
+      const record = await screenshotRepository.findByAssetId(job.assetId);
+      if (record) await screenshotRepository.update(record.id, { status: 'pending' });
+    }
+    if (failed.length) void this.drain();
+    return failed.length;
+  }
+
+  private async run(): Promise<void> {
+    if (isPaused() || !currentSettings().automaticDetection) {
+      log.debug('queue', 'skipping drain — Recall is paused');
+      return;
+    }
+
+    await jobRepository.requeueStale(Date.now() - STALE_PROCESSING_MS);
+
+    for (;;) {
+      const job = await jobRepository.claimNext(Date.now());
+      if (!job) break;
+
+      try {
+        const outcome = await processJob(job);
+
+        await jobRepository.update(job.id, { status: 'completed', lastError: null });
+        this.emit({ type: 'settled', assetId: job.assetId });
+
+        if (outcome.kind === 'duplicate') {
+          log.debug('queue', `${job.assetId} deduplicated`);
+        }
+      } catch (error) {
+        await this.handleFailure(job.id, job.assetId, job.retries, error);
+      }
+
+      this.emit({ type: 'progress', assetId: job.assetId });
+    }
+
+    await jobRepository.purgeCompleted(Date.now() - 7 * 86_400_000);
+    this.emit({ type: 'idle' });
+  }
+
+  private async handleFailure(
+    jobId: string,
+    assetId: string,
+    retries: number,
+    error: unknown
+  ): Promise<void> {
+    const message = error instanceof Error ? error.message : String(error);
+    const canRetry = isRetryable(error) && retries < MAX_RETRIES;
+
+    log.warn('queue', `${assetId} failed (attempt ${retries + 1}): ${message}`);
+
+    if (canRetry) {
+      await jobRepository.update(jobId, {
+        status: 'pending',
+        retries: retries + 1,
+        lastError: message,
+        nextAttemptAt: Date.now() + retryDelayMs(error, retries),
+      });
+      return;
+    }
+
+    await jobRepository.update(jobId, {
+      status: 'failed',
+      retries: retries + 1,
+      lastError: message,
+    });
+
+    const record = await screenshotRepository.findByAssetId(assetId);
+    if (record) {
+      // The screenshot itself is never lost — only its analysis failed.
+      await screenshotRepository.update(record.id, { status: 'failed' });
+    }
+    this.emit({ type: 'settled', assetId });
+  }
+
+  private emit(event: QueueEvent): void {
+    this.listeners.forEach((listener) => {
+      try {
+        listener(event);
+      } catch (error) {
+        log.warn('queue', 'listener threw', error);
+      }
+    });
+  }
+}
+
+export const screenshotQueue = new ScreenshotQueue();

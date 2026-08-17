@@ -1,18 +1,95 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import '@/global.css';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, useSegments } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { Colors } from '@/constants/theme';
+import { useThemeName } from '@/hooks/use-theme';
+import { bootstrapRecall } from '@/services/bootstrap';
+import { log } from '@/services/logger';
+import { useSettingsStore } from '@/store/settingsStore';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function navigationTheme(scheme: 'light' | 'dark') {
+  const palette = Colors[scheme];
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      background: palette.background,
+      card: palette.background,
+      text: palette.text,
+      border: palette.hairline,
+      primary: palette.accent,
+    },
+  };
+}
+
+export default function RootLayout() {
+  const scheme = useThemeName();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    bootstrapRecall()
+      .catch((error) => log.error('bootstrap', 'failed to start Recall', error))
+      .finally(() => {
+        setReady(true);
+        void SplashScreen.hideAsync();
+      });
+  }, []);
+
+  useOnboardingGate(ready);
+
+  if (!ready) return null;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider value={navigationTheme(scheme)}>
+          <StatusBar style="auto" />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="onboarding/index" options={{ gestureEnabled: false }} />
+            <Stack.Screen
+              name="screenshot/[id]"
+              options={{ presentation: 'card', headerShown: false }}
+            />
+            <Stack.Screen name="collection/[category]" options={{ headerShown: false }} />
+          </Stack>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
+}
+
+/**
+ * Sends first-time users to onboarding, and keeps everyone else out of it.
+ *
+ * Recall cannot do anything at all until photo access is granted, so this is a
+ * gate rather than a suggestion.
+ */
+function useOnboardingGate(ready: boolean) {
+  const router = useRouter();
+  const segments = useSegments();
+  const hydrated = useSettingsStore((state) => state.hydrated);
+  const completed = useSettingsStore((state) => state.onboardingCompleted);
+
+  useEffect(() => {
+    if (!ready || !hydrated) return;
+
+    const inOnboarding = segments[0] === 'onboarding';
+
+    if (!completed && !inOnboarding) {
+      router.replace('/onboarding');
+    } else if (completed && inOnboarding) {
+      router.replace('/');
+    }
+  }, [completed, hydrated, ready, router, segments]);
 }

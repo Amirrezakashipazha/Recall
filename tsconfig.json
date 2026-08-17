@@ -8,6 +8,9 @@
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "@modules/*": [
+        "./modules/*"
       ]
     }
   },
@@ -15,6 +18,13 @@
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
+    "expo-env.d.ts",
+    "nativewind-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "supabase",
+    "modules/screenshot-monitor/ios",
+    "modules/screenshot-monitor/android"
   ]
 }
