@@ -40,15 +40,19 @@ development build.
 ## Getting started
 
 ```bash
-npm install
+pnpm install
 
 # Build and install a development client, then start Metro against it
 npx expo run:android
 npx expo run:ios
 ```
 
-After the first build, `npm start` is enough for day-to-day work — it starts
+After the first build, `pnpm start` is enough for day-to-day work — it starts
 Metro with `--dev-client`.
+
+> This project uses **pnpm**. `.npmrc` sets `node-linker=hoisted` because
+> Metro's resolver and Expo's autolinking walk `node_modules` directly and do
+> not follow pnpm's default symlinked store. Do not remove that line.
 
 On a fresh checkout there is nothing to configure: the analyzer defaults to a
 **mock** that never touches the network, so the end-to-end flow can be
@@ -217,12 +221,12 @@ Shopping" is not worth a notification; "Flight tomorrow at 8:35 AM" is.
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Metro against a development client |
-| `npm run android` / `npm run ios` | Build and install the dev client |
-| `npm run prebuild` | Regenerate native projects from config |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | Expo lint |
-| `eas build --profile development` | Cloud dev-client build |
+| `pnpm start` | Metro against a development client |
+| `pnpm android` / `pnpm ios` | Build and install the dev client |
+| `pnpm prebuild` | Regenerate native projects from config |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` | Expo lint |
+| `eas build --profile apk-arm64 --platform android` | Cloud release APK, arm64 only |
 
 `android/` and `ios/` are generated and git-ignored — configuration lives in
 `app.json` and the module folder.

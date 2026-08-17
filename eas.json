@@ -32,6 +32,15 @@
         "buildType": "apk"
       }
     },
+    "apk-arm64": {
+      "extends": "preview",
+      "android": {
+        "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=arm64-v8a"
+      },
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=4096"
+      }
+    },
     "production": {
       "channel": "production",
       "autoIncrement": true
