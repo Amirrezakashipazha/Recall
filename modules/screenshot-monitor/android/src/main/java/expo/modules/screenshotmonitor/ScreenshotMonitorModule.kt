@@ -70,7 +70,7 @@ class ScreenshotMonitorModule : Module() {
       registerObserver()
       isRunning = true
       emitStatus()
-      scope.launch { scanAndEmit() }
+      launchScan()
     }
 
     AsyncFunction("stop") {
@@ -104,7 +104,7 @@ class ScreenshotMonitorModule : Module() {
 
     OnActivityEntersForeground {
       if (isRunning) {
-        scope.launch { scanAndEmit() }
+        launchScan()
       }
     }
 
@@ -153,6 +153,15 @@ class ScreenshotMonitorModule : Module() {
       delay(DEBOUNCE_MS)
       scanAndEmit()
     }
+  }
+
+  /**
+   * Fire-and-forget rescan. Returns Unit so the calling `AsyncFunction` block
+   * infers a Unit return type — a trailing `Job` widens it to `Any?` and makes
+   * the early `return@AsyncFunction` above illegal.
+   */
+  private fun launchScan() {
+    scope.launch { scanAndEmit() }
   }
 
   private fun scanAndEmit() {

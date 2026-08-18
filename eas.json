@@ -15,7 +15,8 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_RECALL_FORCE_MOCK_AI": "true"
+        "EXPO_PUBLIC_RECALL_FORCE_MOCK_AI": "true",
+        "NPM_CONFIG_NODE_LINKER": "hoisted"
       }
     },
     "development-simulator": {
@@ -30,6 +31,9 @@
       "channel": "preview",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "NPM_CONFIG_NODE_LINKER": "hoisted"
       }
     },
     "apk-arm64": {
@@ -38,12 +42,16 @@
         "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=arm64-v8a"
       },
       "env": {
-        "NODE_OPTIONS": "--max-old-space-size=4096"
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "NPM_CONFIG_NODE_LINKER": "hoisted"
       }
     },
     "production": {
       "channel": "production",
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "NPM_CONFIG_NODE_LINKER": "hoisted"
+      }
     }
   },
   "submit": {
