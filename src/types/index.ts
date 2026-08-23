@@ -1,6 +1,7 @@
 import type { ScreenshotAsset, ScreenshotMonitorStatus } from '@modules/screenshot-monitor';
+import type { Language } from '@/localization/languages';
 
-export type { ScreenshotAsset, ScreenshotMonitorStatus };
+export type { ScreenshotAsset, ScreenshotMonitorStatus, Language };
 
 // ---------------------------------------------------------------- AI results
 
@@ -199,6 +200,7 @@ export interface RecallSettings {
   cloudSync: boolean;
   onboardingCompleted: boolean;
   pause: PauseState | null;
+  language: Language;
 }
 
 export interface CollectionSummary {

@@ -6,7 +6,8 @@ import { ScreenshotRow } from '@/components/screenshot-row';
 import { EmptyState, Screen, SectionHeader } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { CategoryLabels, CollectionOrder } from '@/constants/theme';
+import { CollectionOrder } from '@/constants/theme';
+import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
 import { useLibraryStore } from '@/store/libraryStore';
 import type { ScreenshotRecord } from '@/types';
@@ -14,6 +15,7 @@ import type { ScreenshotRecord } from '@/types';
 export default function SearchScreen() {
   const router = useRouter();
   const theme = useTheme();
+  const { t } = useTranslation();
 
   const search = useLibraryStore((state) => state.search);
   const counts = useLibraryStore((state) => state.countsByCategory);
@@ -44,12 +46,12 @@ export default function SearchScreen() {
   return (
     <Screen>
       <View className="px-5 pb-2 pt-4">
-        <Text variant="title">Search</Text>
+        <Text variant="title">{t('search.title')}</Text>
         <View className="mt-4 rounded-tile border border-hairline bg-paper-sunken px-4 dark:border-hairline-dark dark:bg-night-sunken">
           <TextInput
             value={term}
             onChangeText={setTerm}
-            placeholder="Prices, places, people, anything"
+            placeholder={t('search.placeholder')}
             placeholderTextColor={theme.textTertiary}
             autoCorrect={false}
             returnKeyType="search"
@@ -62,7 +64,7 @@ export default function SearchScreen() {
       {term.trim() ? (
         results.length ? (
           <>
-            <SectionHeader title={`${results.length} result${results.length === 1 ? '' : 's'}`} />
+            <SectionHeader title={t('search.resultCount', { count: results.length })} />
             {results.map((record) => (
               <ScreenshotRow
                 key={record.id}
@@ -73,20 +75,20 @@ export default function SearchScreen() {
           </>
         ) : (
           <EmptyState
-            title={searching ? 'Searching…' : 'No matches'}
-            body="Recall searches titles, summaries, tags and everything the analysis extracted."
+            title={searching ? t('search.searching') : t('search.noMatches')}
+            body={t('search.noMatchesBody')}
           />
         )
       ) : (
         <>
-          <SectionHeader title="Jump to" />
+          <SectionHeader title={t('search.jumpTo')} />
           <View className="flex-row flex-wrap gap-2 px-5">
             {suggestions.map((category) => (
               <Touchable
                 key={category}
                 onPress={() => router.push(`/collection/${category}`)}
                 className="rounded-pill border border-hairline px-4 py-2 dark:border-hairline-dark">
-                <Text variant="footnote">{CategoryLabels[category]}</Text>
+                <Text variant="footnote">{t(`categories.${category}`)}</Text>
               </Touchable>
             ))}
           </View>

@@ -9,7 +9,8 @@ import { StatusPill } from '@/components/status-pill';
 import { Button, Card, EmptyState, Screen, SectionHeader } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { CategoryLabels, CollectionOrder } from '@/constants/theme';
+import { CollectionOrder } from '@/constants/theme';
+import { useTranslation } from '@/hooks/use-i18n';
 import { useMonitorStatus } from '@/hooks/use-monitor-status';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotMonitorService, screenshotQueue } from '@/services/screenshots';
@@ -20,6 +21,7 @@ import type { ScreenshotCategory } from '@/types';
 export default function HomeScreen() {
   const router = useRouter();
   const status = useMonitorStatus();
+  const { t, language } = useTranslation();
 
   const recent = useLibraryStore((state) => state.recent);
   const attention = useLibraryStore((state) => state.attention);
@@ -40,31 +42,31 @@ export default function HomeScreen() {
   }, [refresh]);
 
   const collections = CollectionOrder.filter((category) => (counts[category] ?? 0) > 0);
-  const pauseLabel = describePause(pause);
+  const pauseLabel = describePause(pause, language);
 
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       <View className="px-5 pb-2 pt-4">
-        <Text variant="display">Recall</Text>
+        <Text variant="display">{t('app.name')}</Text>
         <View className="mt-3">
           <StatusPill status={pauseLabel ? 'paused' : status} />
         </View>
 
         <Text variant="body" tone="secondary" className="mt-5">
-          {summarize(organizedToday, attention.length, pauseLabel)}
+          {summarize(t, organizedToday, attention.length, pauseLabel)}
         </Text>
       </View>
 
       {status === 'permission_required' ? (
         <Card className="mx-5 mt-4 p-4">
           <Text variant="body" className="font-medium">
-            Recall needs photo access
+            {t('home.permissionTitle')}
           </Text>
           <Text variant="footnote" tone="secondary" className="mt-1">
-            Without it, new screenshots can’t be discovered automatically.
+            {t('home.permissionBody')}
           </Text>
           <Button
-            label="Open settings"
+            label={t('home.openSettings')}
             variant="secondary"
             className="mt-4 self-start"
             onPress={() => router.push('/settings')}
@@ -75,25 +77,17 @@ export default function HomeScreen() {
       {status === 'background_restricted' && !screenshotMonitorService.isNativeAvailable ? (
         <Card className="mx-5 mt-4 p-4">
           <Text variant="body" className="font-medium">
-            Development build required
+            {t('home.devBuildTitle')}
           </Text>
           <Text variant="footnote" tone="secondary" className="mt-1">
-            The screenshot detector is a native module. Run{' '}
-            <Text variant="footnote" tone="accent">
-              npx expo run:android
-            </Text>{' '}
-            or{' '}
-            <Text variant="footnote" tone="accent">
-              npx expo run:ios
-            </Text>{' '}
-            to build a client that includes it.
+            {t('home.devBuildBody')}
           </Text>
         </Card>
       ) : null}
 
       {attention.length ? (
         <>
-          <SectionHeader title="Needs attention" />
+          <SectionHeader title={t('home.needsAttention')} />
           {attention.map((record) => (
             <AttentionCard
               key={record.id}
@@ -101,7 +95,7 @@ export default function HomeScreen() {
               onOpen={() => router.push(`/screenshot/${record.id}`)}
               onDismiss={() => void resolveAttentionFor(record.id)}
               onAct={async (action) => {
-                await runSuggestedAction(record, action);
+                await runSuggestedAction(record, action, language);
                 await refresh();
               }}
             />
@@ -110,12 +104,12 @@ export default function HomeScreen() {
       ) : null}
 
       <SectionHeader
-        title="Recently organised"
+        title={t('home.recentlyOrganised')}
         action={
           recent.length ? (
             <Touchable onPress={() => router.push('/library')} haptic={false}>
               <Text variant="footnote" tone="accent">
-                See all
+                {t('common.seeAll')}
               </Text>
             </Touchable>
           ) : null
@@ -133,20 +127,17 @@ export default function HomeScreen() {
             />
           ))
       ) : (
-        <EmptyState
-          title="Nothing yet"
-          body="Take a screenshot anywhere on your phone. Recall will find it and organise it on its own."
-        />
+        <EmptyState title={t('home.emptyTitle')} body={t('home.emptyBody')} />
       )}
 
       {collections.length ? (
         <>
-          <SectionHeader title="Collections" />
+          <SectionHeader title={t('home.collections')} />
           <View className="flex-row flex-wrap gap-2 px-5">
             {collections.map((category) => (
               <View key={category} className="w-[48%]">
                 <CollectionTile
-                  label={CategoryLabels[category]}
+                  label={t(`categories.${category}`)}
                   count={counts[category] ?? 0}
                   onPress={() => router.push(`/collection/${category as ScreenshotCategory}`)}
                 />
@@ -159,17 +150,19 @@ export default function HomeScreen() {
   );
 }
 
-function summarize(organizedToday: number, needsAttention: number, pauseLabel: string | null): string {
+function summarize(
+  t: ReturnType<typeof useTranslation>['t'],
+  organizedToday: number,
+  needsAttention: number,
+  pauseLabel: string | null
+): string {
   if (pauseLabel) return pauseLabel;
 
   const organised =
-    organizedToday === 0
-      ? 'Nothing organised today yet'
-      : `${organizedToday} screenshot${organizedToday === 1 ? '' : 's'} organised today`;
+    organizedToday === 0 ? t('home.organisedNone') : t('home.organisedCount', { count: organizedToday });
 
-  if (needsAttention === 0) return `${organised}. Nothing needs you.`;
+  if (needsAttention === 0) return t('home.summaryNoAttention', { organised });
 
-  return `${organised}.\n${needsAttention} thing${needsAttention === 1 ? '' : 's'} need${
-    needsAttention === 1 ? 's' : ''
-  } your attention.`;
+  const attention = t('home.attentionCount', { count: needsAttention });
+  return t('home.summaryWithAttention', { organised, attention });
 }

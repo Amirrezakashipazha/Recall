@@ -1,0 +1,251 @@
+{
+  "app": {
+    "name": "Recall",
+    "tagline": "Take the screenshot. Recall handles the rest."
+  },
+
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "seeAll": "See all",
+    "loading": "Loading…",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+
+  "tabs": {
+    "home": "Home",
+    "library": "Library",
+    "inbox": "Inbox",
+    "search": "Search",
+    "settings": "Settings"
+  },
+
+  "status": {
+    "active": "Active",
+    "paused": "Paused",
+    "permissionRequired": "Needs photo access",
+    "backgroundRestricted": "Limited in background"
+  },
+
+  "categories": {
+    "shopping": "Shopping",
+    "places": "Places",
+    "food": "Food",
+    "events": "Events",
+    "travel": "Travel",
+    "messages": "Messages",
+    "tasks": "Tasks",
+    "ideas": "Ideas",
+    "reading": "Read Later",
+    "entertainment": "Watch",
+    "receipts": "Receipts",
+    "other": "Everything else"
+  },
+
+  "home": {
+    "permissionTitle": "Recall needs photo access",
+    "permissionBody": "Without it, new screenshots can’t be discovered automatically.",
+    "openSettings": "Open settings",
+    "devBuildTitle": "Development build required",
+    "devBuildBody": "The screenshot detector is a native module. Run npx expo run:android or npx expo run:ios to build a client that includes it.",
+    "needsAttention": "Needs attention",
+    "recentlyOrganised": "Recently organised",
+    "collections": "Collections",
+    "emptyTitle": "Nothing yet",
+    "emptyBody": "Take a screenshot anywhere on your phone. Recall will find it and organise it on its own.",
+    "organisedNone": "Nothing organised today yet",
+    "organisedCount_one": "{{count}} screenshot organised today",
+    "organisedCount_other": "{{count}} screenshots organised today",
+    "attentionCount_one": "{{count}} thing needs your attention.",
+    "attentionCount_other": "{{count}} things need your attention.",
+    "summaryNoAttention": "{{organised}}. Nothing needs you.",
+    "summaryWithAttention": "{{organised}}.\n{{attention}}"
+  },
+
+  "inbox": {
+    "title": "Inbox",
+    "inFlight_one": "{{count}} screenshot still being organised",
+    "inFlight_other": "{{count}} screenshots still being organised",
+    "needsDecision": "Needs a decision",
+    "couldNotAnalyse": "Could not be analysed",
+    "failedBody_one": "{{count}} screenshot failed to analyse. The screenshots themselves are safe — only the analysis is missing.",
+    "failedBody_other": "{{count}} screenshots failed to analyse. The screenshots themselves are safe — only the analysis is missing.",
+    "tryAgain": "Try again",
+    "emptyTitle": "Nothing needs you",
+    "emptyBody": "When a screenshot has a date, a deadline or someone waiting on a reply, it shows up here."
+  },
+
+  "library": {
+    "title": "Library",
+    "emptyTitle": "Your library is empty",
+    "emptyBody": "Screenshots land here automatically, grouped by the day you took them."
+  },
+
+  "search": {
+    "title": "Search",
+    "placeholder": "Prices, places, people, anything",
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "searching": "Searching…",
+    "noMatches": "No matches",
+    "noMatchesBody": "Recall searches titles, summaries, tags and everything the analysis extracted.",
+    "jumpTo": "Jump to"
+  },
+
+  "settings": {
+    "title": "Settings",
+    "sectionRecall": "Recall",
+    "automaticDetection": "Automatic screenshot detection",
+    "automaticDetectionDetail": "Finds new screenshots without you doing anything.",
+    "notifications": "Notifications",
+    "notificationsDetail": "Only for time-sensitive things, at most a few a day.",
+    "notificationsOffTitle": "Notifications are off",
+    "notificationsOffBody": "Turn them on for Recall in your device settings.",
+    "sensitiveProtection": "Sensitive content protection",
+    "sensitiveProtectionDetail": "Screenshots that look like passwords, codes or documents stay on this device.",
+    "language": "Language",
+    "languageDetail": "Changes the interface language and text direction.",
+    "sectionPaused": "Paused",
+    "sectionPause": "Pause Recall",
+    "resume": "Resume Recall",
+    "pause": "Pause Recall",
+    "pauseDetail": "Stop discovering new screenshots for a while.",
+    "pausePromptTitle": "Pause Recall",
+    "pausePromptBody": "Recall will stop discovering new screenshots.",
+    "pauseHour": "1 hour",
+    "pauseTomorrow": "Until tomorrow",
+    "pauseIndefinite": "Until I turn it back on",
+    "pausedUntil": "Paused until {{time}}",
+    "pausedIndefinite": "Paused until you turn it back on",
+    "sectionAccess": "Access",
+    "photoLibrary": "Photo library",
+    "permissionGranted": "Full access — Recall can find new screenshots",
+    "permissionLimited": "Limited access — automatic discovery will not work",
+    "permissionDenied": "Not granted yet",
+    "permissionBlocked": "Blocked — change it in device settings",
+    "permissionUndetermined": "Not requested yet",
+    "detector": "Screenshot detector",
+    "detectorLinked": "Native module linked · {{status}}",
+    "detectorNotLinked": "Not linked — build a development client",
+    "analyzer": "Analyzer",
+    "analyzerVision": "AI Vision API",
+    "analyzerMock": "Mock analyzer — no screenshots leave this device",
+    "sectionSync": "Sync",
+    "cloudSync": "Back up to Supabase",
+    "cloudSyncDetail": "Uploads titles and analysis only. Screenshots never leave the device.",
+    "sectionMaintenance": "Maintenance",
+    "retryFailed": "Retry failed analyses",
+    "retryFailedDetail": "Put everything that failed back in the queue.",
+    "queued": "Queued",
+    "nothingToRetry": "Nothing to retry",
+    "queuedBody_one": "{{count}} screenshot queued again.",
+    "queuedBody_other": "{{count}} screenshots queued again.",
+    "reset": "Reset Recall",
+    "resetDetail": "Clears everything Recall has organised. Your screenshots are untouched.",
+    "resetPromptTitle": "Reset Recall?",
+    "resetPromptBody": "Everything Recall has organised will be deleted. Your photo library is not affected.",
+    "resetConfirm": "Reset"
+  },
+
+  "collection": {
+    "fallbackTitle": "Collection",
+    "count_one": "{{count}} screenshot",
+    "count_other": "{{count}} screenshots",
+    "emptyTitle": "Empty for now",
+    "emptyBody": "Screenshots move into this collection automatically once Recall recognises them."
+  },
+
+  "onboarding": {
+    "page1Title": "Screenshot anything.",
+    "page1Body": "Recall remembers what matters.",
+    "page2Title": "One screenshot, three steps.",
+    "step1": "You take a screenshot",
+    "step2": "Recall understands it",
+    "step3": "It gets organised",
+    "example1From": "Sneakers",
+    "example1To": "Shopping",
+    "example2From": "Restaurant",
+    "example2To": "Places",
+    "example3From": "Message",
+    "example3To": "Reply later",
+    "example4From": "Flight",
+    "example4To": "Travel",
+    "page3Title": "No uploads.\nNo organising.",
+    "page3Body1": "Take screenshots exactly like you already do.",
+    "page3Body2": "Recall handles everything else.",
+    "page4Title": "One permission.",
+    "page4Body": "Recall needs access to detect new screenshots and organise them automatically.",
+    "page4Detail": "It only ever reads screenshots — and anything that looks sensitive never leaves your device.",
+    "permissionBlocked": "Recall was not granted full photo access. Automatic discovery can’t work without it.",
+    "openDeviceSettings": "Open device settings",
+    "page5Title": "You’re all set.",
+    "page5Body1": "Just take screenshots.",
+    "page5Body2": "Recall handles the rest.",
+    "continue": "Continue",
+    "enableRecall": "Enable Recall",
+    "start": "Start using Recall"
+  },
+
+  "screenshotDetail": {
+    "fallbackTitle": "Screenshot",
+    "keptPrivate": "Kept private",
+    "keptPrivateReason": "This screenshot looked sensitive, so it was never sent for analysis.",
+    "manage": "Manage",
+    "markHandled": "Mark as handled",
+    "archive": "Archive",
+    "removePromptTitle": "Remove from Recall?",
+    "removePromptBody": "The screenshot itself stays in your photo library.",
+    "remove": "Remove",
+    "removeFromRecall": "Remove from Recall",
+    "analysedBy": "Analysed by {{source}}",
+    "confidence": "{{pct}}% confident",
+    "sensitive": "Sensitive",
+    "detailsTitle": "Details",
+    "probableIntent": "Probable intent",
+    "people": "People",
+    "products": "Products",
+    "brands": "Brands",
+    "places": "Places",
+    "prices": "Prices",
+    "dates": "Dates",
+    "links": "Links"
+  },
+
+  "screenshotRow": {
+    "keptPrivate": "Kept private on this device",
+    "organising": "Organising…",
+    "failed": "Could not be analysed — will retry",
+    "newScreenshot": "New screenshot",
+    "screenshot": "Screenshot"
+  },
+
+  "attentionCard": {
+    "ignore": "Ignore"
+  },
+
+  "intent": {
+    "today": "Today · {{time}}",
+    "tomorrow": "Tomorrow · {{time}}",
+    "weekday": "{{weekday}} · {{time}}",
+    "monthDay": "{{monthDay}} · {{time}}",
+    "waitingOnPerson": "Waiting on you · {{who}}",
+    "waitingOnReply": "Waiting on a reply"
+  },
+
+  "actions": {
+    "alreadyPassed": "That has already passed",
+    "reminderSet": "Reminder set",
+    "notificationsRequired": "Enable notifications to set reminders",
+    "remindTonight": "You’ll be reminded tonight",
+    "filed": "Filed",
+    "saved": "Saved",
+    "noLink": "No link on this screenshot"
+  },
+
+  "notifications": {
+    "reminderTitle": "Recall reminder",
+    "reminderBody": "You wanted to come back to this.",
+    "replyBody": "This looks like something you may want to reply to."
+  }
+}

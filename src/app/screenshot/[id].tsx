@@ -6,18 +6,20 @@ import { Alert, View, useWindowDimensions } from 'react-native';
 import { Button, Card, Screen, SectionHeader, Separator } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { CategoryLabels } from '@/constants/theme';
+import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
+import { formatFullDateTime, localizeNumber } from '@/localization/datetime';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotRepository } from '@/services/database';
 import { describeMoment, resolveAttention } from '@/services/intent';
 import { useLibraryStore } from '@/store/libraryStore';
-import type { ScreenshotRecord } from '@/types';
+import type { Language, ScreenshotRecord } from '@/types';
 
 export default function ScreenshotDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const theme = useTheme();
+  const { t, language, isRTL } = useTranslation();
   const { width } = useWindowDimensions();
 
   const refresh = useLibraryStore((state) => state.refresh);
@@ -35,28 +37,28 @@ export default function ScreenshotDetailScreen() {
   if (!record) {
     return (
       <Screen>
-        <Header onBack={() => router.back()} />
+        <Header onBack={() => router.back()} t={t} isRTL={isRTL} />
         <View className="px-5 pt-8">
-          <Text tone="secondary">Loading…</Text>
+          <Text tone="secondary">{t('common.loading')}</Text>
         </View>
       </Screen>
     );
   }
 
   const analysis = record.analysis;
-  const verdict = analysis ? resolveAttention(analysis, record.createdAt) : null;
+  const verdict = analysis ? resolveAttention(analysis, record.createdAt, language) : null;
   const previewHeight = Math.min(width * 1.1, 420);
 
   return (
     <Screen>
-      <Header onBack={() => router.back()} />
+      <Header onBack={() => router.back()} t={t} isRTL={isRTL} />
 
       <View className="px-5 pt-2">
-        <Text variant="title">{record.title ?? 'Screenshot'}</Text>
+        <Text variant="title">{record.title ?? t('screenshotDetail.fallbackTitle')}</Text>
         <Text variant="footnote" tone="tertiary" className="mt-2">
           {[
-            record.category ? CategoryLabels[record.category] : null,
-            new Date(record.createdAt).toLocaleString(),
+            record.category ? t(`categories.${record.category}`) : null,
+            formatFullDateTime(new Date(record.createdAt), language),
           ]
             .filter(Boolean)
             .join(' · ')}
@@ -66,11 +68,10 @@ export default function ScreenshotDetailScreen() {
       {record.status === 'withheld' ? (
         <Card className="mx-5 mt-5 p-4">
           <Text variant="body" className="font-medium">
-            Kept private
+            {t('screenshotDetail.keptPrivate')}
           </Text>
           <Text variant="footnote" tone="secondary" className="mt-1">
-            {record.privacyReason ??
-              'This screenshot looked sensitive, so it was never sent for analysis.'}
+            {t('screenshotDetail.keptPrivateReason')}
           </Text>
         </Card>
       ) : (
@@ -115,7 +116,7 @@ export default function ScreenshotDetailScreen() {
               label={action.label}
               variant={index === 0 ? 'primary' : 'secondary'}
               onPress={async () => {
-                const result = await runSuggestedAction(record, action);
+                const result = await runSuggestedAction(record, action, language);
                 if (result.message) Alert.alert(result.message);
                 await load();
                 await refresh();
@@ -125,9 +126,9 @@ export default function ScreenshotDetailScreen() {
         </View>
       ) : null}
 
-      {analysis ? <Details analysis={analysis} /> : null}
+      {analysis ? <Details analysis={analysis} t={t} language={language} /> : null}
 
-      <SectionHeader title="Manage" />
+      <SectionHeader title={t('screenshotDetail.manage')} />
       <View className="mx-5 overflow-hidden rounded-card border border-hairline dark:border-hairline-dark">
         {record.needsAttention ? (
           <>
@@ -141,9 +142,9 @@ export default function ScreenshotDetailScreen() {
                 await load();
                 await refresh();
               }}>
-              <Text tone="accent">Mark as handled</Text>
+              <Text tone="accent">{t('screenshotDetail.markHandled')}</Text>
             </Touchable>
-            <Separator className="ml-5" />
+            <Separator className="ms-5" />
           </>
         ) : null}
 
@@ -154,17 +155,17 @@ export default function ScreenshotDetailScreen() {
             await refresh();
             router.back();
           }}>
-          <Text tone="accent">Archive</Text>
+          <Text tone="accent">{t('screenshotDetail.archive')}</Text>
         </Touchable>
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <Touchable
           haptic={false}
           className="px-5 py-4"
           onPress={() =>
-            Alert.alert('Remove from Recall?', 'The screenshot itself stays in your photo library.', [
-              { text: 'Cancel', style: 'cancel' },
+            Alert.alert(t('screenshotDetail.removePromptTitle'), t('screenshotDetail.removePromptBody'), [
+              { text: t('common.cancel'), style: 'cancel' },
               {
-                text: 'Remove',
+                text: t('screenshotDetail.remove'),
                 style: 'destructive',
                 onPress: async () => {
                   await screenshotRepository.remove(record.id);
@@ -174,16 +175,20 @@ export default function ScreenshotDetailScreen() {
               },
             ])
           }>
-          <Text tone="warn">Remove from Recall</Text>
+          <Text tone="warn">{t('screenshotDetail.removeFromRecall')}</Text>
         </Touchable>
       </View>
 
       <View className="px-5 pb-4 pt-8">
         <Text variant="caption" tone="tertiary">
           {[
-            `Analysed by ${analysis?.source ?? '—'}`,
-            record.confidence != null ? `${Math.round(record.confidence * 100)}% confident` : null,
-            record.privacy === 'sensitive' ? 'Sensitive' : null,
+            t('screenshotDetail.analysedBy', { source: analysis?.source ?? '—' }),
+            record.confidence != null
+              ? t('screenshotDetail.confidence', {
+                  pct: localizeNumber(Math.round(record.confidence * 100), language),
+                })
+              : null,
+            record.privacy === 'sensitive' ? t('screenshotDetail.sensitive') : null,
           ]
             .filter(Boolean)
             .join(' · ')}
@@ -193,19 +198,35 @@ export default function ScreenshotDetailScreen() {
   );
 }
 
-function Header({ onBack }: { onBack: () => void }) {
+function Header({
+  onBack,
+  t,
+  isRTL,
+}: {
+  onBack: () => void;
+  t: ReturnType<typeof useTranslation>['t'];
+  isRTL: boolean;
+}) {
   return (
     <View className="px-5 pb-2">
-      <Touchable onPress={onBack} haptic={false} className="self-start py-2 pr-4">
+      <Touchable onPress={onBack} haptic={false} className="self-start py-2 pe-4">
         <Text variant="callout" tone="accent">
-          ‹ Back
+          {isRTL ? '›' : '‹'} {t('common.back')}
         </Text>
       </Touchable>
     </View>
   );
 }
 
-function Details({ analysis }: { analysis: NonNullable<ScreenshotRecord['analysis']> }) {
+function Details({
+  analysis,
+  t,
+  language,
+}: {
+  analysis: NonNullable<ScreenshotRecord['analysis']>;
+  t: ReturnType<typeof useTranslation>['t'];
+  language: Language;
+}) {
   const rows: { label: string; value: string }[] = [];
 
   const push = (label: string, values?: (string | undefined)[]) => {
@@ -214,32 +235,32 @@ function Details({ analysis }: { analysis: NonNullable<ScreenshotRecord['analysi
   };
 
   if (analysis.likelyIntent) {
-    rows.push({ label: 'Probable intent', value: analysis.likelyIntent.replace(/_/g, ' ') });
+    rows.push({ label: t('screenshotDetail.probableIntent'), value: analysis.likelyIntent.replace(/_/g, ' ') });
   }
-  push('People', analysis.entities.people);
-  push('Products', analysis.entities.products);
-  push('Brands', analysis.entities.brands);
-  push('Places', analysis.entities.locations);
+  push(t('screenshotDetail.people'), analysis.entities.people);
+  push(t('screenshotDetail.products'), analysis.entities.products);
+  push(t('screenshotDetail.brands'), analysis.entities.brands);
+  push(t('screenshotDetail.places'), analysis.entities.locations);
   push(
-    'Prices',
+    t('screenshotDetail.prices'),
     analysis.entities.prices?.map((price) =>
-      [price.currency, price.amount.toFixed(2)].filter(Boolean).join(' ')
+      [price.currency, localizeNumber(price.amount.toFixed(2), language)].filter(Boolean).join(' ')
     )
   );
   push(
-    'Dates',
+    t('screenshotDetail.dates'),
     analysis.entities.dates?.map((date) => {
       const parsed = Date.parse(date);
-      return Number.isFinite(parsed) ? describeMoment(parsed) : date;
+      return Number.isFinite(parsed) ? describeMoment(parsed, language) : date;
     })
   );
-  push('Links', analysis.entities.urls);
+  push(t('screenshotDetail.links'), analysis.entities.urls);
 
   if (!rows.length && !analysis.tags.length) return null;
 
   return (
     <>
-      <SectionHeader title="Details" />
+      <SectionHeader title={t('screenshotDetail.detailsTitle')} />
       <View className="px-5">
         {rows.map((row) => (
           <View key={row.label} className="flex-row gap-4 py-2">

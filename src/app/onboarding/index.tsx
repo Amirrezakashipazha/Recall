@@ -7,22 +7,24 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
+import { useTranslation } from '@/hooks/use-i18n';
 import { log } from '@/services/logger';
 import { notificationService } from '@/services/notifications/notificationService';
 import { isUsablePermission, mediaPermissions, screenshotMonitorService } from '@/services/screenshots';
 import { useSettingsStore } from '@/store/settingsStore';
 
-const EXAMPLES: [string, string][] = [
-  ['Sneakers', 'Shopping'],
-  ['Restaurant', 'Places'],
-  ['Message', 'Reply later'],
-  ['Flight', 'Travel'],
-];
-
 export default function OnboardingScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const { t, isRTL } = useTranslation();
+
+  const EXAMPLES: [string, string][] = [
+    [t('onboarding.example1From'), t('onboarding.example1To')],
+    [t('onboarding.example2From'), t('onboarding.example2To')],
+    [t('onboarding.example3From'), t('onboarding.example3To')],
+    [t('onboarding.example4From'), t('onboarding.example4To')],
+  ];
 
   const scroller = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
@@ -65,31 +67,29 @@ export default function OnboardingScreen() {
         scrollEnabled={false}
         showsHorizontalScrollIndicator={false}>
         <Page width={width}>
-          <Text variant="display">Screenshot anything.</Text>
+          <Text variant="display">{t('onboarding.page1Title')}</Text>
           <Text variant="body" tone="secondary" className="mt-4">
-            Recall remembers what matters.
+            {t('onboarding.page1Body')}
           </Text>
         </Page>
 
         <Page width={width}>
-          <Text variant="title">One screenshot, three steps.</Text>
+          <Text variant="title">{t('onboarding.page2Title')}</Text>
 
           <View className="mt-8 gap-3">
-            {['You take a screenshot', 'Recall understands it', 'It gets organised'].map(
-              (step, index) => (
-                <Animated.View
-                  key={step}
-                  entering={FadeInDown.delay(index * 90)}
-                  className="flex-row items-center gap-3">
-                  <View className="h-6 w-6 items-center justify-center rounded-full border border-hairline dark:border-hairline-dark">
-                    <Text variant="caption" tone="tertiary">
-                      {index + 1}
-                    </Text>
-                  </View>
-                  <Text variant="body">{step}</Text>
-                </Animated.View>
-              )
-            )}
+            {[t('onboarding.step1'), t('onboarding.step2'), t('onboarding.step3')].map((step, index) => (
+              <Animated.View
+                key={step}
+                entering={FadeInDown.delay(index * 90)}
+                className="flex-row items-center gap-3">
+                <View className="h-6 w-6 items-center justify-center rounded-full border border-hairline dark:border-hairline-dark">
+                  <Text variant="caption" tone="tertiary">
+                    {index + 1}
+                  </Text>
+                </View>
+                <Text variant="body">{step}</Text>
+              </Animated.View>
+            ))}
           </View>
 
           <View className="mt-10 gap-2.5">
@@ -99,7 +99,7 @@ export default function OnboardingScreen() {
                   {from}
                 </Text>
                 <Text variant="callout" tone="tertiary">
-                  →
+                  {isRTL ? '←' : '→'}
                 </Text>
                 <Text variant="callout">{to}</Text>
               </View>
@@ -108,35 +108,34 @@ export default function OnboardingScreen() {
         </Page>
 
         <Page width={width}>
-          <Text variant="display">No uploads.{'\n'}No organising.</Text>
+          <Text variant="display">{t('onboarding.page3Title')}</Text>
           <Text variant="body" tone="secondary" className="mt-5">
-            Take screenshots exactly like you already do.
+            {t('onboarding.page3Body1')}
           </Text>
           <Text variant="body" tone="secondary" className="mt-2">
-            Recall handles everything else.
+            {t('onboarding.page3Body2')}
           </Text>
         </Page>
 
         <Page width={width}>
-          <Text variant="title">One permission.</Text>
+          <Text variant="title">{t('onboarding.page4Title')}</Text>
           <Text variant="body" tone="secondary" className="mt-5">
-            Recall needs access to detect new screenshots and organise them automatically.
+            {t('onboarding.page4Body')}
           </Text>
           <Text variant="footnote" tone="tertiary" className="mt-4">
-            It only ever reads screenshots — and anything that looks sensitive never leaves your
-            device.
+            {t('onboarding.page4Detail')}
           </Text>
 
           {permissionBlocked ? (
             <Animated.View entering={FadeIn} className="mt-8">
               <Text variant="footnote" tone="warn">
-                Recall was not granted full photo access. Automatic discovery can’t work without it.
+                {t('onboarding.permissionBlocked')}
               </Text>
               <Touchable
                 onPress={() => void mediaPermissions.openSettings()}
                 className="mt-3 self-start">
                 <Text variant="footnote" tone="accent">
-                  Open device settings
+                  {t('onboarding.openDeviceSettings')}
                 </Text>
               </Touchable>
             </Animated.View>
@@ -144,12 +143,12 @@ export default function OnboardingScreen() {
         </Page>
 
         <Page width={width}>
-          <Text variant="display">You’re all set.</Text>
+          <Text variant="display">{t('onboarding.page5Title')}</Text>
           <Text variant="body" tone="secondary" className="mt-5">
-            Just take screenshots.
+            {t('onboarding.page5Body1')}
           </Text>
           <Text variant="body" tone="secondary">
-            Recall handles the rest.
+            {t('onboarding.page5Body2')}
           </Text>
         </Page>
       </ScrollView>
@@ -169,11 +168,11 @@ export default function OnboardingScreen() {
         </View>
 
         {page < 3 ? (
-          <Button label="Continue" onPress={() => goTo(page + 1)} />
+          <Button label={t('onboarding.continue')} onPress={() => goTo(page + 1)} />
         ) : page === 3 ? (
-          <Button label="Enable Recall" onPress={() => void requestAccess()} />
+          <Button label={t('onboarding.enableRecall')} onPress={() => void requestAccess()} />
         ) : (
-          <Button label="Start using Recall" onPress={() => void finish()} />
+          <Button label={t('onboarding.start')} onPress={() => void finish()} />
         )}
       </View>
     </View>

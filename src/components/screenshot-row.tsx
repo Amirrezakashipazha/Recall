@@ -3,15 +3,19 @@ import { View } from 'react-native';
 import { ScreenshotThumb } from '@/components/screenshot-thumb';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { CategoryLabels } from '@/constants/theme';
-import type { ScreenshotRecord } from '@/types';
+import { useTranslation } from '@/hooks/use-i18n';
+import { formatClock, formatMonthDay } from '@/localization/datetime';
+import type { Language, ScreenshotRecord } from '@/types';
 
-function subtitle(record: ScreenshotRecord): string {
-  if (record.status === 'withheld') return 'Kept private on this device';
-  if (record.status === 'pending' || record.status === 'processing') return 'Organising…';
-  if (record.status === 'failed') return 'Could not be analysed — will retry';
+function subtitle(
+  record: ScreenshotRecord,
+  t: ReturnType<typeof useTranslation>['t']
+): string {
+  if (record.status === 'withheld') return t('screenshotRow.keptPrivate');
+  if (record.status === 'pending' || record.status === 'processing') return t('screenshotRow.organising');
+  if (record.status === 'failed') return t('screenshotRow.failed');
 
-  const label = record.category ? CategoryLabels[record.category] : null;
+  const label = record.category ? t(`categories.${record.category}`) : null;
   return [label, record.summary].filter(Boolean).join(' · ');
 }
 
@@ -23,6 +27,7 @@ export function ScreenshotRow({
   record: ScreenshotRecord;
   onPress: () => void;
 }) {
+  const { t, language } = useTranslation();
   const unfinished = record.status === 'pending' || record.status === 'processing';
 
   return (
@@ -30,20 +35,20 @@ export function ScreenshotRow({
       <ScreenshotThumb record={record} />
       <View className="flex-1">
         <Text variant="body" numberOfLines={1} className="font-medium">
-          {record.title ?? (unfinished ? 'New screenshot' : 'Screenshot')}
+          {record.title ?? (unfinished ? t('screenshotRow.newScreenshot') : t('screenshotRow.screenshot'))}
         </Text>
         <Text variant="footnote" tone="secondary" numberOfLines={1} className="mt-0.5">
-          {subtitle(record)}
+          {subtitle(record, t)}
         </Text>
       </View>
       <Text variant="footnote" tone="tertiary">
-        {formatTime(record.createdAt)}
+        {formatTime(record.createdAt, language)}
       </Text>
     </Touchable>
   );
 }
 
-function formatTime(timestamp: number): string {
+function formatTime(timestamp: number, language: Language): string {
   const date = new Date(timestamp);
   const now = new Date();
   const sameDay =
@@ -51,8 +56,6 @@ function formatTime(timestamp: number): string {
     date.getMonth() === now.getMonth() &&
     date.getFullYear() === now.getFullYear();
 
-  if (sameDay) {
-    return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  }
-  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (sameDay) return formatClock(date, language);
+  return formatMonthDay(date, language);
 }

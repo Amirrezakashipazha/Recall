@@ -1,4 +1,6 @@
-import type { NotificationPriority, ScreenshotAnalysis, SuggestedAction } from '@/types';
+import { formatClock, formatMonthDay, formatWeekday } from '@/localization/datetime';
+import { translate } from '@/localization/i18n';
+import type { Language, NotificationPriority, ScreenshotAnalysis, SuggestedAction } from '@/types';
 
 export interface AttentionVerdict {
   /** Surfaces the screenshot in "Needs attention" on Home and in the Inbox. */
@@ -31,7 +33,8 @@ const ACTIONABLE_INTENTS = new Set([
  */
 export function resolveAttention(
   analysis: ScreenshotAnalysis,
-  capturedAt: number
+  capturedAt: number,
+  language: Language = 'en'
 ): AttentionVerdict {
   const dueAt = earliestMoment(analysis, capturedAt);
   const intent = analysis.likelyIntent ?? '';
@@ -39,7 +42,7 @@ export function resolveAttention(
 
   if (dueAt) {
     const untilDue = dueAt - Date.now();
-    const detail = describeMoment(dueAt);
+    const detail = describeMoment(dueAt, language);
 
     // Already passed — nothing to chase.
     if (untilDue < -HOUR) {
@@ -60,7 +63,9 @@ export function resolveAttention(
     return {
       needsAttention: true,
       priority: 'medium',
-      detail: who ? `Waiting on you · ${who}` : 'Waiting on a reply',
+      detail: who
+        ? translate(language, 'intent.waitingOnPerson', { who })
+        : translate(language, 'intent.waitingOnReply'),
     };
   }
 
@@ -105,22 +110,22 @@ function padTime(time: string): string {
   return `${match[1].padStart(2, '0')}:${match[2]}`;
 }
 
-export function describeMoment(timestamp: number): string {
+export function describeMoment(timestamp: number, language: Language = 'en'): string {
   const now = new Date();
   const target = new Date(timestamp);
 
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const dayOffset = Math.floor((timestamp - startOfToday) / DAY);
 
-  const time = target.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const time = formatClock(target, language);
 
-  if (dayOffset === 0) return `Today · ${time}`;
-  if (dayOffset === 1) return `Tomorrow · ${time}`;
+  if (dayOffset === 0) return translate(language, 'intent.today', { time });
+  if (dayOffset === 1) return translate(language, 'intent.tomorrow', { time });
   if (dayOffset > 1 && dayOffset < 7) {
-    return `${target.toLocaleDateString(undefined, { weekday: 'long' })} · ${time}`;
+    return translate(language, 'intent.weekday', { weekday: formatWeekday(target, language), time });
   }
 
-  return `${target.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${time}`;
+  return translate(language, 'intent.monthDay', { monthDay: formatMonthDay(target, language), time });
 }
 
 /** Primary action to show on an attention card. */

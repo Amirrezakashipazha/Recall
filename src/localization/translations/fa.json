@@ -1,0 +1,251 @@
+{
+  "app": {
+    "name": "ریکال",
+    "tagline": "اسکرین‌شات بگیرید. بقیه‌اش با ریکال."
+  },
+
+  "common": {
+    "back": "بازگشت",
+    "cancel": "انصراف",
+    "seeAll": "مشاهده همه",
+    "loading": "در حال بارگذاری…",
+    "today": "امروز",
+    "yesterday": "دیروز"
+  },
+
+  "tabs": {
+    "home": "خانه",
+    "library": "کتابخانه",
+    "inbox": "صندوق ورودی",
+    "search": "جستجو",
+    "settings": "تنظیمات"
+  },
+
+  "status": {
+    "active": "فعال",
+    "paused": "متوقف",
+    "permissionRequired": "نیاز به دسترسی عکس‌ها",
+    "backgroundRestricted": "محدود در پس‌زمینه"
+  },
+
+  "categories": {
+    "shopping": "خرید",
+    "places": "مکان‌ها",
+    "food": "غذا",
+    "events": "رویدادها",
+    "travel": "سفر",
+    "messages": "پیام‌ها",
+    "tasks": "کارها",
+    "ideas": "ایده‌ها",
+    "reading": "برای بعد بخوان",
+    "entertainment": "تماشا",
+    "receipts": "رسیدها",
+    "other": "بقیه موارد"
+  },
+
+  "home": {
+    "permissionTitle": "ریکال به دسترسی عکس‌ها نیاز دارد",
+    "permissionBody": "بدون آن، اسکرین‌شات‌های جدید به‌طور خودکار پیدا نمی‌شوند.",
+    "openSettings": "باز کردن تنظیمات",
+    "devBuildTitle": "نسخه توسعه لازم است",
+    "devBuildBody": "آشکارساز اسکرین‌شات یک ماژول نیتیو است. برای ساخت نسخه‌ای که آن را داشته باشد، دستور npx expo run:android یا npx expo run:ios را اجرا کنید.",
+    "needsAttention": "نیاز به توجه",
+    "recentlyOrganised": "به‌تازگی سازمان‌دهی‌شده",
+    "collections": "مجموعه‌ها",
+    "emptyTitle": "هنوز چیزی نیست",
+    "emptyBody": "در هر جای گوشی‌تان اسکرین‌شات بگیرید. ریکال آن را پیدا کرده و خودش سازمان‌دهی می‌کند.",
+    "organisedNone": "امروز هنوز چیزی سازمان‌دهی نشده",
+    "organisedCount_one": "{{count}} اسکرین‌شات امروز سازمان‌دهی شد",
+    "organisedCount_other": "{{count}} اسکرین‌شات امروز سازمان‌دهی شد",
+    "attentionCount_one": "{{count}} مورد منتظر توجه شماست.",
+    "attentionCount_other": "{{count}} مورد منتظر توجه شماست.",
+    "summaryNoAttention": "{{organised}}. چیزی منتظر شما نیست.",
+    "summaryWithAttention": "{{organised}}.\n{{attention}}"
+  },
+
+  "inbox": {
+    "title": "صندوق ورودی",
+    "inFlight_one": "{{count}} اسکرین‌شات هنوز در حال سازمان‌دهی است",
+    "inFlight_other": "{{count}} اسکرین‌شات هنوز در حال سازمان‌دهی است",
+    "needsDecision": "نیاز به تصمیم",
+    "couldNotAnalyse": "قابل تحلیل نبود",
+    "failedBody_one": "{{count}} اسکرین‌شات تحلیل نشد. خود اسکرین‌شات‌ها امن هستند — فقط تحلیل آن‌ها انجام نشده است.",
+    "failedBody_other": "{{count}} اسکرین‌شات تحلیل نشد. خود اسکرین‌شات‌ها امن هستند — فقط تحلیل آن‌ها انجام نشده است.",
+    "tryAgain": "تلاش دوباره",
+    "emptyTitle": "چیزی منتظر شما نیست",
+    "emptyBody": "وقتی اسکرین‌شاتی تاریخ، مهلت یا کسی منتظر پاسخ داشته باشد، همین‌جا نمایش داده می‌شود."
+  },
+
+  "library": {
+    "title": "کتابخانه",
+    "emptyTitle": "کتابخانه‌تان خالی است",
+    "emptyBody": "اسکرین‌شات‌ها به‌طور خودکار و بر اساس روزی که گرفته‌اید، اینجا جمع می‌شوند."
+  },
+
+  "search": {
+    "title": "جستجو",
+    "placeholder": "قیمت‌ها، مکان‌ها، افراد، هر چیزی",
+    "resultCount_one": "{{count}} نتیجه",
+    "resultCount_other": "{{count}} نتیجه",
+    "searching": "در حال جستجو…",
+    "noMatches": "نتیجه‌ای یافت نشد",
+    "noMatchesBody": "ریکال در عنوان‌ها، خلاصه‌ها، برچسب‌ها و هر چیزی که از تحلیل استخراج شده جستجو می‌کند.",
+    "jumpTo": "رفتن به"
+  },
+
+  "settings": {
+    "title": "تنظیمات",
+    "sectionRecall": "ریکال",
+    "automaticDetection": "تشخیص خودکار اسکرین‌شات",
+    "automaticDetectionDetail": "اسکرین‌شات‌های جدید را بدون هیچ کاری از طرف شما پیدا می‌کند.",
+    "notifications": "اعلان‌ها",
+    "notificationsDetail": "فقط برای موارد زمان‌دار، حداکثر چند بار در روز.",
+    "notificationsOffTitle": "اعلان‌ها خاموش است",
+    "notificationsOffBody": "آن‌ها را برای ریکال در تنظیمات دستگاه روشن کنید.",
+    "sensitiveProtection": "محافظت از محتوای حساس",
+    "sensitiveProtectionDetail": "اسکرین‌شات‌هایی که شبیه رمز عبور، کد یا سند هستند، روی همین دستگاه می‌مانند.",
+    "language": "زبان",
+    "languageDetail": "زبان رابط کاربری و جهت متن را تغییر می‌دهد.",
+    "sectionPaused": "متوقف‌شده",
+    "sectionPause": "توقف ریکال",
+    "resume": "ازسرگیری ریکال",
+    "pause": "توقف ریکال",
+    "pauseDetail": "برای مدتی از پیدا کردن اسکرین‌شات‌های جدید دست بردارید.",
+    "pausePromptTitle": "توقف ریکال",
+    "pausePromptBody": "ریکال دیگر اسکرین‌شات‌های جدید را پیدا نمی‌کند.",
+    "pauseHour": "۱ ساعت",
+    "pauseTomorrow": "تا فردا",
+    "pauseIndefinite": "تا زمانی که خودم دوباره روشنش کنم",
+    "pausedUntil": "متوقف تا {{time}}",
+    "pausedIndefinite": "متوقف تا زمانی که خودتان دوباره روشنش کنید",
+    "sectionAccess": "دسترسی",
+    "photoLibrary": "کتابخانه عکس",
+    "permissionGranted": "دسترسی کامل — ریکال می‌تواند اسکرین‌شات‌های جدید را پیدا کند",
+    "permissionLimited": "دسترسی محدود — تشخیص خودکار کار نخواهد کرد",
+    "permissionDenied": "هنوز اعطا نشده",
+    "permissionBlocked": "مسدود شده — آن را در تنظیمات دستگاه تغییر دهید",
+    "permissionUndetermined": "هنوز درخواست نشده",
+    "detector": "آشکارساز اسکرین‌شات",
+    "detectorLinked": "ماژول نیتیو متصل است · {{status}}",
+    "detectorNotLinked": "متصل نیست — یک نسخه توسعه بسازید",
+    "analyzer": "تحلیل‌گر",
+    "analyzerVision": "AI Vision API",
+    "analyzerMock": "تحلیل‌گر آزمایشی — هیچ اسکرین‌شاتی از دستگاه خارج نمی‌شود",
+    "sectionSync": "همگام‌سازی",
+    "cloudSync": "پشتیبان‌گیری در Supabase",
+    "cloudSyncDetail": "فقط عنوان‌ها و تحلیل‌ها آپلود می‌شوند. اسکرین‌شات‌ها هرگز از دستگاه خارج نمی‌شوند.",
+    "sectionMaintenance": "نگهداری",
+    "retryFailed": "تلاش دوباره برای تحلیل‌های ناموفق",
+    "retryFailedDetail": "هر چیزی که ناموفق بوده را دوباره در صف قرار بده.",
+    "queued": "در صف قرار گرفت",
+    "nothingToRetry": "چیزی برای تلاش دوباره نیست",
+    "queuedBody_one": "{{count}} اسکرین‌شات دوباره در صف قرار گرفت.",
+    "queuedBody_other": "{{count}} اسکرین‌شات دوباره در صف قرار گرفت.",
+    "reset": "بازنشانی ریکال",
+    "resetDetail": "هر چیزی که ریکال سازمان‌دهی کرده پاک می‌شود. اسکرین‌شات‌های شما دست‌نخورده باقی می‌مانند.",
+    "resetPromptTitle": "ریکال بازنشانی شود؟",
+    "resetPromptBody": "هر چیزی که ریکال سازمان‌دهی کرده حذف خواهد شد. کتابخانه عکس شما تحت تأثیر قرار نمی‌گیرد.",
+    "resetConfirm": "بازنشانی"
+  },
+
+  "collection": {
+    "fallbackTitle": "مجموعه",
+    "count_one": "{{count}} اسکرین‌شات",
+    "count_other": "{{count}} اسکرین‌شات",
+    "emptyTitle": "فعلاً خالی است",
+    "emptyBody": "به‌محض اینکه ریکال اسکرین‌شات‌ها را تشخیص دهد، به این مجموعه منتقل می‌شوند."
+  },
+
+  "onboarding": {
+    "page1Title": "از هر چیزی اسکرین‌شات بگیرید.",
+    "page1Body": "ریکال آنچه اهمیت دارد را به‌خاطر می‌سپارد.",
+    "page2Title": "یک اسکرین‌شات، سه مرحله.",
+    "step1": "شما یک اسکرین‌شات می‌گیرید",
+    "step2": "ریکال آن را می‌فهمد",
+    "step3": "سازمان‌دهی می‌شود",
+    "example1From": "کفش ورزشی",
+    "example1To": "خرید",
+    "example2From": "رستوران",
+    "example2To": "مکان‌ها",
+    "example3From": "پیام",
+    "example3To": "بعداً پاسخ بده",
+    "example4From": "پرواز",
+    "example4To": "سفر",
+    "page3Title": "بدون آپلود.\nبدون سازمان‌دهی دستی.",
+    "page3Body1": "دقیقاً مثل همیشه اسکرین‌شات بگیرید.",
+    "page3Body2": "بقیه‌اش با ریکال.",
+    "page4Title": "یک مجوز.",
+    "page4Body": "ریکال برای تشخیص اسکرین‌شات‌های جدید و سازمان‌دهی خودکار آن‌ها به دسترسی نیاز دارد.",
+    "page4Detail": "فقط اسکرین‌شات‌ها را می‌خواند — و هر چیزی که حساس به‌نظر برسد هرگز از دستگاه شما خارج نمی‌شود.",
+    "permissionBlocked": "دسترسی کامل به عکس‌ها به ریکال داده نشد. تشخیص خودکار بدون آن کار نمی‌کند.",
+    "openDeviceSettings": "باز کردن تنظیمات دستگاه",
+    "page5Title": "همه‌چیز آماده است.",
+    "page5Body1": "فقط اسکرین‌شات بگیرید.",
+    "page5Body2": "بقیه‌اش با ریکال.",
+    "continue": "ادامه",
+    "enableRecall": "فعال‌سازی ریکال",
+    "start": "شروع استفاده از ریکال"
+  },
+
+  "screenshotDetail": {
+    "fallbackTitle": "اسکرین‌شات",
+    "keptPrivate": "محرمانه نگه داشته شد",
+    "keptPrivateReason": "این اسکرین‌شات حساس به‌نظر می‌رسید، پس هرگز برای تحلیل ارسال نشد.",
+    "manage": "مدیریت",
+    "markHandled": "علامت‌گذاری به‌عنوان انجام‌شده",
+    "archive": "بایگانی",
+    "removePromptTitle": "از ریکال حذف شود؟",
+    "removePromptBody": "خود اسکرین‌شات در کتابخانه عکس شما باقی می‌ماند.",
+    "remove": "حذف",
+    "removeFromRecall": "حذف از ریکال",
+    "analysedBy": "تحلیل‌شده توسط {{source}}",
+    "confidence": "٪{{pct}} اطمینان",
+    "sensitive": "حساس",
+    "detailsTitle": "جزئیات",
+    "probableIntent": "هدف احتمالی",
+    "people": "افراد",
+    "products": "محصولات",
+    "brands": "برندها",
+    "places": "مکان‌ها",
+    "prices": "قیمت‌ها",
+    "dates": "تاریخ‌ها",
+    "links": "لینک‌ها"
+  },
+
+  "screenshotRow": {
+    "keptPrivate": "محرمانه، روی همین دستگاه",
+    "organising": "در حال سازمان‌دهی…",
+    "failed": "قابل تحلیل نبود — دوباره تلاش می‌شود",
+    "newScreenshot": "اسکرین‌شات جدید",
+    "screenshot": "اسکرین‌شات"
+  },
+
+  "attentionCard": {
+    "ignore": "نادیده گرفتن"
+  },
+
+  "intent": {
+    "today": "امروز · {{time}}",
+    "tomorrow": "فردا · {{time}}",
+    "weekday": "{{weekday}} · {{time}}",
+    "monthDay": "{{monthDay}} · {{time}}",
+    "waitingOnPerson": "منتظر شماست · {{who}}",
+    "waitingOnReply": "منتظر پاسخ"
+  },
+
+  "actions": {
+    "alreadyPassed": "زمان آن گذشته است",
+    "reminderSet": "یادآور تنظیم شد",
+    "notificationsRequired": "برای تنظیم یادآور، اعلان‌ها را فعال کنید",
+    "remindTonight": "امشب به شما یادآوری می‌شود",
+    "filed": "ثبت شد",
+    "saved": "ذخیره شد",
+    "noLink": "این اسکرین‌شات لینکی ندارد"
+  },
+
+  "notifications": {
+    "reminderTitle": "یادآور ریکال",
+    "reminderBody": "می‌خواستید به این برگردید.",
+    "replyBody": "به‌نظر می‌رسد چیزی است که شاید بخواهید به آن پاسخ دهید."
+  }
+}

@@ -1,9 +1,10 @@
 import { Linking, Platform } from 'react-native';
 
+import { translate } from '@/localization/i18n';
 import { screenshotRepository } from '@/services/database';
 import { log } from '@/services/logger';
 import { notificationService } from '@/services/notifications/notificationService';
-import type { ScreenshotRecord, SuggestedAction } from '@/types';
+import type { Language, ScreenshotRecord, SuggestedAction } from '@/types';
 
 export interface ActionResult {
   /** Short confirmation to show the user, or `null` when nothing happened. */
@@ -19,7 +20,8 @@ export interface ActionResult {
  */
 export async function runSuggestedAction(
   record: ScreenshotRecord,
-  action: SuggestedAction
+  action: SuggestedAction,
+  language: Language = 'en'
 ): Promise<ActionResult> {
   switch (action.type) {
     case 'reminder':
@@ -30,14 +32,16 @@ export async function runSuggestedAction(
 
       if (fireAt <= Date.now()) {
         await resolve(record.id);
-        return { message: 'That has already passed', resolvedAttention: true };
+        return { message: translate(language, 'actions.alreadyPassed'), resolvedAttention: true };
       }
 
       const id = await notificationService.scheduleReminder(record, fireAt);
       await resolve(record.id);
 
       return {
-        message: id ? 'Reminder set' : 'Enable notifications to set reminders',
+        message: id
+          ? translate(language, 'actions.reminderSet')
+          : translate(language, 'actions.notificationsRequired'),
         resolvedAttention: true,
       };
     }
@@ -56,7 +60,7 @@ export async function runSuggestedAction(
 
     case 'open_url': {
       const url = action.url ?? record.analysis?.entities.urls?.[0];
-      if (!url) return { message: 'No link on this screenshot', resolvedAttention: false };
+      if (!url) return { message: translate(language, 'actions.noLink'), resolvedAttention: false };
 
       await openExternal(url);
       await resolve(record.id);
@@ -71,7 +75,7 @@ export async function runSuggestedAction(
 
       await notificationService.scheduleReminder(record, fireAt);
       await resolve(record.id);
-      return { message: 'You’ll be reminded tonight', resolvedAttention: true };
+      return { message: translate(language, 'actions.remindTonight'), resolvedAttention: true };
     }
 
     case 'archive': {
@@ -80,7 +84,7 @@ export async function runSuggestedAction(
         needsAttention: false,
         attentionResolvedAt: Date.now(),
       });
-      return { message: 'Filed', resolvedAttention: true };
+      return { message: translate(language, 'actions.filed'), resolvedAttention: true };
     }
 
     case 'wishlist':
@@ -91,7 +95,7 @@ export async function runSuggestedAction(
       // These are already true — the screenshot is saved and categorised. The
       // action just acknowledges it so it stops asking for attention.
       await resolve(record.id);
-      return { message: 'Saved', resolvedAttention: true };
+      return { message: translate(language, 'actions.saved'), resolvedAttention: true };
     }
   }
 }

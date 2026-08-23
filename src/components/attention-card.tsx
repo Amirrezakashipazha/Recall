@@ -4,6 +4,7 @@ import { ScreenshotThumb } from '@/components/screenshot-thumb';
 import { Card } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
+import { useTranslation } from '@/hooks/use-i18n';
 import { resolveAttention } from '@/services/intent';
 import type { ScreenshotRecord, SuggestedAction } from '@/types';
 
@@ -24,8 +25,9 @@ export function AttentionCard({
   onAct: (action: SuggestedAction) => void;
   onDismiss: () => void;
 }) {
+  const { t, language } = useTranslation();
   const analysis = record.analysis;
-  const verdict = analysis ? resolveAttention(analysis, record.createdAt) : null;
+  const verdict = analysis ? resolveAttention(analysis, record.createdAt, language) : null;
   const action = analysis?.suggestedActions[0];
 
   return (
@@ -52,7 +54,7 @@ export function AttentionCard({
           <View className="w-px bg-hairline dark:bg-hairline-dark" />
           <Touchable onPress={onDismiss} haptic={false} className="w-28 items-center py-3.5">
             <Text variant="callout" tone="tertiary">
-              Ignore
+              {t('attentionCard.ignore')}
             </Text>
           </Touchable>
         </View>

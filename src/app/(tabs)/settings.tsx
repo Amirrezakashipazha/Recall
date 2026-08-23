@@ -4,7 +4,9 @@ import { Alert, Switch, View } from 'react-native';
 import { Screen, SectionHeader, Separator } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
+import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
+import { LANGUAGES, LANGUAGE_META } from '@/localization/languages';
 import { getAIService } from '@/services/ai';
 import { resetDatabase } from '@/services/database';
 import {
@@ -18,10 +20,12 @@ import { notificationService } from '@/services/notifications/notificationServic
 import ScreenshotMonitor from '@modules/screenshot-monitor';
 import { useLibraryStore } from '@/store/libraryStore';
 import { describePause, useSettingsStore, type PauseOption } from '@/store/settingsStore';
+import type { Language } from '@/types';
 
 export default function SettingsScreen() {
   const settings = useSettingsStore();
   const refresh = useLibraryStore((state) => state.refresh);
+  const { t, language } = useTranslation();
 
   const [permission, setPermission] = useState<MediaPermissionStatus>('undetermined');
 
@@ -33,19 +37,19 @@ export default function SettingsScreen() {
     void loadPermission();
   }, [loadPermission]);
 
-  const pauseLabel = describePause(settings.pause);
+  const pauseLabel = describePause(settings.pause, language);
 
   return (
     <Screen>
       <View className="px-5 pb-1 pt-4">
-        <Text variant="title">Settings</Text>
+        <Text variant="title">{t('settings.title')}</Text>
       </View>
 
-      <SectionHeader title="Recall" />
+      <SectionHeader title={t('settings.sectionRecall')} />
       <Group>
         <SwitchRow
-          label="Automatic screenshot detection"
-          detail="Finds new screenshots without you doing anything."
+          label={t('settings.automaticDetection')}
+          detail={t('settings.automaticDetectionDetail')}
           value={settings.automaticDetection}
           onChange={async (value) => {
             await settings.update({ automaticDetection: value });
@@ -53,39 +57,50 @@ export default function SettingsScreen() {
             else await screenshotMonitorService.stop();
           }}
         />
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <SwitchRow
-          label="Notifications"
-          detail="Only for time-sensitive things, at most a few a day."
+          label={t('settings.notifications')}
+          detail={t('settings.notificationsDetail')}
           value={settings.notifications}
           onChange={async (value) => {
             if (value) {
               const granted = await notificationService.ensurePermission();
               if (!granted) {
-                Alert.alert(
-                  'Notifications are off',
-                  'Turn them on for Recall in your device settings.'
-                );
+                Alert.alert(t('settings.notificationsOffTitle'), t('settings.notificationsOffBody'));
                 return;
               }
             }
             await settings.update({ notifications: value });
           }}
         />
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <SwitchRow
-          label="Sensitive content protection"
-          detail="Screenshots that look like passwords, codes or documents stay on this device."
+          label={t('settings.sensitiveProtection')}
+          detail={t('settings.sensitiveProtectionDetail')}
           value={settings.sensitiveContentProtection}
           onChange={(value) => settings.update({ sensitiveContentProtection: value })}
         />
       </Group>
 
-      <SectionHeader title={pauseLabel ? 'Paused' : 'Pause Recall'} />
+      <SectionHeader title={t('settings.language')} />
+      <Group>
+        {LANGUAGES.map((code, index) => (
+          <View key={code}>
+            {index > 0 ? <Separator className="ms-5" /> : null}
+            <LanguageRow
+              code={code}
+              selected={code === language}
+              onSelect={() => void settings.setLanguage(code)}
+            />
+          </View>
+        ))}
+      </Group>
+
+      <SectionHeader title={pauseLabel ? t('settings.sectionPaused') : t('settings.sectionPause')} />
       <Group>
         {pauseLabel ? (
           <ActionRow
-            label="Resume Recall"
+            label={t('settings.resume')}
             detail={pauseLabel}
             onPress={async () => {
               await settings.resume();
@@ -94,18 +109,18 @@ export default function SettingsScreen() {
           />
         ) : (
           <ActionRow
-            label="Pause Recall"
-            detail="Stop discovering new screenshots for a while."
-            onPress={() => promptPause(settings.pauseFor)}
+            label={t('settings.pause')}
+            detail={t('settings.pauseDetail')}
+            onPress={() => promptPause(t, settings.pauseFor)}
           />
         )}
       </Group>
 
-      <SectionHeader title="Access" />
+      <SectionHeader title={t('settings.sectionAccess')} />
       <Group>
         <ActionRow
-          label="Photo library"
-          detail={describePermission(permission)}
+          label={t('settings.photoLibrary')}
+          detail={describePermission(t, permission)}
           onPress={async () => {
             if (permission === 'undetermined' || permission === 'denied') {
               const next = await mediaPermissions.request();
@@ -116,90 +131,85 @@ export default function SettingsScreen() {
             await mediaPermissions.openSettings();
           }}
         />
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <InfoRow
-          label="Screenshot detector"
+          label={t('settings.detector')}
           detail={
             ScreenshotMonitor.isAvailable
-              ? `Native module linked · ${screenshotMonitorService.getStatus()}`
-              : 'Not linked — build a development client'
+              ? t('settings.detectorLinked', { status: screenshotMonitorService.getStatus() })
+              : t('settings.detectorNotLinked')
           }
         />
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <InfoRow
-          label="Analyzer"
-          detail={
-            getAIService().name === 'vision'
-              ? 'AI Vision API'
-              : 'Mock analyzer — no screenshots leave this device'
-          }
+          label={t('settings.analyzer')}
+          detail={getAIService().name === 'vision' ? t('settings.analyzerVision') : t('settings.analyzerMock')}
         />
       </Group>
 
-      <SectionHeader title="Sync" />
+      <SectionHeader title={t('settings.sectionSync')} />
       <Group>
         <SwitchRow
-          label="Back up to Supabase"
-          detail="Uploads titles and analysis only. Screenshots never leave the device."
+          label={t('settings.cloudSync')}
+          detail={t('settings.cloudSyncDetail')}
           value={settings.cloudSync}
           onChange={(value) => settings.update({ cloudSync: value })}
         />
       </Group>
 
-      <SectionHeader title="Maintenance" />
+      <SectionHeader title={t('settings.sectionMaintenance')} />
       <Group>
         <ActionRow
-          label="Retry failed analyses"
-          detail="Put everything that failed back in the queue."
+          label={t('settings.retryFailed')}
+          detail={t('settings.retryFailedDetail')}
           onPress={async () => {
             const count = await screenshotQueue.retryFailed();
             Alert.alert(
-              count ? 'Queued' : 'Nothing to retry',
-              count ? `${count} screenshot${count === 1 ? '' : 's'} queued again.` : undefined
+              count ? t('settings.queued') : t('settings.nothingToRetry'),
+              count ? t('settings.queuedBody', { count }) : undefined
             );
           }}
         />
-        <Separator className="ml-5" />
+        <Separator className="ms-5" />
         <ActionRow
-          label="Reset Recall"
-          detail="Clears everything Recall has organised. Your screenshots are untouched."
+          label={t('settings.reset')}
+          detail={t('settings.resetDetail')}
           destructive
           onPress={() =>
-            Alert.alert(
-              'Reset Recall?',
-              'Everything Recall has organised will be deleted. Your photo library is not affected.',
-              [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                  text: 'Reset',
-                  style: 'destructive',
-                  onPress: async () => {
-                    await resetDatabase();
-                    await ScreenshotMonitor.resetProcessedState();
-                    await refresh();
-                  },
+            Alert.alert(t('settings.resetPromptTitle'), t('settings.resetPromptBody'), [
+              { text: t('common.cancel'), style: 'cancel' },
+              {
+                text: t('settings.resetConfirm'),
+                style: 'destructive',
+                onPress: async () => {
+                  await resetDatabase();
+                  await ScreenshotMonitor.resetProcessedState();
+                  await refresh();
                 },
-              ]
-            )
+              },
+            ])
           }
         />
       </Group>
 
       <View className="px-5 pb-6 pt-8">
         <Text variant="footnote" tone="tertiary">
-          Take the screenshot. Recall handles the rest.
+          {t('app.tagline')}
         </Text>
       </View>
     </Screen>
   );
 }
 
-function promptPause(pauseFor: (option: PauseOption) => Promise<void>) {
-  Alert.alert('Pause Recall', 'Recall will stop discovering new screenshots.', [
-    { text: '1 hour', onPress: () => void pauseAndStop(pauseFor, 'hour') },
-    { text: 'Until tomorrow', onPress: () => void pauseAndStop(pauseFor, 'tomorrow') },
-    { text: 'Until I turn it back on', onPress: () => void pauseAndStop(pauseFor, 'indefinite') },
-    { text: 'Cancel', style: 'cancel' },
+function promptPause(
+  t: ReturnType<typeof useTranslation>['t'],
+  pauseFor: (option: PauseOption) => Promise<void>
+) {
+  Alert.alert(t('settings.pausePromptTitle'), t('settings.pausePromptBody'), [
+    { text: t('settings.pauseHour'), onPress: () => void pauseAndStop(pauseFor, 'hour') },
+    { text: t('settings.pauseTomorrow'), onPress: () => void pauseAndStop(pauseFor, 'tomorrow') },
+    { text: t('settings.pauseIndefinite'), onPress: () => void pauseAndStop(pauseFor, 'indefinite') },
+    { text: t('common.cancel'), style: 'cancel' },
   ]);
 }
 
@@ -211,18 +221,21 @@ async function pauseAndStop(
   await screenshotMonitorService.stop();
 }
 
-function describePermission(status: MediaPermissionStatus): string {
+function describePermission(
+  t: ReturnType<typeof useTranslation>['t'],
+  status: MediaPermissionStatus
+): string {
   switch (status) {
     case 'granted':
-      return 'Full access — Recall can find new screenshots';
+      return t('settings.permissionGranted');
     case 'limited':
-      return 'Limited access — automatic discovery will not work';
+      return t('settings.permissionLimited');
     case 'denied':
-      return 'Not granted yet';
+      return t('settings.permissionDenied');
     case 'blocked':
-      return 'Blocked — change it in device settings';
+      return t('settings.permissionBlocked');
     default:
-      return 'Not requested yet';
+      return t('settings.permissionUndetermined');
   }
 }
 
@@ -261,6 +274,29 @@ function SwitchRow({
         trackColor={{ true: theme.accent, false: theme.hairline }}
       />
     </View>
+  );
+}
+
+function LanguageRow({
+  code,
+  selected,
+  onSelect,
+}: {
+  code: Language;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <Touchable onPress={onSelect} className="flex-row items-center gap-4 px-5 py-4">
+      <View className="flex-1">
+        <Text variant="body">{LANGUAGE_META[code].nativeLabel}</Text>
+      </View>
+      {selected ? (
+        <Text variant="callout" tone="accent" className="font-medium">
+          ✓
+        </Text>
+      ) : null}
+    </Touchable>
   );
 }
 

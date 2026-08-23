@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { Platform, type ColorValue } from 'react-native';
 
+import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
 import { useLibraryStore } from '@/store/libraryStore';
 
@@ -15,6 +16,7 @@ type IconName = React.ComponentProps<typeof Ionicons>['name'];
  */
 export default function TabsLayout() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const attentionCount = useLibraryStore((state) => state.attention.length);
 
   const icon =
@@ -40,27 +42,27 @@ export default function TabsLayout() {
       }}>
       <Tabs.Screen
         name="index"
-        options={{ title: 'Home', tabBarIcon: icon('home-outline', 'home') }}
+        options={{ title: t('tabs.home'), tabBarIcon: icon('home-outline', 'home') }}
       />
       <Tabs.Screen
         name="library"
-        options={{ title: 'Library', tabBarIcon: icon('albums-outline', 'albums') }}
+        options={{ title: t('tabs.library'), tabBarIcon: icon('albums-outline', 'albums') }}
       />
       <Tabs.Screen
         name="inbox"
         options={{
-          title: 'Inbox',
+          title: t('tabs.inbox'),
           tabBarIcon: icon('file-tray-outline', 'file-tray'),
           tabBarBadge: attentionCount > 0 ? attentionCount : undefined,
         }}
       />
       <Tabs.Screen
         name="search"
-        options={{ title: 'Search', tabBarIcon: icon('search-outline', 'search') }}
+        options={{ title: t('tabs.search'), tabBarIcon: icon('search-outline', 'search') }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: 'Settings', tabBarIcon: icon('options-outline', 'options') }}
+        options={{ title: t('tabs.settings'), tabBarIcon: icon('options-outline', 'options') }}
       />
     </Tabs>
   );

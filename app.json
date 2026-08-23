@@ -73,7 +73,13 @@
         }
       ],
       "expo-sqlite",
-      "expo-background-task"
+      "expo-background-task",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

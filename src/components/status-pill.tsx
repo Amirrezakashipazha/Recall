@@ -9,15 +9,15 @@ import Animated, {
 import { useEffect } from 'react';
 
 import { Text } from '@/components/ui/text';
+import { useTranslation } from '@/hooks/use-i18n';
 import type { ScreenshotMonitorStatus } from '@/types';
 
-const COPY: Record<ScreenshotMonitorStatus, { label: string; tone: 'live' | 'warn' | 'tertiary' }> =
-  {
-    active: { label: 'Active', tone: 'live' },
-    paused: { label: 'Paused', tone: 'tertiary' },
-    permission_required: { label: 'Needs photo access', tone: 'warn' },
-    background_restricted: { label: 'Limited in background', tone: 'warn' },
-  };
+const COPY: Record<ScreenshotMonitorStatus, { key: string; tone: 'live' | 'warn' | 'tertiary' }> = {
+  active: { key: 'status.active', tone: 'live' },
+  paused: { key: 'status.paused', tone: 'tertiary' },
+  permission_required: { key: 'status.permissionRequired', tone: 'warn' },
+  background_restricted: { key: 'status.backgroundRestricted', tone: 'warn' },
+};
 
 const DOT_COLOR: Record<ScreenshotMonitorStatus, string> = {
   active: 'bg-live',
@@ -29,6 +29,7 @@ const DOT_COLOR: Record<ScreenshotMonitorStatus, string> = {
 /** The "● Active" line on Home — Recall's only status indicator. */
 export function StatusPill({ status }: { status: ScreenshotMonitorStatus }) {
   const pulse = useSharedValue(1);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (status !== 'active') {
@@ -43,13 +44,13 @@ export function StatusPill({ status }: { status: ScreenshotMonitorStatus }) {
   }, [pulse, status]);
 
   const dotStyle = useAnimatedStyle(() => ({ opacity: pulse.value }));
-  const { label, tone } = COPY[status];
+  const { key, tone } = COPY[status];
 
   return (
     <View className="flex-row items-center gap-2">
       <Animated.View style={dotStyle} className={`h-2 w-2 rounded-full ${DOT_COLOR[status]}`} />
       <Text variant="callout" tone={tone}>
-        {label}
+        {t(key)}
       </Text>
     </View>
   );

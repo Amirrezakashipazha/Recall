@@ -1,9 +1,11 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { translate } from '@/localization/i18n';
 import { keyValueStore } from '@/services/database';
 import { describeMoment } from '@/services/intent';
 import { log } from '@/services/logger';
+import { currentSettings } from '@/store/settingsStore';
 import type { NotificationPriority, ScreenshotRecord } from '@/types';
 
 const CHANNEL_ID = 'recall-attention';
@@ -90,10 +92,12 @@ class ExpoNotificationService implements NotificationService {
 
     const seconds = Math.max(1, Math.round((at - Date.now()) / 1000));
 
+    const language = currentSettings().language;
+
     return Notifications.scheduleNotificationAsync({
       content: {
-        title: record.title ?? 'Recall reminder',
-        body: record.summary ?? 'You wanted to come back to this.',
+        title: record.title ?? translate(language, 'notifications.reminderTitle'),
+        body: record.summary ?? translate(language, 'notifications.reminderBody'),
         data: { screenshotId: record.id },
         ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
       },
@@ -112,7 +116,7 @@ class ExpoNotificationService implements NotificationService {
     if (this.channelReady || Platform.OS !== 'android') return;
 
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Needs attention',
+      name: translate(currentSettings().language, 'home.needsAttention'),
       importance: Notifications.AndroidImportance.DEFAULT,
       lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
       vibrationPattern: [0, 120],
@@ -157,7 +161,8 @@ class ExpoNotificationService implements NotificationService {
  * tomorrow at 8:35 AM" is. The priority carries that judgement.
  */
 export function decideNotification(record: ScreenshotRecord): NotificationDecision {
-  const title = record.title ?? 'New screenshot';
+  const language = currentSettings().language;
+  const title = record.title ?? translate(language, 'screenshotRow.newScreenshot');
   const analysis = record.analysis;
 
   if (!analysis || !record.needsAttention) {
@@ -169,7 +174,7 @@ export function decideNotification(record: ScreenshotRecord): NotificationDecisi
 
   if (Number.isFinite(due)) {
     const untilDue = due - Date.now();
-    const when = describeMoment(due);
+    const when = describeMoment(due, language);
 
     if (untilDue <= 48 * 3_600_000) {
       return { priority: 'high', title: `${title} — ${when}`, body: record.summary ?? '' };
@@ -181,7 +186,7 @@ export function decideNotification(record: ScreenshotRecord): NotificationDecisi
     return {
       priority: 'medium',
       title,
-      body: 'This looks like something you may want to reply to.',
+      body: translate(language, 'notifications.replyBody'),
     };
   }
 

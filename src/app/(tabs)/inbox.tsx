@@ -6,6 +6,7 @@ import { AttentionCard } from '@/components/attention-card';
 import { ScreenshotRow } from '@/components/screenshot-row';
 import { Button, Card, EmptyState, Screen, SectionHeader } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
+import { useTranslation } from '@/hooks/use-i18n';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotQueue } from '@/services/screenshots';
 import { useLibraryStore } from '@/store/libraryStore';
@@ -17,6 +18,7 @@ import type { ScreenshotJobStatus } from '@/types';
  */
 export default function InboxScreen() {
   const router = useRouter();
+  const { t, language } = useTranslation();
 
   const attention = useLibraryStore((state) => state.attention);
   const recent = useLibraryStore((state) => state.recent);
@@ -50,17 +52,17 @@ export default function InboxScreen() {
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       <View className="px-5 pb-1 pt-4">
-        <Text variant="title">Inbox</Text>
+        <Text variant="title">{t('inbox.title')}</Text>
         {inFlight > 0 ? (
           <Text variant="callout" tone="secondary" className="mt-2">
-            {inFlight} screenshot{inFlight === 1 ? '' : 's'} still being organised
+            {t('inbox.inFlight', { count: inFlight })}
           </Text>
         ) : null}
       </View>
 
       {attention.length ? (
         <>
-          <SectionHeader title="Needs a decision" />
+          <SectionHeader title={t('inbox.needsDecision')} />
           {attention.map((record) => (
             <AttentionCard
               key={record.id}
@@ -68,7 +70,7 @@ export default function InboxScreen() {
               onOpen={() => router.push(`/screenshot/${record.id}`)}
               onDismiss={() => void resolveAttentionFor(record.id)}
               onAct={async (action) => {
-                await runSuggestedAction(record, action);
+                await runSuggestedAction(record, action, language);
                 await refresh();
               }}
             />
@@ -78,14 +80,13 @@ export default function InboxScreen() {
 
       {failed > 0 ? (
         <>
-          <SectionHeader title="Could not be analysed" />
+          <SectionHeader title={t('inbox.couldNotAnalyse')} />
           <Card className="mx-5 mb-3 p-4">
             <Text variant="footnote" tone="secondary">
-              {failed} screenshot{failed === 1 ? '' : 's'} failed to analyse. The screenshots
-              themselves are safe — only the analysis is missing.
+              {t('inbox.failedBody', { count: failed })}
             </Text>
             <Button
-              label="Try again"
+              label={t('inbox.tryAgain')}
               variant="secondary"
               className="mt-4 self-start"
               onPress={async () => {
@@ -106,10 +107,7 @@ export default function InboxScreen() {
       ) : null}
 
       {!attention.length && failed === 0 ? (
-        <EmptyState
-          title="Nothing needs you"
-          body="When a screenshot has a date, a deadline or someone waiting on a reply, it shows up here."
-        />
+        <EmptyState title={t('inbox.emptyTitle')} body={t('inbox.emptyBody')} />
       ) : null}
     </Screen>
   );

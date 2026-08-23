@@ -45,21 +45,10 @@ export const Fonts = Platform.select({
   web: { sans: 'var(--font-display)', rounded: 'var(--font-rounded)', mono: 'var(--font-mono)' },
 });
 
-/** Human labels for the smart collections. */
-export const CategoryLabels: Record<string, string> = {
-  shopping: 'Shopping',
-  places: 'Places',
-  food: 'Food',
-  events: 'Events',
-  travel: 'Travel',
-  messages: 'Messages',
-  tasks: 'Tasks',
-  ideas: 'Ideas',
-  reading: 'Read Later',
-  entertainment: 'Watch',
-  receipts: 'Receipts',
-  other: 'Everything else',
-};
+/**
+ * Human labels for the smart collections live in the translation files
+ * (`categories.*`) — look them up with `t(`categories.${category}`)`.
+ */
 
 /** Order collections appear in on Home and Library. */
 export const CollectionOrder = [
