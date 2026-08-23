@@ -56,21 +56,18 @@ class ScreenshotMonitorModule : Module() {
     Events("onScreenshotDetected", "onStatusChanged")
 
     AsyncFunction("start") {
-      if (!hasMediaPermission()) {
-        emitStatus()
-        return@AsyncFunction
-      }
+      if (hasMediaPermission()) {
+        if (!ledger.isSeeded) {
+          // Start the clock at install time — Recall organises what you capture
+          // from now on, it does not import your photo history.
+          ledger.seed(scanner.latestImageId(), System.currentTimeMillis())
+        }
 
-      if (!ledger.isSeeded) {
-        // Start the clock at install time — Recall organises what you capture
-        // from now on, it does not import your photo history.
-        ledger.seed(scanner.latestImageId(), System.currentTimeMillis())
+        registerObserver()
+        isRunning = true
+        launchScan()
       }
-
-      registerObserver()
-      isRunning = true
       emitStatus()
-      launchScan()
     }
 
     AsyncFunction("stop") {
@@ -155,11 +152,7 @@ class ScreenshotMonitorModule : Module() {
     }
   }
 
-  /**
-   * Fire-and-forget rescan. Returns Unit so the calling `AsyncFunction` block
-   * infers a Unit return type — a trailing `Job` widens it to `Any?` and makes
-   * the early `return@AsyncFunction` above illegal.
-   */
+  /** Fire-and-forget rescan; returns Unit rather than the `Job` from `scope.launch`. */
   private fun launchScan() {
     scope.launch { scanAndEmit() }
   }
