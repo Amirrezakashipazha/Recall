@@ -162,7 +162,7 @@ under a new id.
 The mock analyzer is the default. To use a real vision model:
 
 ```bash
-supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+supabase secrets set GEMINI_API_KEY=...
 supabase functions deploy analyze-screenshot
 ```
 

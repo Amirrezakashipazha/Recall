@@ -63,7 +63,8 @@
     "ios": "expo run:ios",
     "prebuild": "expo prebuild --clean",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "dev:web": "expo start -c --web"
   },
   "private": true,
   "packageManager": "pnpm@10.29.1",

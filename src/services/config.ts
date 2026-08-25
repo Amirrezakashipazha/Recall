@@ -1,9 +1,9 @@
 /**
  * Runtime configuration, read from `EXPO_PUBLIC_*` environment variables.
  *
- * Anything here is embedded in the app bundle and is therefore public. The
- * model API key deliberately does **not** live here — screenshots are sent to
- * Recall's own analysis endpoint, which holds the key server-side.
+ * Anything here is embedded in the app bundle and is therefore public. Prefer
+ * `analysisEndpoint`, which keeps the model key on a server; `geminiApiKey` is
+ * the no-server alternative and is readable by anyone who unzips the APK.
  */
 
 function env(name: string): string | undefined {
@@ -18,6 +18,15 @@ export const config = {
    */
   analysisEndpoint: env('EXPO_PUBLIC_RECALL_ANALYSIS_URL'),
 
+  /**
+   * Calls Gemini directly from the device, with no endpoint to deploy. Used
+   * only when `analysisEndpoint` is unset — see `geminiAIService` for why the
+   * server path is preferred for anything distributed.
+   */
+  geminiApiKey: env('EXPO_PUBLIC_GEMINI_API_KEY'),
+  /** Overrides the default model, e.g. to a Flash-Lite variant. */
+  geminiModel: env('EXPO_PUBLIC_GEMINI_MODEL'),
+
   supabaseUrl: env('EXPO_PUBLIC_SUPABASE_URL'),
   supabaseAnonKey: env('EXPO_PUBLIC_SUPABASE_ANON_KEY'),
 
@@ -29,4 +38,5 @@ export const config = {
 } as const;
 
 export const hasCloudAnalysis = Boolean(config.analysisEndpoint) && !config.forceMockAI;
+export const hasDirectAnalysis = Boolean(config.geminiApiKey) && !config.forceMockAI;
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey);

@@ -6,13 +6,18 @@
  * inside the app binary would be readable by anyone who unzips it.
  *
  * Deploy:
- *   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+ *   supabase secrets set GEMINI_API_KEY=...
  *   supabase functions deploy analyze-screenshot
  */
 
-import Anthropic from 'npm:@anthropic-ai/sdk@^0.70.0';
+import { GoogleGenAI } from 'npm:@google/genai@^2.18.0';
 
-const MODEL = 'claude-opus-5';
+/**
+ * Overridable because free-tier model availability moves around: if this model
+ * is not free on your project, set GEMINI_MODEL to a Flash-Lite variant rather
+ * than editing and redeploying.
+ */
+const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.7-flash';
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 
 const CORS_HEADERS = {
@@ -146,9 +151,9 @@ Deno.serve(async (request: Request) => {
     return json({ error: 'Method not allowed' }, 405);
   }
 
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) {
-    return json({ error: 'ANTHROPIC_API_KEY is not configured' }, 500);
+    return json({ error: 'GEMINI_API_KEY is not configured' }, 500);
   }
 
   let body: {
@@ -176,55 +181,63 @@ Deno.serve(async (request: Request) => {
   const offsetMinutes = body.timezoneOffsetMinutes ?? 0;
   const localCaptureTime = new Date(capturedAt - offsetMinutes * 60_000).toISOString();
 
-  const client = new Anthropic({ apiKey });
+  const client = new GoogleGenAI({ apiKey });
 
   try {
-    const response = await client.beta.messages.create({
+    const interaction = await client.interactions.create({
       model: MODEL,
-      max_tokens: 4096,
-      // Refusals arrive as HTTP 200 with stop_reason "refusal"; "default"
-      // fallbacks let the server retry on a suitable model instead.
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system: SYSTEM_PROMPT,
-      output_config: {
-        effort: 'medium',
-        format: { type: 'json_schema', schema: ANALYSIS_SCHEMA },
-      },
-      messages: [
+      system_instruction: SYSTEM_PROMPT,
+      input: [
+        { type: 'image', data: base64, mime_type: mediaType },
         {
-          role: 'user',
-          content: [
-            { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } },
-            {
-              type: 'text',
-              text: `This screenshot was captured at ${localCaptureTime} in the user's local time. Resolve any relative dates against it.`,
-            },
-          ],
+          type: 'text',
+          text: `This screenshot was captured at ${localCaptureTime} in the user's local time. Resolve any relative dates against it.`,
         },
       ],
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: ANALYSIS_SCHEMA,
+      },
     });
 
-    if (response.stop_reason === 'refusal') {
-      return json({ error: 'Analysis was declined for this screenshot' }, 422);
-    }
+    const text = interaction.output_text;
 
-    const text = response.content.find(
-      (block): block is { type: 'text'; text: string } => block.type === 'text'
-    )?.text;
-
+    // A safety block comes back as a well-formed interaction with no text
+    // rather than throwing, so an empty output is the refusal path.
     if (!text) {
       return json({ error: 'Model returned no analysis' }, 502);
     }
 
-    return json({ analysis: JSON.parse(text), model: response.model });
+    let analysis: unknown;
+    try {
+      analysis = JSON.parse(text);
+    } catch {
+      return json({ error: 'Model returned malformed JSON' }, 502);
+    }
+
+    return json({ analysis, model: MODEL });
   } catch (error) {
-    const status = error instanceof Anthropic.APIError ? error.status ?? 502 : 502;
     const message = error instanceof Error ? error.message : 'Analysis failed';
     console.error('[recall] analysis failed', message);
-    return json({ error: message }, status);
+    return json({ error: message }, statusFor(error));
   }
 });
+
+/**
+ * The client only retries on 429 and 5xx, so quota and availability failures
+ * have to surface as those. Free-tier daily limits are the common case here —
+ * reporting one as a permanent error silently drops the screenshot.
+ */
+function statusFor(error: unknown): number {
+  const status = (error as { status?: unknown } | null)?.status;
+  if (typeof status === 'number') return status;
+
+  const message = error instanceof Error ? error.message : '';
+  if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests/i.test(message)) return 429;
+  if (/UNAVAILABLE|INTERNAL|DEADLINE_EXCEEDED|overloaded/i.test(message)) return 503;
+  return 502;
+}
 
 function json(payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {

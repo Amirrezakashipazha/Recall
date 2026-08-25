@@ -3,5 +3,11 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+
+  // Edge functions are Deno, the app is Node. Scoping the Deno language server
+  // to this one path keeps `npm:` specifiers and the `Deno` global resolving
+  // there without taking over TypeScript for the Expo app.
+  "deno.enablePaths": ["supabase/functions"],
+  "deno.lint": true
 }
