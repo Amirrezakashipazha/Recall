@@ -60,7 +60,15 @@
     "attentionCount_one": "{{count}} thing needs your attention.",
     "attentionCount_other": "{{count}} things need your attention.",
     "summaryNoAttention": "{{organised}}. Nothing needs you.",
-    "summaryWithAttention": "{{organised}}.\n{{attention}}"
+    "summaryWithAttention": "{{organised}}.\n{{attention}}",
+    "uploadAction": "Analyse a photo",
+    "uploadInProgress": "Analysing…",
+    "uploadPermissionTitle": "Photo access needed",
+    "uploadPermissionBody": "Recall needs permission to open your photo library to pick an image.",
+    "uploadWithheldTitle": "Left out for privacy",
+    "uploadWithheldBody": "This photo looked like it might contain sensitive information, so Recall didn’t analyse it.",
+    "uploadFailedTitle": "Couldn’t analyse that photo",
+    "uploadFailedBody": "Something went wrong during analysis. Please try again."
   },
 
   "inbox": {

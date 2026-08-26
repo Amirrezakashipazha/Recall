@@ -4,6 +4,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, useSegments }
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -73,7 +74,9 @@ export default function RootLayout() {
  * Sends first-time users to onboarding, and keeps everyone else out of it.
  *
  * Recall cannot do anything at all until photo access is granted, so this is a
- * gate rather than a suggestion.
+ * gate rather than a suggestion. Web has no photo-library concept at all (see
+ * mediaPermissions.web.ts) — the intro and permission ask would have nothing
+ * to grant, so web skips straight past the gate.
  */
 function useOnboardingGate(ready: boolean) {
   const router = useRouter();
@@ -83,6 +86,7 @@ function useOnboardingGate(ready: boolean) {
 
   useEffect(() => {
     if (!ready || !hydrated) return;
+    if (Platform.OS === 'web') return;
 
     const inOnboarding = segments[0] === 'onboarding';
 

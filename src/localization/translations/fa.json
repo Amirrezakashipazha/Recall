@@ -60,7 +60,15 @@
     "attentionCount_one": "{{count}} مورد منتظر توجه شماست.",
     "attentionCount_other": "{{count}} مورد منتظر توجه شماست.",
     "summaryNoAttention": "{{organised}}. چیزی منتظر شما نیست.",
-    "summaryWithAttention": "{{organised}}.\n{{attention}}"
+    "summaryWithAttention": "{{organised}}.\n{{attention}}",
+    "uploadAction": "تحلیل یک عکس",
+    "uploadInProgress": "در حال تحلیل…",
+    "uploadPermissionTitle": "دسترسی به تصاویر لازم است",
+    "uploadPermissionBody": "برای انتخاب یک عکس، Recall به دسترسی کتابخانه تصاویر نیاز دارد.",
+    "uploadWithheldTitle": "به دلیل حریم خصوصی کنار گذاشته شد",
+    "uploadWithheldBody": "به نظر می‌رسید این عکس ممکن است حاوی اطلاعات حساس باشد، بنابراین Recall آن را تحلیل نکرد.",
+    "uploadFailedTitle": "تحلیل این عکس ممکن نشد",
+    "uploadFailedBody": "مشکلی در حین تحلیل رخ داد. لطفاً دوباره تلاش کنید."
   },
 
   "inbox": {

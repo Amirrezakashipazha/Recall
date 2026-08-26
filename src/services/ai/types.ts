@@ -1,4 +1,4 @@
-import type { ScreenshotAnalysis } from '@/types';
+import type { Language, ScreenshotAnalysis } from '@/types';
 
 export interface AnalysisContext {
   /** Platform asset id — lets a deterministic mock stay stable per screenshot. */
@@ -11,6 +11,8 @@ export interface AnalysisContext {
   /** Already-compressed image bytes, so the pipeline only prepares them once. */
   base64?: string;
   mimeType?: string;
+  /** The app's selected language — free-text output should be written in it. */
+  language?: Language;
 }
 
 /**

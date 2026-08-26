@@ -61,6 +61,7 @@ class VisionScreenshotAIService implements ScreenshotAIService {
           // Sent so the model can resolve "tomorrow at 8:35" against the user's
           // own clock rather than UTC.
           timezoneOffsetMinutes: new Date().getTimezoneOffset(),
+          language: context.language,
         }),
         signal: controller.signal,
       });

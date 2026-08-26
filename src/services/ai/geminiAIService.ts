@@ -1,4 +1,4 @@
-import type { ScreenshotAnalysis } from '@/types';
+import type { Language, ScreenshotAnalysis } from '@/types';
 
 import { config } from '@/services/config';
 import { log } from '@/services/logger';
@@ -34,6 +34,17 @@ Titles are the name of the thing, not a description of the image: "Sony WH-1000X
 Suggest at most two actions, and only ones that follow from the intent. A saved article does not need a calendar entry.
 
 If the screenshot shows credentials, one-time codes, recovery phrases, card numbers, identity documents or medical records, set category to "other", leave every entity array empty, and use the summary line "Sensitive content — not analysed."`;
+
+/**
+ * Only free text the model writes itself gets translated — enum fields
+ * (`category`, `likelyIntent`, `suggestedActions[].type`) must stay in
+ * English since the app matches on them, and extracted entity values should
+ * stay in whatever language they appear on screen rather than being guessed
+ * at by the model.
+ */
+const LANGUAGE_INSTRUCTIONS: Partial<Record<Language, string>> = {
+  fa: 'Write "title", "summary", "tags" and every "suggestedActions[].label" in Persian (Farsi). Keep "category", "likelyIntent" and "suggestedActions[].type" as their exact English enum values — never translate those. Leave extracted entity values (people, products, brands, locations) in whatever language they appear on screen.',
+};
 
 /**
  * Analyses screenshots by calling Gemini straight from the device.
@@ -72,6 +83,11 @@ class GeminiScreenshotAIService implements ScreenshotAIService {
     ).toISOString();
 
     const model = config.geminiModel ?? DEFAULT_MODEL;
+    const languageInstruction = context.language ? LANGUAGE_INSTRUCTIONS[context.language] : undefined;
+    const systemInstruction = languageInstruction
+      ? `${SYSTEM_PROMPT}\n\n${languageInstruction}`
+      : SYSTEM_PROMPT;
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -81,7 +97,7 @@ class GeminiScreenshotAIService implements ScreenshotAIService {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          system_instruction: { parts: [{ text: systemInstruction }] },
           contents: [
             {
               role: 'user',

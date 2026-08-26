@@ -1,6 +1,8 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { RefreshControl, View } from 'react-native';
+import { Alert, RefreshControl, View } from 'react-native';
 
 import { AttentionCard } from '@/components/attention-card';
 import { CollectionTile } from '@/components/collection-tile';
@@ -12,14 +14,16 @@ import { Text } from '@/components/ui/text';
 import { CollectionOrder } from '@/constants/theme';
 import { useTranslation } from '@/hooks/use-i18n';
 import { useMonitorStatus } from '@/hooks/use-monitor-status';
+import { useTheme } from '@/hooks/use-theme';
 import { runSuggestedAction } from '@/services/actions';
-import { screenshotMonitorService, screenshotQueue } from '@/services/screenshots';
+import { analyzeManualUpload, screenshotMonitorService, screenshotQueue } from '@/services/screenshots';
 import { useLibraryStore } from '@/store/libraryStore';
 import { describePause, useSettingsStore } from '@/store/settingsStore';
 import type { ScreenshotCategory } from '@/types';
 
 export default function HomeScreen() {
   const router = useRouter();
+  const theme = useTheme();
   const status = useMonitorStatus();
   const { t, language } = useTranslation();
 
@@ -32,6 +36,7 @@ export default function HomeScreen() {
 
   const pause = useSettingsStore((state) => state.pause);
   const [refreshing, setRefreshing] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -41,13 +46,55 @@ export default function HomeScreen() {
     setRefreshing(false);
   }, [refresh]);
 
+  const onManualUpload = useCallback(async () => {
+    if (uploading) return;
+
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert(t('home.uploadPermissionTitle'), t('home.uploadPermissionBody'));
+      return;
+    }
+
+    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'] });
+    if (picked.canceled || !picked.assets.length) return;
+
+    setUploading(true);
+    try {
+      const asset = picked.assets[0];
+      const outcome = await analyzeManualUpload(asset.uri, asset.fileName ?? null);
+      await refresh();
+
+      if (outcome.kind === 'analyzed' || outcome.kind === 'duplicate') {
+        router.push(`/screenshot/${outcome.record.id}`);
+      } else if (outcome.kind === 'withheld') {
+        Alert.alert(t('home.uploadWithheldTitle'), t('home.uploadWithheldBody'));
+      } else {
+        Alert.alert(t('home.uploadFailedTitle'), t('home.uploadFailedBody'));
+      }
+    } finally {
+      setUploading(false);
+    }
+  }, [refresh, router, t, uploading]);
+
   const collections = CollectionOrder.filter((category) => (counts[category] ?? 0) > 0);
   const pauseLabel = describePause(pause, language);
 
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       <View className="px-5 pb-2 pt-4">
-        <Text variant="display">{t('app.name')}</Text>
+        <View className="flex-row items-start justify-between">
+          <Text variant="display">{t('app.name')}</Text>
+          <Touchable
+            onPress={() => void onManualUpload()}
+            disabled={uploading}
+            className="h-10 w-10 items-center justify-center rounded-full border border-hairline dark:border-hairline-dark">
+            <Ionicons
+              name={uploading ? 'hourglass-outline' : 'add'}
+              size={20}
+              color={theme.text}
+            />
+          </Touchable>
+        </View>
         <View className="mt-3">
           <StatusPill status={pauseLabel ? 'paused' : status} />
         </View>
@@ -127,7 +174,17 @@ export default function HomeScreen() {
             />
           ))
       ) : (
-        <EmptyState title={t('home.emptyTitle')} body={t('home.emptyBody')} />
+        <EmptyState
+          title={t('home.emptyTitle')}
+          body={t('home.emptyBody')}
+          action={
+            <Button
+              label={uploading ? t('home.uploadInProgress') : t('home.uploadAction')}
+              variant="secondary"
+              onPress={() => void onManualUpload()}
+            />
+          }
+        />
       )}
 
       {collections.length ? (

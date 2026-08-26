@@ -88,6 +88,7 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     width: prepared.width,
     height: prepared.height,
     fileName: record.fileName,
+    language: settings.language,
   });
 
   // 5. Persist, then decide whether the user needs to know.

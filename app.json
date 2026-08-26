@@ -13,7 +13,7 @@
       "bundleIdentifier": "com.recallapp.recall",
       "supportsTablet": true,
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Recall needs access to your photo library so it can detect new screenshots and organize them automatically. You never have to pick a screenshot yourself.",
+        "NSPhotoLibraryUsageDescription": "Recall needs access to your photo library so it can detect new screenshots and let you pick photos to analyze.",
         "NSPhotoLibraryAddUsageDescription": "Recall saves organized copies of screenshots back to your library when you ask it to."
       }
     },

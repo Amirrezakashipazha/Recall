@@ -142,6 +142,17 @@ Suggest at most two actions, and only ones that follow from the intent. A saved 
 
 If the screenshot shows credentials, one-time codes, recovery phrases, card numbers, identity documents or medical records, set category to "other", leave every entity array empty, and use the summary line "Sensitive content — not analysed."`;
 
+/**
+ * Only free text the model writes itself gets translated — enum fields
+ * (`category`, `likelyIntent`, `suggestedActions[].type`) must stay in
+ * English since the app matches on them, and extracted entity values should
+ * stay in whatever language they appear on screen rather than being guessed
+ * at by the model.
+ */
+const LANGUAGE_INSTRUCTIONS: Record<string, string> = {
+  fa: 'Write "title", "summary", "tags" and every "suggestedActions[].label" in Persian (Farsi). Keep "category", "likelyIntent" and "suggestedActions[].type" as their exact English enum values — never translate those. Leave extracted entity values (people, products, brands, locations) in whatever language they appear on screen.',
+};
+
 Deno.serve(async (request: Request) => {
   if (request.method === 'OPTIONS') {
     return new Response('ok', { headers: CORS_HEADERS });
@@ -160,6 +171,7 @@ Deno.serve(async (request: Request) => {
     image?: { base64?: string; mimeType?: string };
     capturedAt?: number;
     timezoneOffsetMinutes?: number;
+    language?: string;
   };
 
   try {
@@ -183,10 +195,15 @@ Deno.serve(async (request: Request) => {
 
   const client = new GoogleGenAI({ apiKey });
 
+  const languageInstruction = body.language ? LANGUAGE_INSTRUCTIONS[body.language] : undefined;
+  const systemInstruction = languageInstruction
+    ? `${SYSTEM_PROMPT}\n\n${languageInstruction}`
+    : SYSTEM_PROMPT;
+
   try {
     const interaction = await client.interactions.create({
       model: MODEL,
-      system_instruction: SYSTEM_PROMPT,
+      system_instruction: systemInstruction,
       input: [
         { type: 'image', data: base64, mime_type: mediaType },
         {
