@@ -1,0 +1,15 @@
+# Build context excludes for the Android APK Docker build.
+# NOTE: .env is intentionally NOT excluded — EXPO_PUBLIC_* vars need to be
+# present at prebuild/bundle time, same as they are for local `eas build`.
+
+.git
+.expo
+node_modules
+node_modules_stale_326100786
+android
+ios
+dist
+web-build
+.vscode
+.claude
+*.orig.*

@@ -1,0 +1,180 @@
+# NOTE: deliberately no `# syntax=docker/dockerfile:1` directive. That line makes
+# BuildKit pull the frontend image from Docker Hub, which is unreachable from
+# here (`failed to fetch anonymous token: ... EOF`) and would be the only
+# Docker Hub dependency in this build — everything else comes from ghcr.io.
+# Docker 28's builtin frontend already supports the two features this file
+# needs from it: RUN heredocs and `--mount=type=cache`.
+#
+# Local, rate-limit-free replacement for `eas build --platform android --profile preview`.
+#
+# Does the same steps EAS Build runs for that profile:
+#   1. install JS deps
+#   2. `expo prebuild` to generate the native android/ project (Continuous Native Generation)
+#   3. `./gradlew assembleRelease`  (eas.json "preview" sets android.buildType = "apk",
+#      which maps to the assembleRelease task, not bundleRelease/AAB)
+#
+# The generated project's release build type falls back to the auto-created debug
+# keystore when no custom signing config is present, so the APK is installable by
+# sideloading — same as an EAS "internal distribution" build.
+#
+# Usage (from repo root, PowerShell):
+#   docker build --target export --output type=local,dest=./build-output -f Dockerfile.android .
+# Result: ./build-output/app-release.apk
+
+FROM ghcr.io/cirruslabs/android-sdk:36 AS builder
+
+# This image (actively maintained by Cirrus Labs, updated regularly) ships
+# Ubuntu 24.04 + JDK 21 + Android SDK cmdline-tools with platform-tools,
+# platforms;android-36 and build-tools;36.0.0 already installed and licenses
+# already accepted. That sidesteps hand-rolling a `commandlinetools-linux-*`
+# zip download — Google rotates that filename's version number over time and
+# old URLs 404 (this is what broke the first version of this Dockerfile).
+# Gradle/AGP will still auto-download anything extra it needs (e.g. NDK/cmake
+# for reanimated/worklets) since the SDK licenses are pre-accepted.
+ENV ANDROID_HOME=/opt/android-sdk-linux \
+    ANDROID_SDK_ROOT=/opt/android-sdk-linux \
+    GRADLE_USER_HOME=/root/.gradle
+
+# --- Node.js 20 + pnpm -------------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl ca-certificates \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN corepack enable && corepack prepare pnpm@10.29.1 --activate
+
+WORKDIR /app
+
+# --- JS deps (cached separately from source for faster rebuilds) ------------
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile
+
+# --- JDK 17 for Gradle toolchains -------------------------------------------
+# Expo's `:gradle-plugin:settings-plugin` (and a few RN modules) request a
+# languageVersion=17 toolchain. This image only ships JDK 21, so Gradle falls
+# back to auto-provisioning one from the foojay resolver, which fails here:
+#   Cannot find a Java installation ... matching {languageVersion=17, ...}.
+#   Some toolchain resolvers had internal failures: foojay (Remote host
+#   terminated the handshake).
+# Installing the JDK into the image makes auto-detection find it under
+# /usr/lib/jvm and removes the network dependency entirely. Gradle itself keeps
+# running on 21 (JAVA_HOME is untouched); only the toolchain fork uses 17.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        openjdk-17-jdk-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+# --- NDK + CMake, pre-installed into the image ------------------------------
+# Left to itself, AGP downloads these during Gradle *configuration*. The ~600MB
+# NDK zip came back truncated through the proxy:
+#   Warning: An error occurred while preparing SDK package NDK (Side by side)
+#   27.1.12297006: Error on ZipFile unknown archive.
+#     > com.android.builder.sdk.InstallFailedException: Failed to install ...
+# and the half-unpacked directory then poisons every later attempt:
+#   [CXX1101] NDK at /opt/android-sdk-linux/ndk/27.1.12297006 did not have a
+#   source.properties file
+# Installing here makes it a cached layer (downloaded once, reused by every
+# later build) and verifies the result, so a corrupt download fails loudly
+# instead of half-installing. Each retry wipes the partial directory first --
+# that cleanup is exactly what was missing when Gradle drove the install.
+#
+# Versions must match react-native: ndkVersion = "27.1.12297006", and
+# CMAKE_VERSION defaults to "3.30.5" in ReactAndroid/build.gradle.kts.
+# Re-check both when bumping react-native.
+ARG NDK_VERSION=27.1.12297006
+ARG CMAKE_VERSION=3.30.5
+RUN for attempt in 1 2 3 4 5; do \
+        echo ">>> sdkmanager ndk+cmake (attempt $attempt/5)"; \
+        rm -rf "$ANDROID_HOME/ndk/$NDK_VERSION" "$ANDROID_HOME/cmake/$CMAKE_VERSION"; \
+        if sdkmanager --install "ndk;$NDK_VERSION" "cmake;$CMAKE_VERSION" > /tmp/sdk.log 2>&1 \
+           && test -f "$ANDROID_HOME/ndk/$NDK_VERSION/source.properties" \
+           && test -x "$ANDROID_HOME/cmake/$CMAKE_VERSION/bin/cmake"; then \
+            echo ">>> ndk+cmake installed OK"; exit 0; \
+        fi; \
+        tail -5 /tmp/sdk.log; \
+        echo ">>> attempt $attempt failed; backing off"; \
+        sleep 20; \
+    done; \
+    echo ">>> ndk/cmake install failed after 5 attempts"; exit 1
+
+# --- Project source, including .env (EXPO_PUBLIC_* vars get embedded here,
+# same as they would for a local `eas build`) --------------------------------
+COPY . .
+
+# --- Generate the native android/ project, same as EAS's prebuild step ------
+RUN npx expo prebuild --platform android --clean --no-install
+
+# --- Keep the build inside the WSL2 VM's memory budget ----------------------
+# The previous settings (4 GB heap, Gradle's default one-worker-per-CPU, and
+# all four ABIs going through the NDK at once) OOM-killed dockerd, which
+# surfaces to `docker build` as:
+#   ERROR: failed to receive status: rpc error: code = Unavailable ... EOF
+#
+#  * reactNativeArchitectures drops x86/x86_64 (emulator-only), halving the
+#    amount of C++ the NDK has to compile. Use "arm64-v8a" alone for the
+#    fastest build, or restore "armeabi-v7a,arm64-v8a,x86,x86_64" if you need
+#    to run this APK on an emulator.
+#  * parallel=false + workers.max bound how many C++ toolchains run at once,
+#    which is what actually caps peak memory. AGP derives ninja's -j from it.
+RUN cat >> android/gradle.properties <<'PROPS'
+
+org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=768m
+org.gradle.parallel=false
+org.gradle.workers.max=3
+org.gradle.caching=true
+org.gradle.vfs.watch=false
+reactNativeArchitectures=armeabi-v7a,arm64-v8a
+org.gradle.java.installations.auto-detect=true
+org.gradle.java.installations.auto-download=false
+
+# Dependency resolution goes out through the host's Clash TUN interception
+# (repo.maven.apache.org resolves into the 198.18.0.0/16 fake-IP range inside
+# the container). That path works but is slow and drops the occasional TLS
+# handshake, which Gradle reports as:
+#   Could not GET '.../kotlin.plugin.compose.gradle.plugin-2.1.20.pom'
+#     > Remote host terminated the handshake
+# It is per-request and intermittent -- on the failing run only 2 of the many
+# artifacts failed. Generous timeouts plus real retries turn that from a
+# 30-minute build failure into a few seconds of backoff.
+systemProp.org.gradle.internal.http.connectionTimeout=180000
+systemProp.org.gradle.internal.http.socketTimeout=180000
+systemProp.org.gradle.internal.repository.max.retries=10
+systemProp.org.gradle.internal.repository.initial.backoff=2000
+PROPS
+
+# lintVitalAnalyzeRelease (visible in the crashed build's log) runs UAST
+# analysis over every module and contributes nothing to the APK. Disabling it
+# via an init script is safer than `-x`-ing task names that don't exist in
+# every module — Gradle fails outright on an unmatched -x.
+RUN cat > /app/android/no-lint-vital.gradle <<'INIT'
+allprojects {
+  tasks.configureEach { t ->
+    if (t.name.toLowerCase().contains("lintvital")) { t.enabled = false }
+  }
+}
+INIT
+
+WORKDIR /app/android
+RUN chmod +x gradlew
+
+# The cache mount lets a re-run after a crash resume in minutes rather than
+# re-downloading every dependency and recompiling every native object.
+#
+# Outer retry loop on top of Gradle's own per-request retries: if a whole
+# resolution pass still dies on the flaky proxy, everything already downloaded
+# persists in the cache mount, so attempt 2 picks up where attempt 1 stopped
+# instead of restarting a ~30-minute build from zero. assembleRelease is
+# idempotent, so re-running it is safe.
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
+    for attempt in 1 2 3; do \
+        echo ">>> gradle assembleRelease (attempt $attempt/3)"; \
+        ./gradlew --no-daemon --max-workers=3 \
+            --init-script /app/android/no-lint-vital.gradle \
+            assembleRelease && exit 0; \
+        echo ">>> attempt $attempt failed; backing off"; \
+        sleep 15; \
+    done; \
+    echo ">>> all 3 attempts failed"; exit 1
+
+FROM scratch AS export
+COPY --from=builder /app/android/app/build/outputs/apk/release/*.apk /
