@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "node16",
+    "moduleResolution": "node16",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": ".test-build",
+    "noEmit": false
+  },
+  "include": [
+    "tests/**/*.ts",
+    "src/services/ai/datevision/analyser.ts",
+    "src/services/ai/datevision/calendar.ts",
+    "src/services/ai/datevision/patterns.ts",
+    "src/services/ai/datevision/resolver.ts",
+    "src/services/ai/datevision/text.ts",
+    "src/services/ai/datevision/vocab.ts"
+  ]
+}

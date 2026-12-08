@@ -23,11 +23,10 @@ export interface PrivacyScanner {
 /**
  * Reads text out of an image without leaving the device.
  *
- * Deliberately left unimplemented: the real version is a native module wrapping
- * ML Kit Text Recognition (Android) and the Vision framework (iOS). Until one is
- * plugged in, {@link heuristicPrivacyScanner} works from metadata only — which
- * is why the scanner reports `unknown` rather than `safe` for anything it cannot
- * actually inspect.
+ * The processing pipeline already OCRs every screenshot for the analyzer and
+ * passes the result in as `extractedText`, so this seam is only needed when
+ * something must read an image the analyzer has not seen. The offline OCR
+ * module (`services/ai/datevision/ocr.ts`) is the obvious implementation.
  */
 export interface LocalTextExtractor {
   readonly isAvailable: boolean;

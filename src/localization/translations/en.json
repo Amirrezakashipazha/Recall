@@ -137,7 +137,7 @@
     "detectorLinked": "Native module linked · {{status}}",
     "detectorNotLinked": "Not linked — build a development client",
     "analyzer": "Analyzer",
-    "analyzerVision": "AI Vision API",
+    "analyzerOffline": "On-device OCR + DateVision — fully offline, no API calls",
     "analyzerMock": "Mock analyzer — no screenshots leave this device",
     "sectionSync": "Sync",
     "cloudSync": "Back up to Supabase",

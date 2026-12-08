@@ -2,6 +2,7 @@ import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
 import { getDatabase } from '@/services/database';
+import { warmUpDateVision } from '@/services/ai';
 import { log } from '@/services/logger';
 import { screenshotMonitorService, screenshotQueue } from '@/services/screenshots';
 import { syncService } from '@/services/sync/syncService';
@@ -66,6 +67,10 @@ async function start(): Promise<void> {
   // Pick up anything left mid-flight by a previous run.
   void screenshotQueue.drain();
   void syncService.push();
+
+  // Load the OCR + NER models in the background so the first screenshot does
+  // not pay for it while the user waits.
+  void warmUpDateVision();
 
   log.info('bootstrap', 'Recall ready');
 }

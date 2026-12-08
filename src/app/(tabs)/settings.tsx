@@ -143,7 +143,11 @@ export default function SettingsScreen() {
         <Separator className="ms-5" />
         <InfoRow
           label={t('settings.analyzer')}
-          detail={getAIService().name === 'vision' ? t('settings.analyzerVision') : t('settings.analyzerMock')}
+          detail={
+            getAIService().name === 'datevision'
+              ? t('settings.analyzerOffline')
+              : t('settings.analyzerMock')
+          }
         />
       </Group>
 

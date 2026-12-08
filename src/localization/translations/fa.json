@@ -137,7 +137,7 @@
     "detectorLinked": "ماژول نیتیو متصل است · {{status}}",
     "detectorNotLinked": "متصل نیست — یک نسخه توسعه بسازید",
     "analyzer": "تحلیل‌گر",
-    "analyzerVision": "AI Vision API",
+    "analyzerOffline": "OCR روی دستگاه + DateVision — کاملاً آفلاین، بدون فراخوانی API",
     "analyzerMock": "تحلیل‌گر آزمایشی — هیچ اسکرین‌شاتی از دستگاه خارج نمی‌شود",
     "sectionSync": "همگام‌سازی",
     "cloudSync": "پشتیبان‌گیری در Supabase",

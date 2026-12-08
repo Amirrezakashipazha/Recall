@@ -12,9 +12,11 @@ User takes a normal screenshot
         ↓
 Recall discovers it            (native MediaStore / PhotoKit observer)
         ↓
-Privacy pre-check              (on device, before anything is uploaded)
+On-device OCR                  (PaddleOCR, Persian + English, bundled models)
         ↓
-AI analyses it                 (mock by default, real vision model when configured)
+Privacy pre-check              (reads the recognised text, still on device)
+        ↓
+DateVision analysis            (ONNX NER + deterministic Jalali resolver)
         ↓
 Categorised + intent inferred
         ↓
@@ -54,9 +56,9 @@ Metro with `--dev-client`.
 > Metro's resolver and Expo's autolinking walk `node_modules` directly and do
 > not follow pnpm's default symlinked store. Do not remove that line.
 
-On a fresh checkout there is nothing to configure: the analyzer defaults to a
-**mock** that never touches the network, so the end-to-end flow can be
-demonstrated immediately.
+On a fresh checkout there is nothing to configure: the analyzer, the OCR models
+and the NER model all ship with the build, so the end-to-end flow can be
+demonstrated immediately with no key and no network.
 
 ### Proving the zero-input flow
 
@@ -77,7 +79,7 @@ happens the moment the app becomes active again — see *iOS reality check* belo
 ## Architecture
 
 ```
-modules/screenshot-monitor/     Expo native module — the only native code
+modules/screenshot-monitor/     Expo native module — screenshot discovery
   src/                          TypeScript API
   android/ …/*.kt               MediaStore + ContentObserver detector
   ios/*.swift                   PhotoKit detector
@@ -90,7 +92,7 @@ src/
     onboarding/                 5-step first run
   components/                   UI, all styled with NativeWind
   services/
-    ai/                         Analyzer abstraction: mock + vision
+    ai/                         Offline analyzer: OCR → DateVision → resolver
     database/                   SQLite schema and repositories
     screenshots/                Permissions, monitor, queue, pipeline
     privacy/                    On-device sensitive-content scanner
@@ -100,8 +102,7 @@ src/
   types/                        Domain types
 
 supabase/
-  functions/analyze-screenshot/ The only place a model API key exists
-  migrations/                   Table + row-level security
+  migrations/                   Optional metadata table + row-level security
 ```
 
 ### The native module
@@ -157,28 +158,62 @@ under a new id.
 
 ---
 
-## Connecting the real analyzer
+## The analyzer — fully offline
 
-The mock analyzer is the default. To use a real vision model:
+There is no endpoint, no API key and no network path for screenshot analysis.
+Everything is compiled or bundled into the app:
 
-```bash
-supabase secrets set GEMINI_API_KEY=...
-supabase functions deploy analyze-screenshot
-```
+| Stage | Engine | Where it comes from |
+| --- | --- | --- |
+| Text recognition | PaddleOCR PP-OCRv5 `arabic` pack (covers `fa` + `en`) via `react-native-glyph-ocr` | Embedded in the APK/IPA at build time (`embedPacks` in `app.json`); ~12.7 MB, no download at runtime |
+| Date/time NER | `assets/ai/datevision.onnx` (1 MB char-level BiGRU) ported from `datevision-v3-auto` | Bundled asset, run with `onnxruntime-react-native` |
+| Decision layer | `src/services/ai/datevision/` — a line-by-line port of the Python `ai_analyse.py` + `resolver.py` | In-repo TypeScript |
 
-Then set the endpoint in `.env` (see `.env.example`):
+iOS uses the same PaddleOCR engine (`paddleOnIos: true`), because Apple's Vision
+framework does not read Persian. Both platforms therefore return the same text,
+and the same decisions, from the same models.
 
-```
-EXPO_PUBLIC_RECALL_ANALYSIS_URL=https://<project>.functions.supabase.co/analyze-screenshot
-```
+The **web preview** has neither engine (both are native modules), so it uses the
+deterministic mock analyzer instead of crashing on a native import. Analysis in
+the browser is a UI demo, not the product.
 
-**The model key never goes in the app.** Every `EXPO_PUBLIC_*` value is embedded
-in the bundle and readable by anyone who unzips the APK, so the model call
-happens in the edge function. The client sends a downscaled JPEG and gets
-schema-validated JSON back; the response is normalised again on device so a
-malformed analysis can never reach the database.
+The port keeps the Python behaviour: chat date separators anchor the messages
+below them, UI furniture (`@handle`, `last seen`, bare timestamps) is ignored,
+the whole message is resolved rather than just the neural spans, and a malformed
+clock after `ساعت`/`at` triggers one cropped re-read instead of a guess. The
+ambiguity rules are preserved too — an unclear AM/PM comes back as
+`time_candidates`, and several distinct messages stay ambiguous.
 
-Optional metadata backup:
+The decision layer is tested against the original Python implementation:
+606 resolver cases generated from `datevision_v2.resolver`, plus the V4
+regression screenshot. Run them with `pnpm test:datevision`.
+
+### Build workarounds for the native ML stack
+
+Two native issues are handled outside the app code, because `android/` is
+generated by `expo prebuild`:
+
+1. **`onnxruntime-react-native` on Gradle 9.** Version 1.24.3 still calls
+   `VersionNumber.parse(...)`, a class Gradle 9 removed.
+   `scripts/patch-onnxruntime-gradle.cjs` runs from `postinstall` and deletes
+   that dead branch — it only ever applied to React Native < 0.71. Upstream fix:
+   [microsoft/onnxruntime#27385](https://github.com/microsoft/onnxruntime/pull/27385);
+   drop the patch once a release containing it ships.
+2. **Duplicate `libonnxruntime.so`.** `onnxruntime-react-native` extracts the
+   library from the ONNX Runtime AAR, and `react-native-glyph-ocr` depends on the
+   same AAR, so `mergeReleaseNativeLibs` finds it twice. The config plugin
+   `plugins/with-onnxruntime-pickfirst.js` adds a `pickFirst` rule to
+   `app/build.gradle`.
+
+Both are no-ops once the underlying packages stop needing them.
+
+Adding the OCR module changes native code, so the development client must be
+rebuilt once (`pnpm prebuild && pnpm android`). At build time the config plugin
+downloads the `arabic` pack (~12.7 MB) and packs it into the app; the device
+itself never downloads anything. Expect a longer native build: ONNX Runtime and
+PaddleOCR are now compiled in.
+
+Optional metadata backup (derived text and analysis only — never images):
 
 ```
 EXPO_PUBLIC_SUPABASE_URL=...
@@ -186,26 +221,25 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=...
 ```
 
 Sync is one-directional and strictly optional — the local database is the source
-of truth, and only derived text and analysis are mirrored. **Screenshot images
-are never uploaded to Supabase.**
+of truth.
 
 ---
 
 ## Privacy
 
-Before anything leaves the device, every screenshot goes through
-`services/privacy/privacyScanner.ts`, which looks for passwords, one-time codes,
-recovery phrases, card and bank details, identity documents and medical records.
-Anything it flags is stored locally, marked *Kept private*, and never sent for
-analysis — its thumbnail is not even rendered.
+Every screenshot is read on device, and its text goes through
+`services/privacy/privacyScanner.ts` before it is analysed. The scanner looks
+for passwords, one-time codes, recovery phrases, card and bank details, identity
+documents and medical records. Anything it flags is stored locally, marked
+*Kept private*, and never analysed — its thumbnail is not even rendered.
 
-**Known limitation, stated plainly:** the shipped scanner is a heuristic that can
-only read file and album names, because there is no on-device text recognition
-in this build. It therefore reports `unknown` rather than `safe` for screenshots
-it cannot actually inspect, and it will miss a password that only exists in
-pixels. The `LocalTextExtractor` interface in the same file is the seam for a
-real fix — an ML Kit (Android) / Vision framework (iOS) native module. Until
-that lands, treat sensitive-content protection as partial, not a guarantee.
+The recognised text comes from the same OCR pass the analyzer uses, so the
+screenshot is never decoded twice and nothing has to be uploaded to inspect it.
+
+**Known limitation, stated plainly:** the scanner is a keyword and pattern
+heuristic. It can now see the pixels' text, but it cannot tell a password from
+the sentence "I forgot my password", so it will produce both false positives and
+misses. Treat sensitive-content protection as partial, not a guarantee.
 
 ---
 
@@ -225,6 +259,7 @@ Shopping" is not worth a notification; "Flight tomorrow at 8:35 AM" is.
 | `pnpm android` / `pnpm ios` | Build and install the dev client |
 | `pnpm prebuild` | Regenerate native projects from config |
 | `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm test:datevision` | Port-parity tests for the offline analyzer |
 | `pnpm lint` | Expo lint |
 | `eas build --profile apk-arm64 --platform android` | Cloud release APK, arm64 only |
 

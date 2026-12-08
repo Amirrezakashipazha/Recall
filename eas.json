@@ -15,7 +15,6 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_RECALL_FORCE_MOCK_AI": "true",
         "NPM_CONFIG_NODE_LINKER": "hoisted"
       }
     },

@@ -1,6 +1,7 @@
 import ScreenshotMonitor from '@modules/screenshot-monitor';
 
 import { getAIService, PermanentAIError, TransientAIError } from '@/services/ai';
+import { recognizeScreenshot } from '@/services/ai/datevision/ocr';
 import { screenshotRepository } from '@/services/database';
 import { resolveAttention } from '@/services/intent';
 import { log } from '@/services/logger';
@@ -19,8 +20,9 @@ export type ProcessOutcome =
 /**
  * Everything that happens between "a screenshot exists" and "it is organised".
  *
- * Order matters: the privacy check runs before any bytes leave the device, and
- * the duplicate check runs before the model is paid for work already done.
+ * Order matters: the privacy check reads the screenshot's own text (locally)
+ * before anything is stored or analysed, and the duplicate check runs before
+ * the analyzer is paid for work already done.
  */
 export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
   const settings = currentSettings();
@@ -34,13 +36,24 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
 
   const localUri = await resolveLocalUri(job.assetId, job.localUri ?? job.uri);
 
-  // 1. Privacy pre-check — the last point at which nothing has been uploaded.
+  // 1. Read the screenshot's own text, on device, before anything else.
+  //    The same pass feeds the privacy scanner and the analyzer, so the pixels
+  //    are only OCR'd once.
+  const ocrPage = await recognizeScreenshot(localUri).catch((error: unknown) => {
+    // OCR is the analyzer's job too; a failure here must not withhold analysis.
+    log.warn('pipeline', 'on-device OCR failed before the privacy scan', error);
+    return null;
+  });
+
+  // 2. Privacy pre-check — entirely local; nothing has left the device and
+  //    nothing ever will.
   const privacy = await heuristicPrivacyScanner.scan({
     assetId: job.assetId,
     fileName: record.fileName,
     localUri,
     width: record.width,
     height: record.height,
+    extractedText: ocrPage?.lines.map((line) => line.text).join('\n') ?? null,
   });
 
   if (settings.sensitiveContentProtection && privacy.verdict === 'sensitive') {
@@ -59,10 +72,10 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     return { kind: 'withheld', record: withheld ?? record };
   }
 
-  // 2. Compress once — the same bytes are hashed, analysed and kept as a thumb.
+  // 3. Compress once — the same bytes are hashed, analysed and kept as a thumb.
   const prepared = await prepareForAnalysis(localUri);
 
-  // 3. Duplicate protection. Platform asset ids already de-dupe re-detection;
+  // 4. Duplicate protection. Platform asset ids already de-dupe re-detection;
   //    the content hash catches the same image saved twice under new ids.
   const existing = await screenshotRepository.findByContentHash(prepared.contentHash);
   if (existing && existing.id !== record.id) {
@@ -79,7 +92,7 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     privacyReason: privacy.reason ?? null,
   });
 
-  // 4. Analysis.
+  // 5. Analysis — on-device DateVision, no network.
   const analysis = await getAIService().analyze(prepared.uri, {
     assetId: job.assetId,
     base64: prepared.base64,
@@ -89,9 +102,12 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     height: prepared.height,
     fileName: record.fileName,
     language: settings.language,
+    // The analyser reads the original pixels; the compressed copy is for storage.
+    originalUri: localUri,
+    ocrPage: ocrPage ?? undefined,
   });
 
-  // 5. Persist, then decide whether the user needs to know.
+  // 6. Persist, then decide whether the user needs to know.
   const attention = resolveAttention(analysis, record.createdAt);
 
   await screenshotRepository.update(record.id, {

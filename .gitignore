@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# pnpm is the package manager. An npm lockfile here makes EAS run `npm ci`,
+# which fails because the project's lockfile is pnpm-lock.yaml.
+package-lock.json
+
 # Expo
 .expo/
 dist/
@@ -36,6 +40,7 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+.test-build/
 
 example
 
