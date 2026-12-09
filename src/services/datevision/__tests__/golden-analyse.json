@@ -1,0 +1,1371 @@
+{
+ "width": 1000,
+ "reference": "2026-12-09",
+ "cases": [
+  {
+   "name": "single",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8:35 صبح",
+     0.9
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "فردا ساعت 8:35 صبح",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [],
+    "normalized_text": "فردا ساعت 8:35 صبح",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.9,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "single",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8:35 صبح",
+     0.9
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "فردا ساعت 8:35 صبح",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [],
+    "normalized_text": "فردا ساعت 8:35 صبح",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.9,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "separators",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       400,
+       50
+      ],
+      [
+       600,
+       50
+      ],
+      [
+       600,
+       80
+      ],
+      [
+       400,
+       80
+      ]
+     ],
+     "۵ دی ۱۴۰۴",
+     0.9
+    ],
+    [
+     [
+      [
+       700,
+       100
+      ],
+      [
+       950,
+       100
+      ],
+      [
+       950,
+       140
+      ],
+      [
+       700,
+       140
+      ]
+     ],
+     "سلام ساعت 9 شب فردا",
+     0.8
+    ],
+    [
+     [
+      [
+       400,
+       300
+      ],
+      [
+       600,
+       300
+      ],
+      [
+       600,
+       330
+      ],
+      [
+       400,
+       330
+      ]
+     ],
+     "۶ دی ۱۴۰۴",
+     0.9
+    ],
+    [
+     [
+      [
+       700,
+       400
+      ],
+      [
+       950,
+       400
+      ],
+      [
+       950,
+       440
+      ],
+      [
+       700,
+       440
+      ]
+     ],
+     "جمعه ساعت 7:15 عصر",
+     0.8
+    ]
+   ],
+   "result": {
+    "status": "ambiguous",
+    "candidates": [
+     {
+      "year": 1404,
+      "month": 10,
+      "day": 6,
+      "week_start_date": "2025-12-27",
+      "time": "21:00",
+      "day_of_week": "Saturday",
+      "calendar": "jalali",
+      "date": "2025-12-27",
+      "raw_text": "سلام ساعت 9 شب فردا",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "سلام ساعت 9 شب فردا",
+      "reference_date": "2025-12-26",
+      "reference_source": "chat_date_separator",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        700.0,
+        100.0
+       ],
+       [
+        950.0,
+        100.0
+       ],
+       [
+        950.0,
+        140.0
+       ],
+       [
+        700.0,
+        140.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1404,
+      "month": 10,
+      "day": 12,
+      "week_start_date": "2025-12-27",
+      "time": "19:15",
+      "day_of_week": "Friday",
+      "calendar": "jalali",
+      "date": "2026-01-02",
+      "raw_text": "جمعه ساعت 7:15 عصر",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "جمعه ساعت 7:15 عصر",
+      "reference_date": "2025-12-27",
+      "reference_source": "chat_date_separator",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        700.0,
+        400.0
+       ],
+       [
+        950.0,
+        400.0
+       ],
+       [
+        950.0,
+        440.0
+       ],
+       [
+        700.0,
+        440.0
+       ]
+      ],
+      "model_entities": []
+     }
+    ],
+    "chat_metadata": [
+     {
+      "type": "UI_DATE_SEPARATOR",
+      "date": "2025-12-26",
+      "raw_text": "۵ دی ۱۴۰۴",
+      "bbox": [
+       [
+        400.0,
+        50.0
+       ],
+       [
+        600.0,
+        50.0
+       ],
+       [
+        600.0,
+        80.0
+       ],
+       [
+        400.0,
+        80.0
+       ]
+      ]
+     },
+     {
+      "type": "UI_DATE_SEPARATOR",
+      "date": "2025-12-27",
+      "raw_text": "۶ دی ۱۴۰۴",
+      "bbox": [
+       [
+        400.0,
+        300.0
+       ],
+       [
+        600.0,
+        300.0
+       ],
+       [
+        600.0,
+        330.0
+       ],
+       [
+        400.0,
+        330.0
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "separators",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       400,
+       50
+      ],
+      [
+       600,
+       50
+      ],
+      [
+       600,
+       80
+      ],
+      [
+       400,
+       80
+      ]
+     ],
+     "۵ دی ۱۴۰۴",
+     0.9
+    ],
+    [
+     [
+      [
+       700,
+       100
+      ],
+      [
+       950,
+       100
+      ],
+      [
+       950,
+       140
+      ],
+      [
+       700,
+       140
+      ]
+     ],
+     "سلام ساعت 9 شب فردا",
+     0.8
+    ],
+    [
+     [
+      [
+       400,
+       300
+      ],
+      [
+       600,
+       300
+      ],
+      [
+       600,
+       330
+      ],
+      [
+       400,
+       330
+      ]
+     ],
+     "۶ دی ۱۴۰۴",
+     0.9
+    ],
+    [
+     [
+      [
+       700,
+       400
+      ],
+      [
+       950,
+       400
+      ],
+      [
+       950,
+       440
+      ],
+      [
+       700,
+       440
+      ]
+     ],
+     "جمعه ساعت 7:15 عصر",
+     0.8
+    ]
+   ],
+   "result": {
+    "status": "ambiguous",
+    "candidates": [
+     {
+      "year": 1404,
+      "month": 10,
+      "day": 5,
+      "week_start_date": "2025-12-20",
+      "time": null,
+      "day_of_week": "Friday",
+      "calendar": "jalali",
+      "date": "2025-12-26",
+      "raw_text": "۵ دی ۱۴۰۴",
+      "status": "partial",
+      "inferred_fields": [
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "5 دی 1404",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.9,
+      "bbox": [
+       [
+        400.0,
+        50.0
+       ],
+       [
+        600.0,
+        50.0
+       ],
+       [
+        600.0,
+        80.0
+       ],
+       [
+        400.0,
+        80.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 19,
+      "week_start_date": "2026-12-05",
+      "time": "21:00",
+      "day_of_week": "Thursday",
+      "calendar": "jalali",
+      "date": "2026-12-10",
+      "raw_text": "سلام ساعت 9 شب فردا",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "سلام ساعت 9 شب فردا",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        700.0,
+        100.0
+       ],
+       [
+        950.0,
+        100.0
+       ],
+       [
+        950.0,
+        140.0
+       ],
+       [
+        700.0,
+        140.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1404,
+      "month": 10,
+      "day": 6,
+      "week_start_date": "2025-12-27",
+      "time": null,
+      "day_of_week": "Saturday",
+      "calendar": "jalali",
+      "date": "2025-12-27",
+      "raw_text": "۶ دی ۱۴۰۴",
+      "status": "partial",
+      "inferred_fields": [
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "6 دی 1404",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.9,
+      "bbox": [
+       [
+        400.0,
+        300.0
+       ],
+       [
+        600.0,
+        300.0
+       ],
+       [
+        600.0,
+        330.0
+       ],
+       [
+        400.0,
+        330.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 20,
+      "week_start_date": "2026-12-05",
+      "time": "19:15",
+      "day_of_week": "Friday",
+      "calendar": "jalali",
+      "date": "2026-12-11",
+      "raw_text": "جمعه ساعت 7:15 عصر",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "جمعه ساعت 7:15 عصر",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        700.0,
+        400.0
+       ],
+       [
+        950.0,
+        400.0
+       ],
+       [
+        950.0,
+        440.0
+       ],
+       [
+        700.0,
+        440.0
+       ]
+      ],
+      "model_entities": []
+     }
+    ],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "ambiguous_ampm",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "ساعت 9 فردا",
+     0.9
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "ساعت 9 فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0,
+    "time_candidates": [
+     "09:00",
+     "21:00"
+    ],
+    "normalized_text": "ساعت 9 فردا",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.9,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "ambiguous_ampm",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "ساعت 9 فردا",
+     0.9
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "ساعت 9 فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0,
+    "time_candidates": [
+     "09:00",
+     "21:00"
+    ],
+    "normalized_text": "ساعت 9 فردا",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.9,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "malformed_retry",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8;35 صبح",
+     0.7
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "فردا ساعت 8;35 صبح",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [],
+    "normalized_text": "فردا ساعت 08:35 صبح",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.7,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "ocr_retry": [
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     },
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     },
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     }
+    ],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "malformed_retry",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8;35 صبح",
+     0.7
+    ]
+   ],
+   "result": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "فردا ساعت 8;35 صبح",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [],
+    "normalized_text": "فردا ساعت 08:35 صبح",
+    "reference_date": "2026-12-09",
+    "reference_source": "device_date",
+    "ocr_score": 0.7,
+    "bbox": [
+     [
+      600.0,
+      100.0
+     ],
+     [
+      900.0,
+      100.0
+     ],
+     [
+      900.0,
+      140.0
+     ],
+     [
+      600.0,
+      140.0
+     ]
+    ],
+    "model_entities": [],
+    "ocr_retry": [
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     },
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     },
+     {
+      "text": "ساعت 8:35",
+      "clocks": [
+       "08:35"
+      ]
+     }
+    ],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "not_found_skipped",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "last seen 2 hours ago",
+     0.9
+    ],
+    [
+     [
+      [
+       600,
+       200
+      ],
+      [
+       900,
+       200
+      ],
+      [
+       900,
+       240
+      ],
+      [
+       600,
+       240
+      ]
+     ],
+     "12:30",
+     0.9
+    ]
+   ],
+   "result": {
+    "status": "not_found",
+    "candidates": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "not_found_skipped",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "last seen 2 hours ago",
+     0.9
+    ],
+    [
+     [
+      [
+       600,
+       200
+      ],
+      [
+       900,
+       200
+      ],
+      [
+       900,
+       240
+      ],
+      [
+       600,
+       240
+      ]
+     ],
+     "12:30",
+     0.9
+    ]
+   ],
+   "result": {
+    "status": "not_found",
+    "candidates": [],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "multi_no_sep",
+   "context": true,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8:35 صبح",
+     0.9
+    ],
+    [
+     [
+      [
+       600,
+       200
+      ],
+      [
+       900,
+       200
+      ],
+      [
+       900,
+       240
+      ],
+      [
+       600,
+       240
+      ]
+     ],
+     "شنبه ساعت 10 شب",
+     0.8
+    ]
+   ],
+   "result": {
+    "status": "ambiguous",
+    "candidates": [
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 19,
+      "week_start_date": "2026-12-05",
+      "time": "08:35",
+      "day_of_week": "Thursday",
+      "calendar": "jalali",
+      "date": "2026-12-10",
+      "raw_text": "فردا ساعت 8:35 صبح",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "فردا ساعت 8:35 صبح",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.9,
+      "bbox": [
+       [
+        600.0,
+        100.0
+       ],
+       [
+        900.0,
+        100.0
+       ],
+       [
+        900.0,
+        140.0
+       ],
+       [
+        600.0,
+        140.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 14,
+      "week_start_date": "2026-12-05",
+      "time": "22:00",
+      "day_of_week": "Saturday",
+      "calendar": "jalali",
+      "date": "2026-12-05",
+      "raw_text": "شنبه ساعت 10 شب",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "شنبه ساعت 10 شب",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        600.0,
+        200.0
+       ],
+       [
+        900.0,
+        200.0
+       ],
+       [
+        900.0,
+        240.0
+       ],
+       [
+        600.0,
+        240.0
+       ]
+      ],
+      "model_entities": []
+     }
+    ],
+    "chat_metadata": []
+   }
+  },
+  {
+   "name": "multi_no_sep",
+   "context": false,
+   "rows": [
+    [
+     [
+      [
+       600,
+       100
+      ],
+      [
+       900,
+       100
+      ],
+      [
+       900,
+       140
+      ],
+      [
+       600,
+       140
+      ]
+     ],
+     "فردا ساعت 8:35 صبح",
+     0.9
+    ],
+    [
+     [
+      [
+       600,
+       200
+      ],
+      [
+       900,
+       200
+      ],
+      [
+       900,
+       240
+      ],
+      [
+       600,
+       240
+      ]
+     ],
+     "شنبه ساعت 10 شب",
+     0.8
+    ]
+   ],
+   "result": {
+    "status": "ambiguous",
+    "candidates": [
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 19,
+      "week_start_date": "2026-12-05",
+      "time": "08:35",
+      "day_of_week": "Thursday",
+      "calendar": "jalali",
+      "date": "2026-12-10",
+      "raw_text": "فردا ساعت 8:35 صبح",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "فردا ساعت 8:35 صبح",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.9,
+      "bbox": [
+       [
+        600.0,
+        100.0
+       ],
+       [
+        900.0,
+        100.0
+       ],
+       [
+        900.0,
+        140.0
+       ],
+       [
+        600.0,
+        140.0
+       ]
+      ],
+      "model_entities": []
+     },
+     {
+      "year": 1405,
+      "month": 9,
+      "day": 14,
+      "week_start_date": "2026-12-05",
+      "time": "22:00",
+      "day_of_week": "Saturday",
+      "calendar": "jalali",
+      "date": "2026-12-05",
+      "raw_text": "شنبه ساعت 10 شب",
+      "status": "complete",
+      "inferred_fields": [
+       "year",
+       "month",
+       "day",
+       "week"
+      ],
+      "issues": [],
+      "normalized_text": "شنبه ساعت 10 شب",
+      "reference_date": "2026-12-09",
+      "reference_source": "device_date",
+      "ocr_score": 0.8,
+      "bbox": [
+       [
+        600.0,
+        200.0
+       ],
+       [
+        900.0,
+        200.0
+       ],
+       [
+        900.0,
+        240.0
+       ],
+       [
+        600.0,
+        240.0
+       ]
+      ],
+      "model_entities": []
+     }
+    ],
+    "chat_metadata": []
+   }
+  }
+ ]
+}

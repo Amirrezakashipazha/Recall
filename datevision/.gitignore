@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+checkpoints/history/
+data/images/
+data/to_label.txt

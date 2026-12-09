@@ -1,11 +1,14 @@
-import { hasCloudAnalysis, hasDirectAnalysis } from '@/services/config';
+import { config, hasCloudAnalysis, hasDatevision, hasDirectAnalysis } from '@/services/config';
 import { log } from '@/services/logger';
 
+import { datevisionAIService } from './datevisionAIService';
+import { datevisionLocalAIService } from './datevisionLocalAIService';
 import { geminiAIService } from './geminiAIService';
 import { mockAIService } from './mockAIService';
 import type { ScreenshotAIService } from './types';
 import { visionAIService } from './visionAIService';
 
+export { datevisionAIService } from './datevisionAIService';
 export { normalizeAnalysis, SCREENSHOT_ANALYSIS_SCHEMA } from './analysisSchema';
 export { geminiAIService } from './geminiAIService';
 export { mockAIService } from './mockAIService';
@@ -21,13 +24,17 @@ let overrideService: ScreenshotAIService | null = null;
  * The mock is the default so the zero-input flow can be demonstrated on a fresh
  * checkout with no keys, no backend and no network.
  *
- * The server-backed analyzer wins when both are configured: it keeps the model
- * key off the device, so a build that has an endpoint should always use it.
+ * Priority: the DateVision model API (own server, no key on the device), then
+ * Recall's Supabase analysis endpoint, then direct Gemini. The server-backed
+ * analyzers keep model keys off the device, so a configured endpoint always
+ * beats a key-in-the-bundle path.
  */
 export function getAIService(): ScreenshotAIService {
   if (overrideService) return overrideService;
+  if (hasDatevision && datevisionAIService.isConfigured()) return datevisionAIService;
   if (hasCloudAnalysis && visionAIService.isConfigured()) return visionAIService;
   if (hasDirectAnalysis && geminiAIService.isConfigured()) return geminiAIService;
+  if (!config.forceMockAI && datevisionLocalAIService.isConfigured()) return datevisionLocalAIService;
   return mockAIService;
 }
 

@@ -8,6 +8,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.112.3",
     "expo": "~57.0.13",
+    "expo-asset": "~57.0.11",
     "expo-background-task": "~57.0.10",
     "expo-blur": "~57.0.2",
     "expo-constants": "~57.0.11",
@@ -36,6 +37,7 @@
     "expo-updates": "~57.0.14",
     "expo-web-browser": "~57.0.2",
     "nativewind": "^4.2.6",
+    "onnxruntime-react-native": "^1.24.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.2",
@@ -56,6 +58,7 @@
     "babel-preset-expo": "~57.0.7",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~57.0.1",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -65,7 +68,11 @@
     "prebuild": "expo prebuild --clean",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "dev:web": "expo start -c --web"
+    "dev:web": "expo start -c --web",
+    "datevision:start": "docker compose -f datevision/compose.yaml up -d --build",
+    "datevision:stop": "docker compose -f datevision/compose.yaml down",
+    "datevision:train": "sh datevision/train.sh",
+    "datevision:logs": "docker compose -f datevision/compose.yaml logs -f"
   },
   "private": true,
   "packageManager": "pnpm@10.29.1",

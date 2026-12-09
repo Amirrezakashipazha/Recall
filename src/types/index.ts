@@ -98,7 +98,7 @@ export interface ScreenshotAnalysis {
   tags: string[];
   suggestedActions: SuggestedAction[];
   /** Which analyzer produced this, so a mock result is never mistaken for real. */
-  source?: 'mock' | 'vision';
+  source?: 'mock' | 'vision' | 'datevision';
 }
 
 // ------------------------------------------------------------------- privacy

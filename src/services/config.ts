@@ -19,6 +19,13 @@ export const config = {
   analysisEndpoint: env('EXPO_PUBLIC_RECALL_ANALYSIS_URL'),
 
   /**
+   * Base URL of the local DateVision model API (`./datevision`), no trailing
+   * slash, e.g. `http://127.0.0.1:8000`. On a phone, `127.0.0.1` is the phone
+   * itself: use `adb reverse tcp:8000 tcp:8000` over USB, or the PC's LAN address.
+   */
+  datevisionApiUrl: env('EXPO_PUBLIC_DATEVISION_API_URL'),
+
+  /**
    * Calls Gemini directly from the device, with no endpoint to deploy. Used
    * only when `analysisEndpoint` is unset — see `geminiAIService` for why the
    * server path is preferred for anything distributed.
@@ -39,4 +46,5 @@ export const config = {
 
 export const hasCloudAnalysis = Boolean(config.analysisEndpoint) && !config.forceMockAI;
 export const hasDirectAnalysis = Boolean(config.geminiApiKey) && !config.forceMockAI;
+export const hasDatevision = Boolean(config.datevisionApiUrl) && !config.forceMockAI;
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey);

@@ -9,6 +9,9 @@ const config = getDefaultConfig(__dirname);
 // fails to resolve even though the file is sitting in node_modules.
 config.resolver.assetExts.push('wasm');
 
+// On-device DateVision: the NER model (ONNX) and Tesseract language data ship as assets.
+config.resolver.assetExts.push('onnx', 'traineddata');
+
 // That same backend talks to its worker through SharedArrayBuffer, which the
 // browser only hands to cross-origin-isolated documents. These headers isolate
 // the dev server; a deployed export needs the host to send them too.

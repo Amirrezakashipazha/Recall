@@ -138,6 +138,7 @@
     "detectorNotLinked": "Not linked — build a development client",
     "analyzer": "Analyzer",
     "analyzerVision": "AI Vision API",
+    "analyzerDatevision": "DateVision model API",
     "analyzerMock": "Mock analyzer — no screenshots leave this device",
     "sectionSync": "Sync",
     "cloudSync": "Back up to Supabase",

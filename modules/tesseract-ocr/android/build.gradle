@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.recallapp.tesseractocr'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.tesseractocr"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  // Tesseract 4/5 engine for Android (Apache 2.0). Ships its own native libs.
+  implementation 'com.rmtheis:tess-two:9.1.0'
+}

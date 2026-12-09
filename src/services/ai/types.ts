@@ -22,7 +22,7 @@ export interface AnalysisContext {
  * survives navigation, backgrounding and app restarts.
  */
 export interface ScreenshotAIService {
-  readonly name: 'mock' | 'vision' | 'gemini';
+  readonly name: 'mock' | 'vision' | 'gemini' | 'datevision';
   /** `true` when the service is configured and reachable enough to try. */
   isConfigured(): boolean;
   analyze(screenshotUri: string, context?: AnalysisContext): Promise<ScreenshotAnalysis>;

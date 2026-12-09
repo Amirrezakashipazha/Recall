@@ -113,6 +113,14 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     });
   }
 
+  // Schedule a reminder ahead of the detected date/time, so it fires near the
+  // event without the user opening the app or tapping anything.
+  if (settings.notifications) {
+    await scheduleAutoReminder(analyzed).catch((error) =>
+      log.warn('pipeline', 'auto reminder failed', error)
+    );
+  }
+
   log.info(
     'pipeline',
     `analyzed ${job.assetId} → ${analysis.category}/${analysis.likelyIntent ?? 'unknown'}`
@@ -132,4 +140,18 @@ export function retryDelayMs(error: unknown, attempt: number): number {
   if (error instanceof TransientAIError && error.retryAfterMs) return error.retryAfterMs;
   // 30s, 2m, 8m, 32m — long enough to outlast a tunnel or a flaky network.
   return Math.min(30_000 * 4 ** attempt, 30 * 60_000);
+}
+
+/** Lead time before the event: 1 hour, or 10 minutes when the event is sooner than that. */
+async function scheduleAutoReminder(record: ScreenshotRecord): Promise<void> {
+  const dueAt = record.analysis?.suggestedActions.find((a) => a.dueAt)?.dueAt;
+  const due = dueAt ? Date.parse(dueAt) : NaN;
+  if (!Number.isFinite(due) || due <= Date.now()) return;
+
+  const hour = 60 * 60_000;
+  const fireAt = due - Date.now() > hour + 5 * 60_000 ? due - hour : due - 10 * 60_000;
+  if (fireAt <= Date.now()) return;
+
+  if (!(await notificationService.hasPermission())) return;
+  await notificationService.scheduleReminder(record, fireAt);
 }

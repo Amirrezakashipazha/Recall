@@ -1,0 +1,1 @@
+"""Standalone temporal span recognizer."""

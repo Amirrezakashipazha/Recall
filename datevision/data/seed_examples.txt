@@ -1,0 +1,68 @@
+# Hand-written examples. [[...]] = DATE, {{...}} = TIME. Blank lines and # comments are ignored.
+# Edit/add lines, then run: python data/build_real.py
+[[فردا]] {{ساعت ۵ عصر}} میبینمت
+قرارمون [[پنجشنبه]] {{ساعت ۱۸:۳۰}} توی کافه همیشگی
+جلسه [[شنبه ۱۵ مهر]] {{ساعت ۱۰ صبح}} لغو شد
+نوبت دکتر شما [[۲۴ آبان ۱۴۰۴]] {{ساعت ۱۴:۱۵}} ثبت شد
+پرواز شما [[سه شنبه]] {{ساعت ۰۶:۴۵}} از فرودگاه امام
+[[امشب]] {{ساعت ۹}} بیا خونه
+[[پس فردا]] {{ساعت ۸ صبح}} کلاس داریم
+قسط وام تا [[۳۰ شهریور]] پرداخت شود
+مهلت پرداخت قبض [[۱۴۰۴/۰۸/۱۲]]
+تحویل بسته [[فردا]] بین {{ساعت ۱۰}} تا {{۱۲}}
+[[جمعه]] {{ساعت ۴ بعدازظهر}} تولد مامان
+امتحان ریاضی [[هفته بعد]] {{ساعت ۸:۳۰}}
+فردا [[یکشنبه]] {{ساعت ۷ صبح}} وقت داری؟
+میتونی [[دوشنبه]] {{ساعت ۱۱ و نیم}} بیای؟
+مراسم [[۱۲ دی]] {{ساعت ۱۷}} در تالار
+سلام خوبی؟
+ممنون از لطفت
+شماره سفارش 98213 ثبت شد
+کد تایید شما 4821 است
+مبلغ ۱٬۲۵۰٬۰۰۰ ریال از حساب شما کسر شد
+تماس 09123456789
+موجودی شما 3200 تومان است
+چه خبر؟ کجایی؟
+خیلی ممنون دستت درد نکنه
+تخفیف ویژه تا ۵۰ درصد
+بسته شما ارسال شد کد پیگیری 7731920
+ساعت کار شعبه {{۸ صبح}} تا {{۴ عصر}}
+[[امروز]] {{ساعت ۱۳:۰۰}} ناهار با بچه ها
+یادآوری: پرداخت اجاره [[اول مهر]]
+[[شنبه]] {{ساعت ۹ شب}} فیلم میبینیم؟
+بازگشت [[۷ بهمن]] {{ساعت ۲۲:۱۰}}
+قرار ملاقات [[چهارشنبه هفته بعد]] {{ساعت ۳:۳۰ عصر}}
+دیر نکن، [[فردا]] {{ساعت ۸}} حرکت میکنیم
+Meet me [[tomorrow]] {{at 5 PM}}
+Your appointment is on [[Thursday, May 14]] {{at 3:30 PM}}
+Flight BA117 departs [[Tue 12 May]] {{at 09:45}}
+Dinner [[tonight]] {{at 8}}?
+Are you free [[Saturday]] {{at noon}}?
+Reminder: rent due [[June 1st]]
+Package arrives [[Friday]] between {{9 AM}} and {{1 PM}}
+The meeting moved to [[Monday]] {{10:00}}
+Booking confirmed for [[2026-03-18]] {{at 14:30}}
+Interview scheduled [[next Wednesday]] {{at 11 AM}}
+Let's do coffee [[this weekend]]
+Concert starts {{at 7:30 PM}} on [[Sat 21 Nov]]
+Call me [[tomorrow morning]] around {{9}}
+Check-in [[12/08/2026]] {{after 3 PM}}
+Deadline is [[Friday]] {{5pm}} sharp
+Your order #8841 has shipped
+Total $19.99 charged to card ending 4821
+Hey! how are you doing?
+Thanks, see you soon
+Verification code: 482913
+Call 555-0134 for support
+Version 2.4.1 released
+Room 204, floor 3
+Dentist [[next Tuesday]] {{at 4:15 PM}}
+Webinar [[Wed 3 Dec]] {{18:00}}
+Train leaves [[today]] {{at 17:20}} from platform 4
+Class cancelled [[tomorrow]]
+Payment due in [[3 days]]
+Delivery window {{10:00-12:00}} [[Monday]]
+Lunch [[Thursday]] {{12:30}}?
+Birthday party [[June 14]] {{at 6}}
+Doors open {{7 PM}} [[Friday]]
+Taxi booked for [[Sunday]] {{04:30}}

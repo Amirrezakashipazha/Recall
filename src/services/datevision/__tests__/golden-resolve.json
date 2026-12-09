@@ -1,0 +1,8875 @@
+{
+ "resolve": [
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2024-02-28",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2025-01-01",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2026-03-20",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2026-03-21",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2026-09-23",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2026-12-09",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406",
+   "reference": "2027-12-31",
+   "normalized": "1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406 بهمن 12",
+   "reference": "2027-12-31",
+   "normalized": "1 فروردین 1406 بهمن 12",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406 بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406 صبح",
+   "reference": "2027-12-31",
+   "normalized": "1 فروردین 1406 صبح",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "1 فروردین 1406 صبح",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1 فروردین 1406 پس فردا",
+   "reference": "2026-12-09",
+   "normalized": "1 فروردین 1406 پس فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 20,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-11",
+    "raw_text": "1 فروردین 1406 پس فردا",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "12 am",
+   "reference": "2026-03-20",
+   "normalized": "12 am",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "00:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 am",
+   "reference": "2026-03-21",
+   "normalized": "12 am",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "00:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 am",
+   "reference": "2026-12-09",
+   "normalized": "12 am",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "00:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 am next monday",
+   "reference": "2027-12-31",
+   "normalized": "12 am next monday",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 13,
+    "week_start_date": "2028-01-01",
+    "time": "00:00",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2028-01-03",
+    "raw_text": "12 am next monday",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 pm",
+   "reference": "2026-03-20",
+   "normalized": "12 pm",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 pm",
+   "reference": "2026-03-21",
+   "normalized": "12 pm",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "12:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 pm",
+   "reference": "2026-12-09",
+   "normalized": "12 pm",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 pm امروز",
+   "reference": "2026-09-23",
+   "normalized": "12 pm امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "12 pm امروز",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "12 pm امسال",
+   "reference": "2026-12-09",
+   "normalized": "12 pm امسال",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "12 pm امسال",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2024-02-28",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2025-01-01",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2026-03-20",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2026-03-21",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2026-09-23",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2026-12-09",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31",
+   "reference": "2027-12-31",
+   "normalized": "1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31 12 am",
+   "reference": "2024-02-28",
+   "normalized": "1399-06-31 12 am",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": "00:00",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31 12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31 12 pm",
+   "reference": "2026-03-20",
+   "normalized": "1399-06-31 12 pm",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": "12:00",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31 12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31 ساعت 0:15",
+   "reference": "2026-03-21",
+   "normalized": "1399-06-31 ساعت 0:15",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": "00:15",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31 ساعت 0:15",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1399-06-31 صبح",
+   "reference": "2026-12-09",
+   "normalized": "1399-06-31 صبح",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31 صبح",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "invalid time"
+    ]
+   }
+  },
+  {
+   "text": "1399-06-31 ظهر",
+   "reference": "2026-12-09",
+   "normalized": "1399-06-31 ظهر",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "1399-06-31 ظهر",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "invalid time"
+    ]
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2024-02-28",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2025-01-01",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2026-03-20",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2026-03-21",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2026-09-23",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2026-12-09",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00",
+   "reference": "2027-12-31",
+   "normalized": "1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00 15 فروردین 1405",
+   "reference": "2026-03-20",
+   "normalized": "1404-07-30 9:00 15 فروردین 1405",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00 15 فروردین 1405",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1404-07-30 9:00 خرداد ۳",
+   "reference": "2026-12-09",
+   "normalized": "1404-07-30 9:00 خرداد 3",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "1404-07-30 9:00 خرداد ۳",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2024-02-28",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2025-01-01",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2026-03-20",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2026-03-21",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2026-09-23",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2026-12-09",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15",
+   "reference": "2027-12-31",
+   "normalized": "1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-01-15 این هفته",
+   "reference": "2025-01-01",
+   "normalized": "1405-01-15 این هفته",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15 این هفته",
+    "status": "ambiguous",
+    "inferred_fields": [],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "1405-01-15 ۳۱ شهریور 1404",
+   "reference": "2026-03-21",
+   "normalized": "1405-01-15 31 شهریور 1404",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "1405-01-15 ۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2024-02-28",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2025-01-01",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2026-03-20",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2026-03-21",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2026-09-23",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2026-12-09",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29",
+   "reference": "2027-12-31",
+   "normalized": "1405-12-29",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29 this month",
+   "reference": "2027-12-31",
+   "normalized": "1405-12-29 this month",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29 this month",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "1405-12-29 جمعه",
+   "reference": "2025-01-01",
+   "normalized": "1405-12-29 جمعه",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29 جمعه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "1405-12-29 ساعت ۱۲",
+   "reference": "2026-03-21",
+   "normalized": "1405-12-29 ساعت 12",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "1405-12-29 ساعت ۱۲",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2024-02-28",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2025-01-01",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2026-03-20",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2026-03-21",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2026-09-23",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2026-12-09",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405",
+   "reference": "2027-12-31",
+   "normalized": "15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405 dec 25",
+   "reference": "2024-02-28",
+   "normalized": "15 فروردین 1405 dec 25",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405 dec 25",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "15 فروردین 1405 ساعت 9",
+   "reference": "2026-12-09",
+   "normalized": "15 فروردین 1405 ساعت 9",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "15 فروردین 1405 ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "15 فروردین 1405 پس فردا",
+   "reference": "2025-01-01",
+   "normalized": "15 فروردین 1405 پس فردا",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 14,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-03",
+    "raw_text": "15 فروردین 1405 پس فردا",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2024-02-28",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2025-01-01",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2026-03-20",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2026-03-21",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2026-09-23",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2026-12-09",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29",
+   "reference": "2027-12-31",
+   "normalized": "2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024-02-29 1405-01-15",
+   "reference": "2026-03-21",
+   "normalized": "2024-02-29 1405-01-15",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "2024-02-29 1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2024-02-28",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2025-01-01",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2026-03-20",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2026-03-21",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2026-09-23",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2026-12-09",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00",
+   "reference": "2027-12-31",
+   "normalized": "2024/12/01 18:00",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00 12 pm",
+   "reference": "2025-01-01",
+   "normalized": "2024/12/01 18:00 12 pm",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00 12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00 7:15 pm",
+   "reference": "2024-02-28",
+   "normalized": "2024/12/01 18:00 7:15 pm",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00 7:15 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00 ماه قبل",
+   "reference": "2026-09-23",
+   "normalized": "2024/12/01 18:00 ماه قبل",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00 ماه قبل",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "2024/12/01 18:00 هفته بعد",
+   "reference": "2026-03-21",
+   "normalized": "2024/12/01 18:00 هفته بعد",
+   "resolved": {
+    "year": 2024,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2024-11-30",
+    "time": "18:00",
+    "day_of_week": "Sunday",
+    "calendar": "gregorian",
+    "date": "2024-12-01",
+    "raw_text": "2024/12/01 18:00 هفته بعد",
+    "status": "ambiguous",
+    "inferred_fields": [],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2024-02-28",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2025-01-01",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2026-03-20",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2026-03-21",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2026-09-23",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2026-12-09",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00",
+   "reference": "2027-12-31",
+   "normalized": "2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2025-03-31 10:00 ماه قبل",
+   "reference": "2024-02-28",
+   "normalized": "2025-03-31 10:00 ماه قبل",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "2025-03-31 10:00 ماه قبل",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2024-02-28",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2025-01-01",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2026-03-20",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2026-03-21",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2026-09-23",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2026-12-09",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30",
+   "reference": "2027-12-31",
+   "normalized": "2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30 dec 25",
+   "reference": "2026-03-20",
+   "normalized": "2026-02-30 dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30 dec 25",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "2026-02-30 next week",
+   "reference": "2027-12-31",
+   "normalized": "2026-02-30 next week",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "2026-02-30 next week",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2024-02-28",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2025-01-01",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2026-03-20",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2026-03-21",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2026-09-23",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2026-12-09",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404",
+   "reference": "2027-12-31",
+   "normalized": "30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "30 اسفند 1404 1399-06-31",
+   "reference": "2025-01-01",
+   "normalized": "30 اسفند 1404 1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "30 اسفند 1404 1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "30 اسفند 1404 1404-07-30 9:00",
+   "reference": "2026-12-09",
+   "normalized": "30 اسفند 1404 1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "30 اسفند 1404 1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2024-02-28",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2025-01-01",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2026-03-20",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2026-03-21",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2026-09-23",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2026-12-09",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405",
+   "reference": "2027-12-31",
+   "normalized": "31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405 next week",
+   "reference": "2026-12-09",
+   "normalized": "31 اسفند 1405 next week",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405 next week",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "31 اسفند 1405 پارسال",
+   "reference": "2025-01-01",
+   "normalized": "31 اسفند 1405 پارسال",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "31 اسفند 1405 پارسال",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2024-02-28",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2025-01-01",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2026-03-20",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2026-03-21",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2026-09-23",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2026-12-09",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026",
+   "reference": "2027-12-31",
+   "normalized": "5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "5 june 2026 ماه بعد",
+   "reference": "2027-12-31",
+   "normalized": "5 june 2026 ماه بعد",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "5 june 2026 ماه بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm",
+   "reference": "2026-03-20",
+   "normalized": "7:15 pm",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "19:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "7:15 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm",
+   "reference": "2026-03-21",
+   "normalized": "7:15 pm",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "19:15",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "7:15 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm",
+   "reference": "2026-12-09",
+   "normalized": "7:15 pm",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "19:15",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "7:15 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm next week",
+   "reference": "2027-12-31",
+   "normalized": "7:15 pm next week",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 17,
+    "week_start_date": "2028-01-01",
+    "time": "19:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2028-01-07",
+    "raw_text": "7:15 pm next week",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm بهمن 12",
+   "reference": "2025-01-01",
+   "normalized": "7:15 pm بهمن 12",
+   "resolved": {
+    "year": 1403,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2025-01-25",
+    "time": "19:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-31",
+    "raw_text": "7:15 pm بهمن 12",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "7:15 pm شنبه",
+   "reference": "2026-03-20",
+   "normalized": "7:15 pm شنبه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 23,
+    "week_start_date": "2026-03-14",
+    "time": "19:15",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-14",
+    "raw_text": "7:15 pm شنبه",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am",
+   "reference": "2026-03-20",
+   "normalized": "8:35 am",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "08:35",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am",
+   "reference": "2026-03-21",
+   "normalized": "8:35 am",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "08:35",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am",
+   "reference": "2026-12-09",
+   "normalized": "8:35 am",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am 1 فروردین 1406",
+   "reference": "2026-03-21",
+   "normalized": "8:35 am 1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": "08:35",
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "8:35 am 1 فروردین 1406",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am 31 اسفند 1405",
+   "reference": "2024-02-28",
+   "normalized": "8:35 am 31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": "08:35",
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "8:35 am 31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "8:35 am 8:35 am",
+   "reference": "2026-03-21",
+   "normalized": "8:35 am 8:35 am",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "08:35",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "8:35 am 8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am tomorrow",
+   "reference": "2026-03-20",
+   "normalized": "8:35 am tomorrow",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "08:35",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "8:35 am tomorrow",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am خرداد ۳",
+   "reference": "2026-03-21",
+   "normalized": "8:35 am خرداد 3",
+   "resolved": {
+    "year": 1405,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2026-05-23",
+    "time": "08:35",
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-05-24",
+    "raw_text": "8:35 am خرداد ۳",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am دوشنبه",
+   "reference": "2026-12-09",
+   "normalized": "8:35 am دوشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 16,
+    "week_start_date": "2026-12-05",
+    "time": "08:35",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-12-07",
+    "raw_text": "8:35 am دوشنبه",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "8:35 am ماه قبل",
+   "reference": "2026-03-21",
+   "normalized": "8:35 am ماه قبل",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2026-02-14",
+    "time": "08:35",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-02-20",
+    "raw_text": "8:35 am ماه قبل",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2024-02-28",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2025-01-01",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2026-03-20",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2026-03-21",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2026-09-23",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2026-12-09",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027",
+   "reference": "2027-12-31",
+   "normalized": "march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027 12 pm",
+   "reference": "2026-03-21",
+   "normalized": "march 5 2027 12 pm",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027 12 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027 بهمن 12",
+   "reference": "2026-09-23",
+   "normalized": "march 5 2027 بهمن 12",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027 بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "March 5 2027 سال بعد",
+   "reference": "2026-12-09",
+   "normalized": "march 5 2027 سال بعد",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "March 5 2027 سال بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2024-02-28",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2025-01-01",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2026-03-20",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2026-03-21",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2026-09-23",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2026-12-09",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25",
+   "reference": "2027-12-31",
+   "normalized": "dec 25",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "dec 25",
+    "status": "not_found",
+    "inferred_fields": [],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25 1 فروردین 1406",
+   "reference": "2026-03-20",
+   "normalized": "dec 25 1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "dec 25 1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25 1 فروردین 1406",
+   "reference": "2026-12-09",
+   "normalized": "dec 25 1 فروردین 1406",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "dec 25 1 فروردین 1406",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25 2024-02-29",
+   "reference": "2024-02-28",
+   "normalized": "dec 25 2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "dec 25 2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25 2024-02-29",
+   "reference": "2027-12-31",
+   "normalized": "dec 25 2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "dec 25 2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "dec 25 5 june 2026",
+   "reference": "2026-09-23",
+   "normalized": "dec 25 5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "dec 25 5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday",
+   "reference": "2026-03-20",
+   "normalized": "last friday",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 22,
+    "week_start_date": "2026-03-07",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-13",
+    "raw_text": "last friday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday",
+   "reference": "2026-03-21",
+   "normalized": "last friday",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "last friday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday",
+   "reference": "2026-12-09",
+   "normalized": "last friday",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 13,
+    "week_start_date": "2026-11-28",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-04",
+    "raw_text": "last friday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday next week",
+   "reference": "2027-12-31",
+   "normalized": "last friday next week",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 17,
+    "week_start_date": "2028-01-01",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2028-01-07",
+    "raw_text": "last friday next week",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday tomorrow",
+   "reference": "2025-01-01",
+   "normalized": "last friday tomorrow",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 13,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2025-01-02",
+    "raw_text": "last friday tomorrow",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "last friday هفته بعد",
+   "reference": "2027-12-31",
+   "normalized": "last friday هفته بعد",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 17,
+    "week_start_date": "2028-01-01",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2028-01-07",
+    "raw_text": "last friday هفته بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last friday هفته قبل",
+   "reference": "2024-02-28",
+   "normalized": "last friday هفته قبل",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 4,
+    "week_start_date": "2024-02-17",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2024-02-23",
+    "raw_text": "last friday هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year",
+   "reference": "2026-03-20",
+   "normalized": "last year",
+   "resolved": {
+    "year": 1403,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2025-03-15",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-03-19",
+    "raw_text": "last year",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year",
+   "reference": "2026-03-21",
+   "normalized": "last year",
+   "resolved": {
+    "year": 1404,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2025-03-15",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-03-21",
+    "raw_text": "last year",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year",
+   "reference": "2026-12-09",
+   "normalized": "last year",
+   "resolved": {
+    "year": 1404,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2025-12-06",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2025-12-09",
+    "raw_text": "last year",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year 2024-02-29",
+   "reference": "2026-12-09",
+   "normalized": "last year 2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "last year 2024-02-29",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year next month",
+   "reference": "2026-12-09",
+   "normalized": "last year next month",
+   "resolved": {
+    "year": 1404,
+    "month": 10,
+    "day": 18,
+    "week_start_date": "2026-01-03",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-01-08",
+    "raw_text": "last year next month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year امروز",
+   "reference": "2024-02-28",
+   "normalized": "last year امروز",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 9,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-02-28",
+    "raw_text": "last year امروز",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "last year این هفته",
+   "reference": "2025-01-01",
+   "normalized": "last year این هفته",
+   "resolved": {
+    "year": 1402,
+    "month": 10,
+    "day": 12,
+    "week_start_date": "2023-12-30",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2024-01-02",
+    "raw_text": "last year این هفته",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "last year ۳۱ شهریور 1404",
+   "reference": "2024-02-28",
+   "normalized": "last year 31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "last year ۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "last year ۳۱ شهریور 1404",
+   "reference": "2026-03-21",
+   "normalized": "last year 31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "last year ۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next monday",
+   "reference": "2026-03-20",
+   "normalized": "next monday",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 3,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-23",
+    "raw_text": "next monday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next monday",
+   "reference": "2026-03-21",
+   "normalized": "next monday",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 10,
+    "week_start_date": "2026-03-28",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-30",
+    "raw_text": "next monday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next monday",
+   "reference": "2026-12-09",
+   "normalized": "next monday",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 23,
+    "week_start_date": "2026-12-12",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-12-14",
+    "raw_text": "next monday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next month",
+   "reference": "2026-03-20",
+   "normalized": "next month",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 29,
+    "week_start_date": "2026-04-18",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-18",
+    "raw_text": "next month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next month",
+   "reference": "2026-03-21",
+   "normalized": "next month",
+   "resolved": {
+    "year": 1405,
+    "month": 2,
+    "day": 1,
+    "week_start_date": "2026-04-18",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2026-04-21",
+    "raw_text": "next month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next month",
+   "reference": "2026-12-09",
+   "normalized": "next month",
+   "resolved": {
+    "year": 1405,
+    "month": 10,
+    "day": 18,
+    "week_start_date": "2027-01-02",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2027-01-08",
+    "raw_text": "next month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next month 15 فروردین 1405",
+   "reference": "2026-12-09",
+   "normalized": "next month 15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "next month 15 فروردین 1405",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next month 30 اسفند 1404",
+   "reference": "2025-01-01",
+   "normalized": "next month 30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "next month 30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "next month next monday",
+   "reference": "2026-03-20",
+   "normalized": "next month next monday",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 29,
+    "week_start_date": "2026-04-18",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-18",
+    "raw_text": "next month next monday",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "explicit calendar date and relative week require review",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "next month هفته قبل",
+   "reference": "2027-12-31",
+   "normalized": "next month هفته قبل",
+   "resolved": {
+    "year": 1406,
+    "month": 11,
+    "day": 10,
+    "week_start_date": "2028-01-29",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2028-01-30",
+    "raw_text": "next month هفته قبل",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "next month یکشنبه",
+   "reference": "2025-01-01",
+   "normalized": "next month یکشنبه",
+   "resolved": {
+    "year": 1403,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2025-01-25",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-31",
+    "raw_text": "next month یکشنبه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "next week",
+   "reference": "2026-03-20",
+   "normalized": "next week",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 7,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-27",
+    "raw_text": "next week",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next week",
+   "reference": "2026-03-21",
+   "normalized": "next week",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 8,
+    "week_start_date": "2026-03-28",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-28",
+    "raw_text": "next week",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next week",
+   "reference": "2026-12-09",
+   "normalized": "next week",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 25,
+    "week_start_date": "2026-12-12",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-16",
+    "raw_text": "next week",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "next week هفته قبل",
+   "reference": "2024-02-28",
+   "normalized": "next week هفته قبل",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 2,
+    "week_start_date": "2024-02-17",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-02-21",
+    "raw_text": "next week هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "this month",
+   "reference": "2026-03-20",
+   "normalized": "this month",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "this month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "this month",
+   "reference": "2026-03-21",
+   "normalized": "this month",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "this month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "this month",
+   "reference": "2026-12-09",
+   "normalized": "this month",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "this month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "this month 5 june 2026",
+   "reference": "2027-12-31",
+   "normalized": "this month 5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "this month 5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "today",
+   "reference": "2026-03-20",
+   "normalized": "today",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "today",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "today",
+   "reference": "2026-03-21",
+   "normalized": "today",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "today",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "today",
+   "reference": "2026-12-09",
+   "normalized": "today",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "today",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "today 8:35 am",
+   "reference": "2027-12-31",
+   "normalized": "today 8:35 am",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 10,
+    "week_start_date": "2027-12-25",
+    "time": "08:35",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2027-12-31",
+    "raw_text": "today 8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "today هفته بعد",
+   "reference": "2026-09-23",
+   "normalized": "today هفته بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "today هفته بعد",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "tomorrow",
+   "reference": "2026-03-20",
+   "normalized": "tomorrow",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "tomorrow",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "tomorrow",
+   "reference": "2026-03-21",
+   "normalized": "tomorrow",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "tomorrow",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "tomorrow",
+   "reference": "2026-12-09",
+   "normalized": "tomorrow",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "tomorrow",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "tomorrow 12 am",
+   "reference": "2026-03-21",
+   "normalized": "tomorrow 12 am",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": "00:00",
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "tomorrow 12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "tomorrow 8:35 am",
+   "reference": "2026-09-23",
+   "normalized": "tomorrow 8:35 am",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 2,
+    "week_start_date": "2026-09-19",
+    "time": "08:35",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-09-24",
+    "raw_text": "tomorrow 8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "tomorrow yesterday",
+   "reference": "2026-12-09",
+   "normalized": "tomorrow yesterday",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 17,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2026-12-08",
+    "raw_text": "tomorrow yesterday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "yesterday",
+   "reference": "2026-03-20",
+   "normalized": "yesterday",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 28,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-03-19",
+    "raw_text": "yesterday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "yesterday",
+   "reference": "2026-03-21",
+   "normalized": "yesterday",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "yesterday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "yesterday",
+   "reference": "2026-12-09",
+   "normalized": "yesterday",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 17,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2026-12-08",
+    "raw_text": "yesterday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امروز",
+   "reference": "2026-03-20",
+   "normalized": "امروز",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "امروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امروز",
+   "reference": "2026-03-21",
+   "normalized": "امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "امروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امروز",
+   "reference": "2026-12-09",
+   "normalized": "امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "امروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امروز 5 june 2026",
+   "reference": "2026-03-21",
+   "normalized": "امروز 5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 3,
+    "day": 21,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "gregorian",
+    "date": "2026-03-21",
+    "raw_text": "امروز 5 june 2026",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "امروز امسال",
+   "reference": "2025-01-01",
+   "normalized": "امروز امسال",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 12,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-01-01",
+    "raw_text": "امروز امسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امروز جمعه",
+   "reference": "2026-09-23",
+   "normalized": "امروز جمعه",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "امروز جمعه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "امسال",
+   "reference": "2026-03-20",
+   "normalized": "امسال",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "امسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال",
+   "reference": "2026-03-21",
+   "normalized": "امسال",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "امسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال",
+   "reference": "2026-12-09",
+   "normalized": "امسال",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "امسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال 30 اسفند 1404",
+   "reference": "2024-02-28",
+   "normalized": "امسال 30 اسفند 1404",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "امسال 30 اسفند 1404",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "امسال 8:35 am",
+   "reference": "2025-01-01",
+   "normalized": "امسال 8:35 am",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 12,
+    "week_start_date": "2024-12-28",
+    "time": "08:35",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-01-01",
+    "raw_text": "امسال 8:35 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال March 5 2027",
+   "reference": "2026-03-21",
+   "normalized": "امسال march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "امسال March 5 2027",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال yesterday",
+   "reference": "2025-01-01",
+   "normalized": "امسال yesterday",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 11,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2024-12-31",
+    "raw_text": "امسال yesterday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال امروز",
+   "reference": "2026-03-21",
+   "normalized": "امسال امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "امسال امروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "امسال ساعت 0:15",
+   "reference": "2026-03-20",
+   "normalized": "امسال ساعت 0:15",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "00:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "امسال ساعت 0:15",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "این هفته",
+   "reference": "2026-03-20",
+   "normalized": "این هفته",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "این هفته",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "این هفته",
+   "reference": "2026-03-21",
+   "normalized": "این هفته",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "این هفته",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "این هفته",
+   "reference": "2026-12-09",
+   "normalized": "این هفته",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "این هفته",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "این هفته last year",
+   "reference": "2026-09-23",
+   "normalized": "این هفته last year",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2025-09-23",
+    "raw_text": "این هفته last year",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "این هفته هفته بعد",
+   "reference": "2026-12-09",
+   "normalized": "این هفته هفته بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 25,
+    "week_start_date": "2026-12-12",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-16",
+    "raw_text": "این هفته هفته بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2024-02-28",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1402,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2024-01-27",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2024-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2025-01-01",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1403,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2025-01-25",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-31",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2026-03-20",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1404,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2026-01-31",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2026-03-21",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1405,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2027-01-30",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2027-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2026-09-23",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1405,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2027-01-30",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2027-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2026-12-09",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1405,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2027-01-30",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2027-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12",
+   "reference": "2027-12-31",
+   "normalized": "بهمن 12",
+   "resolved": {
+    "year": 1406,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2028-01-29",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2028-02-01",
+    "raw_text": "بهمن 12",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "بهمن 12 this month",
+   "reference": "2026-03-20",
+   "normalized": "بهمن 12 this month",
+   "resolved": {
+    "year": 1404,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2026-01-31",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-02-01",
+    "raw_text": "بهمن 12 this month",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "جمعه",
+   "reference": "2026-03-20",
+   "normalized": "جمعه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "جمعه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "جمعه",
+   "reference": "2026-03-21",
+   "normalized": "جمعه",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 7,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-27",
+    "raw_text": "جمعه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "جمعه",
+   "reference": "2026-12-09",
+   "normalized": "جمعه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 20,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-11",
+    "raw_text": "جمعه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "جمعه 1404-07-30 9:00",
+   "reference": "2026-12-09",
+   "normalized": "جمعه 1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "جمعه 1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified",
+     "weekday conflicts with date",
+     "weekday conflict"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "جمعه 2025-03-31 10:00",
+   "reference": "2025-01-01",
+   "normalized": "جمعه 2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "جمعه 2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified",
+     "weekday conflicts with date",
+     "weekday conflict"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "جمعه دوشنبه",
+   "reference": "2025-01-01",
+   "normalized": "جمعه دوشنبه",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 14,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-03",
+    "raw_text": "جمعه دوشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "جمعه سال بعد",
+   "reference": "2026-12-09",
+   "normalized": "جمعه سال بعد",
+   "resolved": {
+    "year": 1406,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2027-12-04",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2027-12-09",
+    "raw_text": "جمعه سال بعد",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2024-02-28",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1402,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2023-05-20",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2023-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2025-01-01",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1403,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2024-05-18",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2024-05-23",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2026-03-20",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1404,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2025-05-24",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2025-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2026-03-21",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1405,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2026-05-23",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2026-09-23",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1405,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2026-05-23",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2026-12-09",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1405,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2026-05-23",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳",
+   "reference": "2027-12-31",
+   "normalized": "خرداد 3",
+   "resolved": {
+    "year": 1406,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2027-05-22",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2027-05-24",
+    "raw_text": "خرداد ۳",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "خرداد ۳ جمعه",
+   "reference": "2026-12-09",
+   "normalized": "خرداد 3 جمعه",
+   "resolved": {
+    "year": 1405,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2026-05-23",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-05-24",
+    "raw_text": "خرداد ۳ جمعه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "دوشنبه",
+   "reference": "2026-03-20",
+   "normalized": "دوشنبه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 25,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-16",
+    "raw_text": "دوشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دوشنبه",
+   "reference": "2026-03-21",
+   "normalized": "دوشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 3,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-23",
+    "raw_text": "دوشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دوشنبه",
+   "reference": "2026-12-09",
+   "normalized": "دوشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 16,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-12-07",
+    "raw_text": "دوشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دوشنبه 7:15 pm",
+   "reference": "2026-12-09",
+   "normalized": "دوشنبه 7:15 pm",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 16,
+    "week_start_date": "2026-12-05",
+    "time": "19:15",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-12-07",
+    "raw_text": "دوشنبه 7:15 pm",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دوشنبه next week",
+   "reference": "2025-01-01",
+   "normalized": "دوشنبه next week",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 17,
+    "week_start_date": "2025-01-04",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-01-06",
+    "raw_text": "دوشنبه next week",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دوشنبه صبح",
+   "reference": "2026-03-21",
+   "normalized": "دوشنبه صبح",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 3,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-23",
+    "raw_text": "دوشنبه صبح",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دیروز",
+   "reference": "2026-03-20",
+   "normalized": "دیروز",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 28,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-03-19",
+    "raw_text": "دیروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دیروز",
+   "reference": "2026-03-21",
+   "normalized": "دیروز",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "دیروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "دیروز",
+   "reference": "2026-12-09",
+   "normalized": "دیروز",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 17,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2026-12-08",
+    "raw_text": "دیروز",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 0:15",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "00:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ساعت 0:15",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 0:15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "00:15",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت 0:15",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15",
+   "reference": "2026-12-09",
+   "normalized": "ساعت 0:15",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "00:15",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت 0:15",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15 March 5 2027",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 0:15 march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 15,
+    "week_start_date": "2027-03-13",
+    "time": "00:15",
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2027-03-15",
+    "raw_text": "ساعت 0:15 March 5 2027",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15 dec 25",
+   "reference": "2027-12-31",
+   "normalized": "ساعت 0:15 dec 25",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 10,
+    "week_start_date": "2027-12-25",
+    "time": "00:15",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2027-12-31",
+    "raw_text": "ساعت 0:15 dec 25",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15 yesterday",
+   "reference": "2025-01-01",
+   "normalized": "ساعت 0:15 yesterday",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 11,
+    "week_start_date": "2024-12-28",
+    "time": "00:15",
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2024-12-31",
+    "raw_text": "ساعت 0:15 yesterday",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 0:15 ساعت 9",
+   "reference": "2025-01-01",
+   "normalized": "ساعت 0:15 ساعت 9",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 12,
+    "week_start_date": "2024-12-28",
+    "time": "00:15",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-01-01",
+    "raw_text": "ساعت 0:15 ساعت 9",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 12 شب",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 12 شب",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 12 شب",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 12 شب",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "12:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 12 شب",
+   "reference": "2026-12-09",
+   "normalized": "ساعت 12 شب",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 12 شب March 5 2027",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 12 شب march 5 2027",
+   "resolved": {
+    "year": 2027,
+    "month": 3,
+    "day": 5,
+    "week_start_date": "2027-02-27",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2027-03-05",
+    "raw_text": "ساعت 12 شب March 5 2027",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 12 شب شب",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 12 شب شب",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "12:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت 12 شب شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت 9",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 9",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت 9",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 9",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت 9",
+   "reference": "2026-12-09",
+   "normalized": "ساعت 9",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت 9 ساعت 9",
+   "reference": "2026-09-23",
+   "normalized": "ساعت 9 ساعت 9",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "ساعت 9 ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت 9 ساعت 9",
+   "reference": "2026-12-09",
+   "normalized": "ساعت 9 ساعت 9",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت 9 ساعت 9",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت دو عصر",
+   "reference": "2026-03-20",
+   "normalized": "ساعت دو عصر",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "14:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ساعت دو عصر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت دو عصر",
+   "reference": "2026-03-21",
+   "normalized": "ساعت دو عصر",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "14:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت دو عصر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت دو عصر",
+   "reference": "2026-12-09",
+   "normalized": "ساعت دو عصر",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "14:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت دو عصر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت دو عصر 15 فروردین 1405",
+   "reference": "2024-02-28",
+   "normalized": "ساعت دو عصر 15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": "14:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "ساعت دو عصر 15 فروردین 1405",
+    "status": "complete",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت دو عصر خرداد ۳",
+   "reference": "2025-01-01",
+   "normalized": "ساعت دو عصر خرداد 3",
+   "resolved": {
+    "year": 1403,
+    "month": 3,
+    "day": 3,
+    "week_start_date": "2024-05-18",
+    "time": "14:00",
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2024-05-23",
+    "raw_text": "ساعت دو عصر خرداد ۳",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت دو عصر ساعت 9",
+   "reference": "2027-12-31",
+   "normalized": "ساعت دو عصر ساعت 9",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 10,
+    "week_start_date": "2027-12-25",
+    "time": "14:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2027-12-31",
+    "raw_text": "ساعت دو عصر ساعت 9",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ساعت ۱۲",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 12",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ساعت ۱۲",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲",
+   "reference": "2026-03-21",
+   "normalized": "ساعت 12",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ساعت ۱۲",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲",
+   "reference": "2026-12-09",
+   "normalized": "ساعت 12",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ساعت ۱۲",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲ 1404-07-30 9:00",
+   "reference": "2026-03-20",
+   "normalized": "ساعت 12 1404-07-30 9:00",
+   "resolved": {
+    "year": 1404,
+    "month": 7,
+    "day": 30,
+    "week_start_date": "2025-10-18",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-10-22",
+    "raw_text": "ساعت ۱۲ 1404-07-30 9:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 9,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲ این هفته",
+   "reference": "2026-09-23",
+   "normalized": "ساعت 12 این هفته",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "ساعت ۱۲ این هفته",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲ دیروز",
+   "reference": "2027-12-31",
+   "normalized": "ساعت 12 دیروز",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 9,
+    "week_start_date": "2027-12-25",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2027-12-30",
+    "raw_text": "ساعت ۱۲ دیروز",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "ساعت ۱۲ هفته قبل",
+   "reference": "2025-01-01",
+   "normalized": "ساعت 12 هفته قبل",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2024-12-21",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-12-25",
+    "raw_text": "ساعت ۱۲ هفته قبل",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "سال بعد",
+   "reference": "2026-03-20",
+   "normalized": "سال بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2027-03-20",
+    "raw_text": "سال بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "سال بعد",
+   "reference": "2026-03-21",
+   "normalized": "سال بعد",
+   "resolved": {
+    "year": 1406,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2027-03-20",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-03-21",
+    "raw_text": "سال بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "سال بعد",
+   "reference": "2026-12-09",
+   "normalized": "سال بعد",
+   "resolved": {
+    "year": 1406,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2027-12-04",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2027-12-09",
+    "raw_text": "سال بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "سال بعد 1399-06-31",
+   "reference": "2024-02-28",
+   "normalized": "سال بعد 1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "سال بعد 1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "سال بعد 2025-03-31 10:00",
+   "reference": "2025-01-01",
+   "normalized": "سال بعد 2025-03-31 10:00",
+   "resolved": {
+    "year": 2025,
+    "month": 3,
+    "day": 31,
+    "week_start_date": "2025-03-29",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2025-03-31",
+    "raw_text": "سال بعد 2025-03-31 10:00",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 10,
+    "minute": 0
+   }
+  },
+  {
+   "text": "شب",
+   "reference": "2026-03-20",
+   "normalized": "شب",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "شب",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شب",
+   "reference": "2026-03-21",
+   "normalized": "شب",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "شب",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شب",
+   "reference": "2026-12-09",
+   "normalized": "شب",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "شب",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شب 1399-06-31",
+   "reference": "2027-12-31",
+   "normalized": "شب 1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "شب 1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شب ساعت 12 شب",
+   "reference": "2026-12-09",
+   "normalized": "شب ساعت 12 شب",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "شب ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شب ساعت 9",
+   "reference": "2024-02-28",
+   "normalized": "شب ساعت 9",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 9,
+    "week_start_date": "2024-02-24",
+    "time": "21:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-02-28",
+    "raw_text": "شب ساعت 9",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه",
+   "reference": "2026-03-20",
+   "normalized": "شنبه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 23,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-14",
+    "raw_text": "شنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه",
+   "reference": "2026-03-21",
+   "normalized": "شنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "شنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه",
+   "reference": "2026-12-09",
+   "normalized": "شنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 14,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-12-05",
+    "raw_text": "شنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه 1405-01-15",
+   "reference": "2026-09-23",
+   "normalized": "شنبه 1405-01-15",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "شنبه 1405-01-15",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه 2024-02-29",
+   "reference": "2026-03-20",
+   "normalized": "شنبه 2024-02-29",
+   "resolved": {
+    "year": 2024,
+    "month": 2,
+    "day": 29,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "gregorian",
+    "date": "2024-02-29",
+    "raw_text": "شنبه 2024-02-29",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "شنبه ساعت 12 شب",
+   "reference": "2024-02-28",
+   "normalized": "شنبه ساعت 12 شب",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 5,
+    "week_start_date": "2024-02-24",
+    "time": "12:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2024-02-24",
+    "raw_text": "شنبه ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "شنبه هفته قبل",
+   "reference": "2026-12-09",
+   "normalized": "شنبه هفته قبل",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 7,
+    "week_start_date": "2026-11-28",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-11-28",
+    "raw_text": "شنبه هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح",
+   "reference": "2026-03-20",
+   "normalized": "صبح",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "صبح",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح",
+   "reference": "2026-03-21",
+   "normalized": "صبح",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "صبح",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح",
+   "reference": "2026-12-09",
+   "normalized": "صبح",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "صبح",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح 31 اسفند 1405",
+   "reference": "2026-03-20",
+   "normalized": "صبح 31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "صبح 31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "صبح 5 june 2026",
+   "reference": "2026-09-23",
+   "normalized": "صبح 5 june 2026",
+   "resolved": {
+    "year": 2026,
+    "month": 6,
+    "day": 5,
+    "week_start_date": "2026-05-30",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "gregorian",
+    "date": "2026-06-05",
+    "raw_text": "صبح 5 june 2026",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح next monday",
+   "reference": "2025-01-01",
+   "normalized": "صبح next monday",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 17,
+    "week_start_date": "2025-01-04",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-01-06",
+    "raw_text": "صبح next monday",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "صبح هفته قبل",
+   "reference": "2025-01-01",
+   "normalized": "صبح هفته قبل",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2024-12-21",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-12-25",
+    "raw_text": "صبح هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ظهر",
+   "reference": "2026-03-20",
+   "normalized": "ظهر",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2026-03-14",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-20",
+    "raw_text": "ظهر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ظهر",
+   "reference": "2026-03-21",
+   "normalized": "ظهر",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": "12:00",
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "ظهر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ظهر",
+   "reference": "2026-12-09",
+   "normalized": "ظهر",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "ظهر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ظهر امروز",
+   "reference": "2026-09-23",
+   "normalized": "ظهر امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 1,
+    "week_start_date": "2026-09-19",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-23",
+    "raw_text": "ظهر امروز",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ظهر هفته قبل",
+   "reference": "2025-01-01",
+   "normalized": "ظهر هفته قبل",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2024-12-21",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-12-25",
+    "raw_text": "ظهر هفته قبل",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "فردا",
+   "reference": "2026-03-20",
+   "normalized": "فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-21",
+    "raw_text": "فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "فردا",
+   "reference": "2026-03-21",
+   "normalized": "فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "فردا",
+   "reference": "2026-12-09",
+   "normalized": "فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 19,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-10",
+    "raw_text": "فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه بعد",
+   "reference": "2026-03-20",
+   "normalized": "ماه بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 29,
+    "week_start_date": "2026-04-18",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-18",
+    "raw_text": "ماه بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه بعد",
+   "reference": "2026-03-21",
+   "normalized": "ماه بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 2,
+    "day": 1,
+    "week_start_date": "2026-04-18",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2026-04-21",
+    "raw_text": "ماه بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه بعد",
+   "reference": "2026-12-09",
+   "normalized": "ماه بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 10,
+    "day": 18,
+    "week_start_date": "2027-01-02",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2027-01-08",
+    "raw_text": "ماه بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه بعد ساعت 12 شب",
+   "reference": "2026-09-23",
+   "normalized": "ماه بعد ساعت 12 شب",
+   "resolved": {
+    "year": 1405,
+    "month": 8,
+    "day": 1,
+    "week_start_date": "2026-10-17",
+    "time": "12:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-10-23",
+    "raw_text": "ماه بعد ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه بعد یکشنبه",
+   "reference": "2025-01-01",
+   "normalized": "ماه بعد یکشنبه",
+   "resolved": {
+    "year": 1403,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2025-01-25",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-31",
+    "raw_text": "ماه بعد یکشنبه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "ماه قبل",
+   "reference": "2026-03-20",
+   "normalized": "ماه قبل",
+   "resolved": {
+    "year": 1404,
+    "month": 11,
+    "day": 29,
+    "week_start_date": "2026-02-14",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-02-18",
+    "raw_text": "ماه قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه قبل",
+   "reference": "2026-03-21",
+   "normalized": "ماه قبل",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 1,
+    "week_start_date": "2026-02-14",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-02-20",
+    "raw_text": "ماه قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه قبل",
+   "reference": "2026-12-09",
+   "normalized": "ماه قبل",
+   "resolved": {
+    "year": 1405,
+    "month": 8,
+    "day": 18,
+    "week_start_date": "2026-11-07",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-11-09",
+    "raw_text": "ماه قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه قبل 12 am",
+   "reference": "2024-02-28",
+   "normalized": "ماه قبل 12 am",
+   "resolved": {
+    "year": 1402,
+    "month": 11,
+    "day": 9,
+    "week_start_date": "2024-01-27",
+    "time": "00:00",
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2024-01-29",
+    "raw_text": "ماه قبل 12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "ماه قبل 1399-06-31",
+   "reference": "2026-09-23",
+   "normalized": "ماه قبل 1399-06-31",
+   "resolved": {
+    "year": 1399,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2020-09-19",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2020-09-21",
+    "raw_text": "ماه قبل 1399-06-31",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته بعد",
+   "reference": "2026-03-20",
+   "normalized": "هفته بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 7,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-27",
+    "raw_text": "هفته بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته بعد",
+   "reference": "2026-03-21",
+   "normalized": "هفته بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 8,
+    "week_start_date": "2026-03-28",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-28",
+    "raw_text": "هفته بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته بعد",
+   "reference": "2026-12-09",
+   "normalized": "هفته بعد",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 25,
+    "week_start_date": "2026-12-12",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-16",
+    "raw_text": "هفته بعد",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته بعد 2026-02-30",
+   "reference": "2026-03-20",
+   "normalized": "هفته بعد 2026-02-30",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "هفته بعد 2026-02-30",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "هفته بعد امروز",
+   "reference": "2026-12-09",
+   "normalized": "هفته بعد امروز",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-09",
+    "raw_text": "هفته بعد امروز",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "هفته بعد ساعت 12 شب",
+   "reference": "2026-09-23",
+   "normalized": "هفته بعد ساعت 12 شب",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 8,
+    "week_start_date": "2026-09-26",
+    "time": "12:00",
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-09-30",
+    "raw_text": "هفته بعد ساعت 12 شب",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل",
+   "reference": "2026-03-20",
+   "normalized": "هفته قبل",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 22,
+    "week_start_date": "2026-03-07",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-03-13",
+    "raw_text": "هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل",
+   "reference": "2026-03-21",
+   "normalized": "هفته قبل",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 23,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-14",
+    "raw_text": "هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل",
+   "reference": "2026-12-09",
+   "normalized": "هفته قبل",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 11,
+    "week_start_date": "2026-11-28",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2026-12-02",
+    "raw_text": "هفته قبل",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل 15 فروردین 1405",
+   "reference": "2024-02-28",
+   "normalized": "هفته قبل 15 فروردین 1405",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 15,
+    "week_start_date": "2026-04-04",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-04-04",
+    "raw_text": "هفته قبل 15 فروردین 1405",
+    "status": "ambiguous",
+    "inferred_fields": [],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "هفته قبل 31 اسفند 1405",
+   "reference": "2026-03-21",
+   "normalized": "هفته قبل 31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "هفته قبل 31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "هفته قبل ساعت ۱۲",
+   "reference": "2025-01-01",
+   "normalized": "هفته قبل ساعت 12",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2024-12-21",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-12-25",
+    "raw_text": "هفته قبل ساعت ۱۲",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "AM/PM unspecified"
+    ],
+    "hour": 12,
+    "minute": 0
+   }
+  },
+  {
+   "text": "هفته قبل شب",
+   "reference": "2025-01-01",
+   "normalized": "هفته قبل شب",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2024-12-21",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2024-12-25",
+    "raw_text": "هفته قبل شب",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل شنبه",
+   "reference": "2026-03-20",
+   "normalized": "هفته قبل شنبه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 16,
+    "week_start_date": "2026-03-07",
+    "time": null,
+    "day_of_week": "Saturday",
+    "calendar": "jalali",
+    "date": "2026-03-07",
+    "raw_text": "هفته قبل شنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "هفته قبل پارسال",
+   "reference": "2027-12-31",
+   "normalized": "هفته قبل پارسال",
+   "resolved": {
+    "year": 1405,
+    "month": 10,
+    "day": 10,
+    "week_start_date": "2026-12-26",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-12-31",
+    "raw_text": "هفته قبل پارسال",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day"
+    ],
+    "issues": [
+     "explicit calendar date and relative week require review"
+    ]
+   }
+  },
+  {
+   "text": "پارسال",
+   "reference": "2026-03-20",
+   "normalized": "پارسال",
+   "resolved": {
+    "year": 1403,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2025-03-15",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-03-19",
+    "raw_text": "پارسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پارسال",
+   "reference": "2026-03-21",
+   "normalized": "پارسال",
+   "resolved": {
+    "year": 1404,
+    "month": 1,
+    "day": 1,
+    "week_start_date": "2025-03-15",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-03-21",
+    "raw_text": "پارسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پارسال",
+   "reference": "2026-12-09",
+   "normalized": "پارسال",
+   "resolved": {
+    "year": 1404,
+    "month": 9,
+    "day": 18,
+    "week_start_date": "2025-12-06",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2025-12-09",
+    "raw_text": "پارسال",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پارسال 31 اسفند 1405",
+   "reference": "2027-12-31",
+   "normalized": "پارسال 31 اسفند 1405",
+   "resolved": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "week_start_date": null,
+    "time": null,
+    "day_of_week": null,
+    "calendar": null,
+    "date": null,
+    "raw_text": "پارسال 31 اسفند 1405",
+    "status": "invalid",
+    "inferred_fields": [],
+    "issues": [
+     "invalid calendar date"
+    ]
+   }
+  },
+  {
+   "text": "پارسال دیروز",
+   "reference": "2025-01-01",
+   "normalized": "پارسال دیروز",
+   "resolved": {
+    "year": 1403,
+    "month": 10,
+    "day": 11,
+    "week_start_date": "2024-12-28",
+    "time": null,
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2024-12-31",
+    "raw_text": "پارسال دیروز",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "پارسال ظهر",
+   "reference": "2025-01-01",
+   "normalized": "پارسال ظهر",
+   "resolved": {
+    "year": 1402,
+    "month": 10,
+    "day": 12,
+    "week_start_date": "2023-12-30",
+    "time": "12:00",
+    "day_of_week": "Tuesday",
+    "calendar": "jalali",
+    "date": "2024-01-02",
+    "raw_text": "پارسال ظهر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پارسال فردا",
+   "reference": "2024-02-28",
+   "normalized": "پارسال فردا",
+   "resolved": {
+    "year": 1402,
+    "month": 12,
+    "day": 10,
+    "week_start_date": "2024-02-24",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2024-02-29",
+    "raw_text": "پارسال فردا",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "پارسال یکشنبه",
+   "reference": "2026-03-20",
+   "normalized": "پارسال یکشنبه",
+   "resolved": {
+    "year": 1403,
+    "month": 12,
+    "day": 29,
+    "week_start_date": "2025-03-15",
+    "time": null,
+    "day_of_week": "Wednesday",
+    "calendar": "jalali",
+    "date": "2025-03-19",
+    "raw_text": "پارسال یکشنبه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "پس فردا",
+   "reference": "2026-03-20",
+   "normalized": "پس فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "پس فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پس فردا",
+   "reference": "2026-03-21",
+   "normalized": "پس فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 3,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2026-03-23",
+    "raw_text": "پس فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پس فردا",
+   "reference": "2026-12-09",
+   "normalized": "پس فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 20,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-11",
+    "raw_text": "پس فردا",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پس فردا 2026-02-30",
+   "reference": "2026-03-21",
+   "normalized": "پس فردا 2026-02-30",
+   "resolved": {
+    "year": 2026,
+    "month": 3,
+    "day": 23,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "gregorian",
+    "date": "2026-03-23",
+    "raw_text": "پس فردا 2026-02-30",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "پس فردا 30 اسفند 1404",
+   "reference": "2026-03-20",
+   "normalized": "پس فردا 30 اسفند 1404",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "پس فردا 30 اسفند 1404",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "پس فردا ساعت دو عصر",
+   "reference": "2026-09-23",
+   "normalized": "پس فردا ساعت دو عصر",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 3,
+    "week_start_date": "2026-09-19",
+    "time": "14:00",
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-09-25",
+    "raw_text": "پس فردا ساعت دو عصر",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "پس فردا ماه قبل",
+   "reference": "2026-12-09",
+   "normalized": "پس فردا ماه قبل",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 20,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-11",
+    "raw_text": "پس فردا ماه قبل",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  },
+  {
+   "text": "پس فردا یکشنبه",
+   "reference": "2026-12-09",
+   "normalized": "پس فردا یکشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 20,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2026-12-11",
+    "raw_text": "پس فردا یکشنبه",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "یکشنبه",
+   "reference": "2026-03-20",
+   "normalized": "یکشنبه",
+   "resolved": {
+    "year": 1404,
+    "month": 12,
+    "day": 24,
+    "week_start_date": "2026-03-14",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-15",
+    "raw_text": "یکشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "یکشنبه",
+   "reference": "2026-03-21",
+   "normalized": "یکشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 1,
+    "day": 2,
+    "week_start_date": "2026-03-21",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-03-22",
+    "raw_text": "یکشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "یکشنبه",
+   "reference": "2026-12-09",
+   "normalized": "یکشنبه",
+   "resolved": {
+    "year": 1405,
+    "month": 9,
+    "day": 15,
+    "week_start_date": "2026-12-05",
+    "time": null,
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2026-12-06",
+    "raw_text": "یکشنبه",
+    "status": "partial",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "یکشنبه 12 am",
+   "reference": "2027-12-31",
+   "normalized": "یکشنبه 12 am",
+   "resolved": {
+    "year": 1406,
+    "month": 10,
+    "day": 5,
+    "week_start_date": "2027-12-25",
+    "time": "00:00",
+    "day_of_week": "Sunday",
+    "calendar": "jalali",
+    "date": "2027-12-26",
+    "raw_text": "یکشنبه 12 am",
+    "status": "complete",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "یکشنبه next month",
+   "reference": "2025-01-01",
+   "normalized": "یکشنبه next month",
+   "resolved": {
+    "year": 1403,
+    "month": 11,
+    "day": 12,
+    "week_start_date": "2025-01-25",
+    "time": null,
+    "day_of_week": "Friday",
+    "calendar": "jalali",
+    "date": "2025-01-31",
+    "raw_text": "یکشنبه next month",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "year",
+     "month",
+     "day",
+     "week"
+    ],
+    "issues": [
+     "weekday conflicts with date",
+     "weekday conflict"
+    ]
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2024-02-28",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2025-01-01",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2026-03-20",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2026-03-21",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2026-09-23",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2026-12-09",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404",
+   "reference": "2027-12-31",
+   "normalized": "31 شهریور 1404",
+   "resolved": {
+    "year": 1404,
+    "month": 6,
+    "day": 31,
+    "week_start_date": "2025-09-20",
+    "time": null,
+    "day_of_week": "Monday",
+    "calendar": "jalali",
+    "date": "2025-09-22",
+    "raw_text": "۳۱ شهریور 1404",
+    "status": "partial",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": []
+   }
+  },
+  {
+   "text": "۳۱ شهریور 1404 فردا",
+   "reference": "2026-09-23",
+   "normalized": "31 شهریور 1404 فردا",
+   "resolved": {
+    "year": 1405,
+    "month": 7,
+    "day": 2,
+    "week_start_date": "2026-09-19",
+    "time": null,
+    "day_of_week": "Thursday",
+    "calendar": "jalali",
+    "date": "2026-09-24",
+    "raw_text": "۳۱ شهریور 1404 فردا",
+    "status": "ambiguous",
+    "inferred_fields": [
+     "week"
+    ],
+    "issues": [
+     "conflicting relative and calendar fields"
+    ]
+   }
+  }
+ ],
+ "vocab_size": 353,
+ "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~؀؁؂؃؄؅؆؇؈؉؊؋،؍؎؏ؘؙؚؐؑؒؓؔؕؖؗ؛؜؝؞؟ؠءآأؤإئابةتثجحخدذرزسشصضطظعغػؼؽؾؿـفقكلمنهوىيًٌٍَُِّْٕٖٜٟٓٔٗ٘ٙٚٛٝٞ٠١٢٣٤٥٦٧٨٩٪٫٬٭ٮٯٰٱٲٳٴٵٶٷٸٹٺٻټٽپٿڀځڂڃڄڅچڇڈډڊڋڌڍڎڏڐڑڒړڔڕږڗژڙښڛڜڝڞڟڠڡڢڣڤڥڦڧڨکڪګڬڭڮگڰڱڲڳڴڵڶڷڸڹںڻڼڽھڿۀہۂۃۄۅۆۇۈۉۊۋیۍێۏېۑےۓ۔ەۖۗۘۙۚۛۜ۝۞ۣ۟۠ۡۢۤۥۦۧۨ۩۪ۭ۫۬ۮۯ۰۱۲۳۴۵۶۷۸۹ۺۻۼ۽۾ۿ",
+ "labels": [
+  "O",
+  "B-DATE",
+  "I-DATE",
+  "B-TIME",
+  "I-TIME"
+ ]
+}
