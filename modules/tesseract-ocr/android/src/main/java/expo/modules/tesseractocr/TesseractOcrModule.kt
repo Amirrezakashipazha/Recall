@@ -40,12 +40,13 @@ class TesseractOcrModule : Module() {
         do {
           val text = iterator.getUTF8Text(level)?.trim().orEmpty()
           if (text.isNotEmpty()) {
-            val rect = iterator.getBoundingBox(level)
+            // tess-two returns an int[] of [left, top, right, bottom], not a Rect.
+            val box = iterator.getBoundingBox(level)
             lines.add(
               mapOf(
                 "text" to text,
                 "confidence" to iterator.confidence(level).toDouble(),
-                "box" to listOf(rect.left, rect.top, rect.right, rect.bottom),
+                "box" to listOf(box[0], box[1], box[2], box[3]),
               )
             )
           }
