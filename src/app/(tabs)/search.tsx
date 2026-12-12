@@ -20,6 +20,8 @@ export default function SearchScreen() {
   const search = useLibraryStore((state) => state.search);
   const counts = useLibraryStore((state) => state.countsByCategory);
 
+  const lastRefreshedAt = useLibraryStore((state) => state.lastRefreshedAt);
+
   const [term, setTerm] = useState('');
   const [results, setResults] = useState<ScreenshotRecord[]>([]);
   const [searching, setSearching] = useState(false);
@@ -39,7 +41,7 @@ export default function SearchScreen() {
     }, 180);
 
     return () => clearTimeout(handle);
-  }, [search, term]);
+  }, [lastRefreshedAt, search, term]);
 
   const suggestions = CollectionOrder.filter((category) => (counts[category] ?? 0) > 0).slice(0, 6);
 
@@ -87,8 +89,8 @@ export default function SearchScreen() {
               <Touchable
                 key={category}
                 onPress={() => router.push(`/collection/${category}`)}
-                className="rounded-pill border border-hairline px-4 py-2 dark:border-hairline-dark">
-                <Text variant="footnote">{t(`categories.${category}`)}</Text>
+                className="rounded-pill bg-accent-soft px-4 py-2 dark:bg-accent-dark">
+                <Text variant="footnote" tone="accent">{t(`categories.${category}`)}</Text>
               </Touchable>
             ))}
           </View>

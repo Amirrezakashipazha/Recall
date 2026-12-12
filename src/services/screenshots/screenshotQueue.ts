@@ -6,6 +6,7 @@ import { currentSettings, isPaused } from '@/store/settingsStore';
 import type { ScreenshotAsset, ScreenshotJobStatus } from '@/types';
 
 import { isRetryable, processJob, retryDelayMs } from './processingPipeline';
+import { trace } from './trace';
 
 const MAX_RETRIES = 4;
 /** A job stuck in `processing` this long was orphaned by a process kill. */
@@ -110,6 +111,30 @@ class ScreenshotQueue {
     return jobRepository.countByStatus();
   }
 
+  /** Runs one screenshot again from the start, whatever state its job is in. */
+  async rerun(assetId: string): Promise<void> {
+    const record = await screenshotRepository.findByAssetId(assetId);
+    if (!record) return;
+
+    await jobRepository.removeByAssetId(assetId);
+    await jobRepository.enqueue({
+      id: Crypto.randomUUID(),
+      assetId,
+      uri: record.uri,
+      localUri: record.localUri ?? null,
+      createdAt: record.createdAt,
+    });
+    await screenshotRepository.update(record.id, { status: 'pending' });
+    trace(
+      assetId,
+      isPaused() || !currentSettings().automaticDetection
+        ? 'queued, but Recall is paused or automatic detection is off'
+        : 'queued again'
+    );
+    this.emit({ type: 'enqueued', assetId });
+    void this.drain();
+  }
+
   /** Puts every failed job back in line — used by "Retry failed" in Settings. */
   async retryFailed(): Promise<number> {
     const failed = await jobRepository.listFailed(100);
@@ -169,14 +194,24 @@ class ScreenshotQueue {
     const canRetry = isRetryable(error) && retries < MAX_RETRIES;
 
     log.warn('queue', `${assetId} failed (attempt ${retries + 1}): ${message}`);
+    trace(assetId, `FAILED: ${message}`);
+    trace(
+      assetId,
+      canRetry ? `will retry in ${Math.round(retryDelayMs(error, retries) / 1000)}s` : 'giving up'
+    );
 
     if (canRetry) {
+      const delay = retryDelayMs(error, retries);
       await jobRepository.update(jobId, {
         status: 'pending',
         retries: retries + 1,
         lastError: message,
-        nextAttemptAt: Date.now() + retryDelayMs(error, retries),
+        nextAttemptAt: Date.now() + delay,
       });
+      const waiting = await screenshotRepository.findByAssetId(assetId);
+      if (waiting) await screenshotRepository.update(waiting.id, { status: 'pending' });
+      // Nothing else would wake the queue when the backoff expires while the app stays open.
+      setTimeout(() => void this.drain(), delay + 250);
       return;
     }
 

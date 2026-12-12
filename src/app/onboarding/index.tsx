@@ -10,7 +10,12 @@ import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { log } from '@/services/logger';
 import { notificationService } from '@/services/notifications/notificationService';
-import { isUsablePermission, mediaPermissions, screenshotMonitorService } from '@/services/screenshots';
+import {
+  canRequestPhotoAccess,
+  isUsablePermission,
+  mediaPermissions,
+  screenshotMonitorService,
+} from '@/services/screenshots';
 import { useSettingsStore } from '@/store/settingsStore';
 
 export default function OnboardingScreen() {
@@ -38,6 +43,12 @@ export default function OnboardingScreen() {
   };
 
   const requestAccess = async () => {
+    if (!canRequestPhotoAccess) {
+      log.warn('onboarding', 'photo access is unavailable in Expo Go, continuing without it');
+      goTo(4);
+      return;
+    }
+
     const status = await mediaPermissions.request();
 
     if (!isUsablePermission(status)) {

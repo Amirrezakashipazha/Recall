@@ -135,7 +135,7 @@ function stringArray(value: unknown, limit = 12): string[] {
  */
 export function normalizeAnalysis(
   raw: unknown,
-  source: 'mock' | 'vision'
+  source: 'mock' | 'vision' | 'datevision'
 ): ScreenshotAnalysis {
   const input = (raw ?? {}) as Record<string, unknown>;
   const entities = (input.entities ?? {}) as Record<string, unknown>;

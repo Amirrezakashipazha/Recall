@@ -1,0 +1,66 @@
+{"text": "فردا ساعت 5 عصر میبینمت", "entities": [[0, 4, "DATE"], [5, 15, "TIME"]]}
+{"text": "قرارمون پنجشنبه ساعت 18:30 توی کافه همیشگی", "entities": [[8, 15, "DATE"], [16, 26, "TIME"]]}
+{"text": "جلسه شنبه 15 مهر ساعت 10 صبح لغو شد", "entities": [[5, 16, "DATE"], [17, 28, "TIME"]]}
+{"text": "نوبت دکتر شما 24 آبان 1404 ساعت 14:15 ثبت شد", "entities": [[14, 26, "DATE"], [27, 37, "TIME"]]}
+{"text": "پرواز شما سه شنبه ساعت 06:45 از فرودگاه امام", "entities": [[10, 17, "DATE"], [18, 28, "TIME"]]}
+{"text": "امشب ساعت 9 بیا خونه", "entities": [[0, 4, "DATE"], [5, 11, "TIME"]]}
+{"text": "پس فردا ساعت 8 صبح کلاس داریم", "entities": [[0, 7, "DATE"], [8, 18, "TIME"]]}
+{"text": "قسط وام تا 30 شهریور پرداخت شود", "entities": [[11, 20, "DATE"]]}
+{"text": "مهلت پرداخت قبض 1404/08/12", "entities": [[16, 26, "DATE"]]}
+{"text": "تحویل بسته فردا بین ساعت 10 تا 12", "entities": [[11, 15, "DATE"], [20, 27, "TIME"], [31, 33, "TIME"]]}
+{"text": "جمعه ساعت 4 بعدازظهر تولد مامان", "entities": [[0, 4, "DATE"], [5, 20, "TIME"]]}
+{"text": "امتحان ریاضی هفته بعد ساعت 8:30", "entities": [[13, 21, "DATE"], [22, 31, "TIME"]]}
+{"text": "فردا یکشنبه ساعت 7 صبح وقت داری؟", "entities": [[5, 11, "DATE"], [12, 22, "TIME"]]}
+{"text": "میتونی دوشنبه ساعت 11 و نیم بیای؟", "entities": [[7, 13, "DATE"], [14, 27, "TIME"]]}
+{"text": "مراسم 12 دی ساعت 17 در تالار", "entities": [[6, 11, "DATE"], [12, 19, "TIME"]]}
+{"text": "سلام خوبی؟", "entities": []}
+{"text": "ممنون از لطفت", "entities": []}
+{"text": "شماره سفارش 98213 ثبت شد", "entities": []}
+{"text": "کد تایید شما 4821 است", "entities": []}
+{"text": "مبلغ 1٬250٬000 ریال از حساب شما کسر شد", "entities": []}
+{"text": "تماس 09123456789", "entities": []}
+{"text": "موجودی شما 3200 تومان است", "entities": []}
+{"text": "چه خبر؟ کجایی؟", "entities": []}
+{"text": "خیلی ممنون دستت درد نکنه", "entities": []}
+{"text": "تخفیف ویژه تا 50 درصد", "entities": []}
+{"text": "بسته شما ارسال شد کد پیگیری 7731920", "entities": []}
+{"text": "ساعت کار شعبه 8 صبح تا 4 عصر", "entities": [[14, 19, "TIME"], [23, 28, "TIME"]]}
+{"text": "امروز ساعت 13:00 ناهار با بچه ها", "entities": [[0, 5, "DATE"], [6, 16, "TIME"]]}
+{"text": "یادآوری: پرداخت اجاره اول مهر", "entities": [[22, 29, "DATE"]]}
+{"text": "شنبه ساعت 9 شب فیلم میبینیم؟", "entities": [[0, 4, "DATE"], [5, 14, "TIME"]]}
+{"text": "بازگشت 7 بهمن ساعت 22:10", "entities": [[7, 13, "DATE"], [14, 24, "TIME"]]}
+{"text": "قرار ملاقات چهارشنبه هفته بعد ساعت 3:30 عصر", "entities": [[12, 29, "DATE"], [30, 43, "TIME"]]}
+{"text": "دیر نکن، فردا ساعت 8 حرکت میکنیم", "entities": [[9, 13, "DATE"], [14, 20, "TIME"]]}
+{"text": "meet me tomorrow at 5 pm", "entities": [[8, 16, "DATE"], [17, 24, "TIME"]]}
+{"text": "your appointment is on thursday, may 14 at 3:30 pm", "entities": [[23, 39, "DATE"], [40, 50, "TIME"]]}
+{"text": "flight ba117 departs tue 12 may at 09:45", "entities": [[21, 31, "DATE"], [32, 40, "TIME"]]}
+{"text": "dinner tonight at 8?", "entities": [[7, 14, "DATE"], [15, 19, "TIME"]]}
+{"text": "are you free saturday at noon?", "entities": [[13, 21, "DATE"], [22, 29, "TIME"]]}
+{"text": "reminder: rent due june 1st", "entities": [[19, 27, "DATE"]]}
+{"text": "package arrives friday between 9 am and 1 pm", "entities": [[16, 22, "DATE"], [31, 35, "TIME"], [40, 44, "TIME"]]}
+{"text": "the meeting moved to monday 10:00", "entities": [[21, 27, "DATE"], [28, 33, "TIME"]]}
+{"text": "booking confirmed for 2026-03-18 at 14:30", "entities": [[22, 32, "DATE"], [33, 41, "TIME"]]}
+{"text": "interview scheduled next wednesday at 11 am", "entities": [[20, 34, "DATE"], [35, 43, "TIME"]]}
+{"text": "let's do coffee this weekend", "entities": [[16, 28, "DATE"]]}
+{"text": "concert starts at 7:30 pm on sat 21 nov", "entities": [[15, 25, "TIME"], [29, 39, "DATE"]]}
+{"text": "call me tomorrow morning around 9", "entities": [[8, 24, "DATE"], [32, 33, "TIME"]]}
+{"text": "check-in 12/08/2026 after 3 pm", "entities": [[9, 19, "DATE"], [20, 30, "TIME"]]}
+{"text": "deadline is friday 5pm sharp", "entities": [[12, 18, "DATE"], [19, 22, "TIME"]]}
+{"text": "your order #8841 has shipped", "entities": []}
+{"text": "total $19.99 charged to card ending 4821", "entities": []}
+{"text": "hey! how are you doing?", "entities": []}
+{"text": "thanks, see you soon", "entities": []}
+{"text": "verification code: 482913", "entities": []}
+{"text": "call 555-0134 for support", "entities": []}
+{"text": "version 2.4.1 released", "entities": []}
+{"text": "room 204, floor 3", "entities": []}
+{"text": "dentist next tuesday at 4:15 pm", "entities": [[8, 20, "DATE"], [21, 31, "TIME"]]}
+{"text": "webinar wed 3 dec 18:00", "entities": [[8, 17, "DATE"], [18, 23, "TIME"]]}
+{"text": "train leaves today at 17:20 from platform 4", "entities": [[13, 18, "DATE"], [19, 27, "TIME"]]}
+{"text": "class cancelled tomorrow", "entities": [[16, 24, "DATE"]]}
+{"text": "payment due in 3 days", "entities": [[15, 21, "DATE"]]}
+{"text": "delivery window 10:00-12:00 monday", "entities": [[16, 27, "TIME"], [28, 34, "DATE"]]}
+{"text": "lunch thursday 12:30?", "entities": [[6, 14, "DATE"], [15, 20, "TIME"]]}
+{"text": "birthday party june 14 at 6", "entities": [[15, 22, "DATE"], [23, 27, "TIME"]]}
+{"text": "doors open 7 pm friday", "entities": [[11, 15, "TIME"], [16, 22, "DATE"]]}
+{"text": "taxi booked for sunday 04:30", "entities": [[16, 22, "DATE"], [23, 28, "TIME"]]}

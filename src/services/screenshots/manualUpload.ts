@@ -9,7 +9,9 @@ import { heuristicPrivacyScanner } from '@/services/privacy/privacyScanner';
 import { currentSettings } from '@/store/settingsStore';
 import type { ScreenshotRecord } from '@/types';
 
+import { captureTimeOf } from './captureTime';
 import { prepareForAnalysis } from './imagePreparation';
+import { trace } from './trace';
 
 export type ManualUploadOutcome =
   | { kind: 'analyzed'; record: ScreenshotRecord }
@@ -30,11 +32,13 @@ export type ManualUploadOutcome =
  */
 export async function analyzeManualUpload(
   sourceUri: string,
-  fileName?: string | null
+  fileName?: string | null,
+  exif?: Record<string, unknown> | null
 ): Promise<ManualUploadOutcome> {
   const settings = currentSettings();
   const now = Date.now();
   const assetId = `manual:${Crypto.randomUUID()}`;
+  trace(assetId, 'image picked, preparing it');
 
   const { record } = await screenshotRepository.insertIfAbsent({
     id: Crypto.randomUUID(),
@@ -42,7 +46,7 @@ export async function analyzeManualUpload(
     uri: sourceUri,
     localUri: sourceUri,
     fileName: fileName ?? null,
-    createdAt: now,
+    createdAt: captureTimeOf(fileName, exif, now) ?? now,
     detectedAt: now,
   });
 
@@ -95,6 +99,7 @@ export async function analyzeManualUpload(
       height: prepared.height,
       fileName: record.fileName,
       language: settings.language,
+      onStep: (message) => trace(assetId, message),
     });
 
     const attention = resolveAttention(analysis, record.createdAt);
@@ -119,6 +124,7 @@ export async function analyzeManualUpload(
     return { kind: 'analyzed', record: analyzed };
   } catch (error) {
     log.warn('manual-upload', `failed ${assetId}`, error);
+    trace(assetId, `FAILED: ${error instanceof Error ? error.message : String(error)}`);
     await screenshotRepository.update(record.id, { status: 'failed' });
     const failed = (await screenshotRepository.findById(record.id)) ?? record;
     return { kind: 'failed', record: failed, error };

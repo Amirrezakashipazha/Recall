@@ -2,7 +2,7 @@ export { prepareForAnalysis, resolveLocalUri } from './imagePreparation';
 export type { PreparedImage } from './imagePreparation';
 export { analyzeManualUpload } from './manualUpload';
 export type { ManualUploadOutcome } from './manualUpload';
-export { isUsablePermission, mediaPermissions } from './mediaPermissions';
+export { canRequestPhotoAccess, isUsablePermission, mediaPermissions } from './mediaPermissions';
 export type { MediaPermissionService, MediaPermissionStatus } from './mediaPermissions';
 export { isRetryable, processJob, retryDelayMs } from './processingPipeline';
 export type { ProcessOutcome } from './processingPipeline';

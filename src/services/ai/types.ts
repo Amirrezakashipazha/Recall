@@ -1,7 +1,7 @@
 import type { Language, ScreenshotAnalysis } from '@/types';
 
 export interface AnalysisContext {
-  /** Platform asset id — lets a deterministic mock stay stable per screenshot. */
+  /** Platform asset id. */
   assetId?: string;
   width?: number;
   height?: number;
@@ -13,6 +13,8 @@ export interface AnalysisContext {
   mimeType?: string;
   /** The app's selected language — free-text output should be written in it. */
   language?: Language;
+  /** Receives a line per stage, shown in the screenshot's processing log. */
+  onStep?: (message: string) => void;
 }
 
 /**
@@ -22,7 +24,7 @@ export interface AnalysisContext {
  * survives navigation, backgrounding and app restarts.
  */
 export interface ScreenshotAIService {
-  readonly name: 'mock' | 'vision' | 'gemini';
+  readonly name: 'datevision';
   /** `true` when the service is configured and reachable enough to try. */
   isConfigured(): boolean;
   analyze(screenshotUri: string, context?: AnalysisContext): Promise<ScreenshotAnalysis>;

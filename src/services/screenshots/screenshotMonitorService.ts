@@ -3,6 +3,7 @@ import ScreenshotMonitor, {
   type ScreenshotMonitorStatus,
   type Subscription,
 } from '@modules/screenshot-monitor';
+import { isRunningInExpoGo } from 'expo';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { log } from '@/services/logger';
@@ -58,6 +59,10 @@ class ScreenshotMonitorService {
       await this.stop();
       return this.setStatus('paused');
     }
+
+    // Expo Go has no detector and no photo access. Neither can be fixed from
+    // inside the app, so stay idle instead of showing a permission warning.
+    if (isRunningInExpoGo()) return this.setStatus('paused');
 
     const permission = await mediaPermissions.getStatus();
     if (!isUsablePermission(permission)) {

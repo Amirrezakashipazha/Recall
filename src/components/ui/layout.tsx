@@ -64,7 +64,7 @@ export function SectionHeader({
 }) {
   return (
     <View className={`flex-row items-center justify-between px-5 pb-3 pt-7 ${className}`}>
-      <Text variant="caption" tone="tertiary">
+      <Text variant="caption" tone="accent">
         {title}
       </Text>
       {action}
@@ -107,7 +107,7 @@ export function Button({
 }) {
   const surface =
     variant === 'primary'
-      ? 'bg-ink dark:bg-white'
+      ? 'bg-accent'
       : variant === 'secondary'
         ? 'border border-hairline dark:border-hairline-dark'
         : '';
@@ -121,7 +121,7 @@ export function Button({
       <Text
         variant="callout"
         tone={variant === 'primary' ? 'primary' : tone}
-        className={variant === 'primary' ? 'font-semibold text-white dark:text-ink' : 'font-medium'}>
+        className={variant === 'primary' ? 'font-semibold text-white dark:text-white' : 'font-medium'}>
         {label}
       </Text>
     </Touchable>

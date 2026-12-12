@@ -1,0 +1,17 @@
+services:
+  datevision-api:
+    build: .
+    image: recall-datevision:local
+    container_name: recall-datevision-api
+    cpus: 4
+    mem_limit: 4g
+    environment:
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      PYTHONUNBUFFERED: "1"
+      TZ: Asia/Tehran
+    # Bound to this machine only. The API has no authentication.
+    ports:
+      - "127.0.0.1:8000:8000"
+    init: true
+    restart: unless-stopped

@@ -29,9 +29,10 @@ module.exports = {
           dark: '#212126',
         },
         accent: {
-          DEFAULT: '#0A84FF',
-          soft: '#E8F2FF',
-          dark: '#0F2136',
+          DEFAULT: '#6950E5',
+          light: '#8974FF',
+          soft: '#EFECFD',
+          dark: '#1C1736',
         },
         live: '#22C55E',
         warn: '#F59E0B',

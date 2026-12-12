@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { isRunningInExpoGo } from 'expo';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -6,6 +7,7 @@ import { Alert, RefreshControl, View } from 'react-native';
 
 import { AttentionCard } from '@/components/attention-card';
 import { CollectionTile } from '@/components/collection-tile';
+import { DeleteAllButton } from '@/components/delete-all-button';
 import { ScreenshotRow } from '@/components/screenshot-row';
 import { StatusPill } from '@/components/status-pill';
 import { Button, Card, EmptyState, Screen, SectionHeader } from '@/components/ui/layout';
@@ -33,6 +35,7 @@ export default function HomeScreen() {
   const organizedToday = useLibraryStore((state) => state.organizedToday);
   const refresh = useLibraryStore((state) => state.refresh);
   const resolveAttentionFor = useLibraryStore((state) => state.resolveAttention);
+  const allIds = useLibraryStore((state) => state.allIds);
 
   const pause = useSettingsStore((state) => state.pause);
   const [refreshing, setRefreshing] = useState(false);
@@ -49,19 +52,22 @@ export default function HomeScreen() {
   const onManualUpload = useCallback(async () => {
     if (uploading) return;
 
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      Alert.alert(t('home.uploadPermissionTitle'), t('home.uploadPermissionBody'));
-      return;
+    // The system picker works without a permission, so Expo Go skips the ask.
+    if (!isRunningInExpoGo()) {
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert(t('home.uploadPermissionTitle'), t('home.uploadPermissionBody'));
+        return;
+      }
     }
 
-    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'] });
+    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], exif: true });
     if (picked.canceled || !picked.assets.length) return;
 
     setUploading(true);
     try {
       const asset = picked.assets[0];
-      const outcome = await analyzeManualUpload(asset.uri, asset.fileName ?? null);
+      const outcome = await analyzeManualUpload(asset.uri, asset.fileName ?? null, asset.exif);
       await refresh();
 
       if (outcome.kind === 'analyzed' || outcome.kind === 'duplicate') {
@@ -84,16 +90,24 @@ export default function HomeScreen() {
       <View className="px-5 pb-2 pt-4">
         <View className="flex-row items-start justify-between">
           <Text variant="display">{t('app.name')}</Text>
-          <Touchable
-            onPress={() => void onManualUpload()}
-            disabled={uploading}
-            className="h-10 w-10 items-center justify-center rounded-full border border-hairline dark:border-hairline-dark">
-            <Ionicons
-              name={uploading ? 'hourglass-outline' : 'add'}
-              size={20}
-              color={theme.text}
-            />
-          </Touchable>
+          <View className="flex-row gap-2">
+            <Touchable
+              onPress={() => router.push('/search')}
+              accessibilityLabel={t('tabs.search')}
+              className="h-10 w-10 items-center justify-center rounded-full bg-accent-soft dark:bg-accent-dark">
+              <Ionicons name="search" size={20} color={theme.accent} />
+            </Touchable>
+            <Touchable
+              onPress={() => void onManualUpload()}
+              disabled={uploading}
+              className="h-10 w-10 items-center justify-center rounded-full bg-accent">
+              <Ionicons
+                name={uploading ? 'hourglass-outline' : 'add'}
+                size={20}
+                color="#FFFFFF"
+              />
+            </Touchable>
+          </View>
         </View>
         <View className="mt-3">
           <StatusPill status={pauseLabel ? 'paused' : status} />
@@ -154,11 +168,14 @@ export default function HomeScreen() {
         title={t('home.recentlyOrganised')}
         action={
           recent.length ? (
-            <Touchable onPress={() => router.push('/library')} haptic={false}>
-              <Text variant="footnote" tone="accent">
-                {t('common.seeAll')}
-              </Text>
-            </Touchable>
+            <View className="flex-row items-center gap-5">
+              <DeleteAllButton getIds={allIds} />
+              <Touchable onPress={() => router.push('/library')} haptic={false}>
+                <Text variant="footnote" tone="accent">
+                  {t('common.seeAll')}
+                </Text>
+              </Touchable>
+            </View>
           ) : null
         }
       />

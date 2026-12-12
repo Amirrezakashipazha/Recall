@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { UndoToast } from '@/components/undo-toast';
 import { Colors } from '@/constants/theme';
 import { useThemeName } from '@/hooks/use-theme';
 import { bootstrapRecall } from '@/services/bootstrap';
@@ -40,18 +41,21 @@ export default function RootLayout() {
   useEffect(() => {
     bootstrapRecall()
       .catch((error) => log.error('bootstrap', 'failed to start Recall', error))
-      .finally(() => {
-        setReady(true);
-        void SplashScreen.hideAsync();
-      });
+      .finally(() => setReady(true));
   }, []);
 
   useOnboardingGate(ready);
 
   if (!ready) return null;
 
+  // The splash is hidden only once something is on screen behind it.
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView
+      style={{ flex: 1 }}
+      onLayout={() => {
+        log.info('bootstrap', 'first screen laid out, hiding splash');
+        void SplashScreen.hideAsync();
+      }}>
       <SafeAreaProvider>
         <ThemeProvider value={navigationTheme(scheme)}>
           <StatusBar style="auto" />
@@ -64,6 +68,7 @@ export default function RootLayout() {
             />
             <Stack.Screen name="collection/[category]" options={{ headerShown: false }} />
           </Stack>
+          <UndoToast />
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

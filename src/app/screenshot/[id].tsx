@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, View, useWindowDimensions } from 'react-native';
 
+import { ProcessingLog } from '@/components/processing-log';
 import { Button, Card, Screen, SectionHeader, Separator } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -11,7 +12,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatFullDateTime, localizeNumber } from '@/localization/datetime';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotRepository } from '@/services/database';
-import { describeMoment, resolveAttention } from '@/services/intent';
+import { describeDay, resolveAttention } from '@/services/intent';
 import { useLibraryStore } from '@/store/libraryStore';
 import type { Language, ScreenshotRecord } from '@/types';
 
@@ -128,6 +129,8 @@ export default function ScreenshotDetailScreen() {
 
       {analysis ? <Details analysis={analysis} t={t} language={language} /> : null}
 
+      <ProcessingLog record={record} onChange={load} />
+
       <SectionHeader title={t('screenshotDetail.manage')} />
       <View className="mx-5 overflow-hidden rounded-card border border-hairline dark:border-hairline-dark">
         {record.needsAttention ? (
@@ -168,8 +171,7 @@ export default function ScreenshotDetailScreen() {
                 text: t('screenshotDetail.remove'),
                 style: 'destructive',
                 onPress: async () => {
-                  await screenshotRepository.remove(record.id);
-                  await refresh();
+                  await useLibraryStore.getState().remove(record.id);
                   router.back();
                 },
               },
@@ -249,10 +251,7 @@ function Details({
   );
   push(
     t('screenshotDetail.dates'),
-    analysis.entities.dates?.map((date) => {
-      const parsed = Date.parse(date);
-      return Number.isFinite(parsed) ? describeMoment(parsed, language) : date;
-    })
+    analysis.entities.dates?.map((date) => describeDay(date, language))
   );
   push(t('screenshotDetail.links'), analysis.entities.urls);
 

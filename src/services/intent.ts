@@ -98,9 +98,14 @@ function earliestMoment(analysis: ScreenshotAnalysis, capturedAt: number): numbe
   return Math.min(...future);
 }
 
+function isBareDate(value: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
 function parseIso(value?: string): number | undefined {
   if (!value) return undefined;
-  const parsed = Date.parse(value);
+  // A bare date is a day here, not midnight in London.
+  const parsed = Date.parse(isBareDate(value) ? `${value}T00:00:00` : value);
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
@@ -126,6 +131,22 @@ export function describeMoment(timestamp: number, language: Language = 'en'): st
   }
 
   return translate(language, 'intent.monthDay', { monthDay: formatMonthDay(target, language), time });
+}
+
+/** A day without a time: "Today", "Wednesday", "July 23". */
+export function describeDay(date: string, language: Language = 'en'): string {
+  const timestamp = isBareDate(date) ? parseIso(date) : undefined;
+  if (timestamp === undefined) return date;
+
+  const target = new Date(timestamp);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const dayOffset = Math.round((timestamp - startOfToday) / DAY);
+
+  if (dayOffset === 0) return translate(language, 'intent.todayOnly');
+  if (dayOffset === 1) return translate(language, 'intent.tomorrowOnly');
+  if (dayOffset > 1 && dayOffset < 7) return formatWeekday(target, language);
+  return formatMonthDay(target, language);
 }
 
 /** Primary action to show on an attention card. */

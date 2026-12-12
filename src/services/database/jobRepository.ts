@@ -59,6 +59,8 @@ export interface JobRepository {
   requeueStale(olderThan: number): Promise<number>;
   purgeCompleted(before: number): Promise<void>;
   listFailed(limit: number): Promise<ScreenshotJob[]>;
+  removeByAssetId(assetId: string): Promise<void>;
+  removeFailed(): Promise<void>;
 }
 
 class SqliteJobRepository implements JobRepository {
@@ -183,6 +185,16 @@ class SqliteJobRepository implements JobRepository {
       [limit]
     );
     return rows.map(mapRow);
+  }
+
+  async removeByAssetId(assetId: string): Promise<void> {
+    const db = await getDatabase();
+    await db.runAsync('DELETE FROM jobs WHERE asset_id = ?', [assetId]);
+  }
+
+  async removeFailed(): Promise<void> {
+    const db = await getDatabase();
+    await db.runAsync(`DELETE FROM jobs WHERE status = 'failed'`);
   }
 }
 

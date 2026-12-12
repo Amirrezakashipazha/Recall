@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.recallapp.tesseractocr'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.tesseractocr"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  // Tesseract 5 engine for Android (Apache 2.0), from JitPack. Ships its own native libs.
+  // The bundled traineddata is LSTM-only, which a Tesseract 3 engine cannot load.
+  implementation 'cz.adaptech.tesseract4android:tesseract4android:4.7.0'
+}
