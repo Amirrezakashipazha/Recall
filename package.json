@@ -74,6 +74,7 @@
     "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1",
     "apk:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Dev",
     "apk:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Production",
+    "train": "node scripts/train-ocr.js",
     "datevision:start": "docker compose -f datevision/compose.yaml up -d --build",
     "datevision:stop": "docker compose -f datevision/compose.yaml down",
     "datevision:train": "sh datevision/train.sh",

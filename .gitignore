@@ -47,3 +47,6 @@ example
 credentials.json
 /credentials/
 /build-output/
+
+# OCR training: downloads, generated lines, your own screenshots, old models
+/training/

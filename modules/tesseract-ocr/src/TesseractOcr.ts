@@ -1,21 +1,16 @@
 import { requireNativeModule } from 'expo';
 
-export interface OcrLine {
-  text: string;
-  /** 0..100, Tesseract's native confidence. */
-  confidence: number;
-  /** Pixel box: left, top, right, bottom. */
-  box: [number, number, number, number];
-}
+import type { OcrLine } from '@/services/datevision/mergePersian';
 
 export interface OcrResult {
   width: number;
   height: number;
-  lines: OcrLine[];
+  /** The lines of each reading, in the order the languages were given. */
+  readings: OcrLine[][];
 }
 
 declare class TesseractOcrNativeModule {
-  recognize(imagePath: string, dataDir: string, languages: string): Promise<OcrResult>;
+  recognize(imagePath: string, dataDir: string, languages: string[]): Promise<OcrResult>;
 }
 
 /**

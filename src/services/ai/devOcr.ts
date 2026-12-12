@@ -40,6 +40,6 @@ export async function recognizeOnDevServer(context: AnalysisContext): Promise<Oc
     throw new PermanentAIError('Dev OCR: Metro is out of date, stop it and start it again');
   }
 
-  const { lines } = (await response.json()) as Pick<OcrResult, 'lines'>;
-  return { width: context.width, height: context.height, lines };
+  const { readings } = (await response.json()) as Pick<OcrResult, 'readings'>;
+  return { width: context.width, height: context.height, readings };
 }
