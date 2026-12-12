@@ -6,7 +6,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
 /**
- * On-device OCR for Recall, built on Tesseract (tess-two).
+ * On-device OCR for Recall, built on Tesseract (tesseract4android).
  *
  * `recognize` returns one entry per text line with its pixel box, so the
  * JavaScript side can reason about columns and separators like the Python
@@ -40,7 +40,7 @@ class TesseractOcrModule : Module() {
         do {
           val text = iterator.getUTF8Text(level)?.trim().orEmpty()
           if (text.isNotEmpty()) {
-            // tess-two returns an int[] of [left, top, right, bottom], not a Rect.
+            // getBoundingBox returns an int[] of [left, top, right, bottom], not a Rect.
             val box = iterator.getBoundingBox(level)
             lines.add(
               mapOf(
@@ -59,7 +59,7 @@ class TesseractOcrModule : Module() {
         "lines" to lines,
       )
     } finally {
-      api.end()
+      api.recycle()
       bitmap.recycle()
     }
   }

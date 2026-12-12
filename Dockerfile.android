@@ -48,6 +48,8 @@ WORKDIR /app
 
 # --- JS deps (cached separately from source for faster rebuilds) ------------
 COPY package.json pnpm-lock.yaml .npmrc ./
+# pnpm reads the patched dependencies during install.
+COPY patches ./patches
 RUN pnpm install --frozen-lockfile
 
 # --- JDK 17 for Gradle toolchains -------------------------------------------

@@ -3,11 +3,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { AttentionCard } from '@/components/attention-card';
+import { DeleteAllButton } from '@/components/delete-all-button';
 import { ScreenshotRow } from '@/components/screenshot-row';
 import { Button, Card, EmptyState, Screen, SectionHeader } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { runSuggestedAction } from '@/services/actions';
+import { jobRepository } from '@/services/database';
 import { screenshotQueue } from '@/services/screenshots';
 import { useLibraryStore } from '@/store/libraryStore';
 import type { ScreenshotJobStatus } from '@/types';
@@ -25,6 +27,8 @@ export default function InboxScreen() {
   const refresh = useLibraryStore((state) => state.refresh);
   const resolveAttentionFor = useLibraryStore((state) => state.resolveAttention);
 
+  const lastRefreshedAt = useLibraryStore((state) => state.lastRefreshedAt);
+
   const [counts, setCounts] = useState<Record<ScreenshotJobStatus, number> | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -35,7 +39,7 @@ export default function InboxScreen() {
   useEffect(() => {
     void loadCounts();
     return screenshotQueue.subscribe(() => void loadCounts());
-  }, [loadCounts]);
+  }, [lastRefreshedAt, loadCounts]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -52,7 +56,19 @@ export default function InboxScreen() {
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       <View className="px-5 pb-1 pt-4">
-        <Text variant="title">{t('inbox.title')}</Text>
+        <View className="flex-row items-center justify-between">
+          <Text variant="title">{t('inbox.title')}</Text>
+          {attention.length || stalled.length ? (
+            <DeleteAllButton
+              getIds={() => [...new Set([...attention, ...stalled].map((record) => record.id))]}
+              onDeleted={async () => {
+                // Failures left behind by earlier removals have no screenshot to delete.
+                await jobRepository.removeFailed();
+                await loadCounts();
+              }}
+            />
+          ) : null}
+        </View>
         {inFlight > 0 ? (
           <Text variant="callout" tone="secondary" className="mt-2">
             {t('inbox.inFlight', { count: inFlight })}

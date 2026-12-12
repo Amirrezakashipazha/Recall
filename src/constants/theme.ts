@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 /**
  * Recall's palette is deliberately narrow: two neutral surfaces, three text
- * weights, one hairline and a single accent. Categories are told apart by
+ * weights, one hairline and a single accent, the violet of the app icon. Categories are told apart by
  * typography and position, never by colour.
  *
  * These values mirror `tailwind.config.js` — the tokens here are for the places
@@ -18,7 +18,7 @@ export const Colors = {
     text: '#0B0B0F',
     textSecondary: '#71717A',
     textTertiary: '#A1A1AA',
-    accent: '#0A84FF',
+    accent: '#6950E5',
     live: '#16A34A',
     warn: '#D97706',
   },
@@ -30,7 +30,7 @@ export const Colors = {
     text: '#FAFAFA',
     textSecondary: '#A1A1AA',
     textTertiary: '#71717A',
-    accent: '#409CFF',
+    accent: '#8974FF',
     live: '#22C55E',
     warn: '#F59E0B',
   },

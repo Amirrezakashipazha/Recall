@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, View, useWindowDimensions } from 'react-native';
 
+import { ProcessingLog } from '@/components/processing-log';
 import { Button, Card, Screen, SectionHeader, Separator } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -128,6 +129,8 @@ export default function ScreenshotDetailScreen() {
 
       {analysis ? <Details analysis={analysis} t={t} language={language} /> : null}
 
+      <ProcessingLog record={record} onChange={load} />
+
       <SectionHeader title={t('screenshotDetail.manage')} />
       <View className="mx-5 overflow-hidden rounded-card border border-hairline dark:border-hairline-dark">
         {record.needsAttention ? (
@@ -168,8 +171,7 @@ export default function ScreenshotDetailScreen() {
                 text: t('screenshotDetail.remove'),
                 style: 'destructive',
                 onPress: async () => {
-                  await screenshotRepository.remove(record.id);
-                  await refresh();
+                  await useLibraryStore.getState().remove(record.id);
                   router.back();
                 },
               },

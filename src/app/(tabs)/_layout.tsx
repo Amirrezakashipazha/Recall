@@ -29,7 +29,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.text,
+        tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: theme.textTertiary,
         tabBarStyle: {
           backgroundColor: theme.background,
@@ -46,7 +46,8 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="library"
-        options={{ title: t('tabs.library'), tabBarIcon: icon('albums-outline', 'albums') }}
+        // Reached from "See all" on Home, so it has no tab of its own.
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="inbox"
@@ -58,7 +59,8 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="search"
-        options={{ title: t('tabs.search'), tabBarIcon: icon('search-outline', 'search') }}
+        // Reached from the search button on Home.
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="settings"

@@ -137,9 +137,7 @@
     "detectorLinked": "ماژول نیتیو متصل است · {{status}}",
     "detectorNotLinked": "متصل نیست — یک نسخه توسعه بسازید",
     "analyzer": "تحلیل‌گر",
-    "analyzerVision": "AI Vision API",
-    "analyzerDatevision": "DateVision model API",
-    "analyzerMock": "تحلیل‌گر آزمایشی — هیچ اسکرین‌شاتی از دستگاه خارج نمی‌شود",
+    "analyzerDatevision": "روی دستگاه (هیچ اسکرین‌شاتی از گوشی خارج نمی‌شود)",
     "sectionSync": "همگام‌سازی",
     "cloudSync": "پشتیبان‌گیری در Supabase",
     "cloudSyncDetail": "فقط عنوان‌ها و تحلیل‌ها آپلود می‌شوند. اسکرین‌شات‌ها هرگز از دستگاه خارج نمی‌شوند.",
@@ -155,6 +153,23 @@
     "resetPromptTitle": "ریکال بازنشانی شود؟",
     "resetPromptBody": "هر چیزی که ریکال سازمان‌دهی کرده حذف خواهد شد. کتابخانه عکس شما تحت تأثیر قرار نمی‌گیرد.",
     "resetConfirm": "بازنشانی"
+  },
+
+  "deleteAll": {
+    "action": "حذف همه",
+    "title_one": "{{count}} اسکرین‌شات حذف شود؟",
+    "title_other": "هر {{count}} اسکرین‌شات حذف شود؟",
+    "body": "فقط از ریکال حذف می‌شوند. تصاویر در کتابخانه عکس شما باقی می‌مانند."
+  },
+
+  "processingLog": {
+    "title": "گزارش پردازش",
+    "retry": "اجرای دوباره"
+  },
+
+  "undoDelete": {
+    "message": "اسکرین‌شات حذف شد",
+    "action": "برگرداندن"
   },
 
   "collection": {

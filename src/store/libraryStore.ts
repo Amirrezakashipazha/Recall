@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 
-import { screenshotRepository } from '@/services/database';
+import ScreenshotMonitor from '@modules/screenshot-monitor';
+
+import { jobRepository, screenshotRepository } from '@/services/database';
 import { log } from '@/services/logger';
+import { clearTrace } from '@/services/screenshots/trace';
 import type { ScreenshotCategory, ScreenshotRecord } from '@/types';
 
 const RECENT_LIMIT = 60;
@@ -20,11 +23,33 @@ interface LibraryState {
   resolveAttention(id: string): Promise<void>;
   archive(id: string): Promise<void>;
   remove(id: string): Promise<void>;
+  removeMany(ids: string[]): Promise<void>;
+  /** Swiped away: hidden from every list at once. */
+  hiddenIds: string[];
+  /** The delete that can still be undone. */
+  pendingDelete: string | null;
+  requestDelete(id: string): void;
+  undoDelete(): void;
+  commitDelete(): Promise<void>;
+  /** Every screenshot that is not archived, not just the loaded page. */
+  allIds(): Promise<string[]>;
 }
 
 function startOfToday(): number {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+}
+
+async function removeRecord(id: string): Promise<void> {
+  const record = await screenshotRepository.findById(id);
+  if (record) {
+    // Otherwise an unfinished screenshot is picked up again on the next
+    // catch-up, or its orphaned job shows up in Inbox as a failure.
+    await ScreenshotMonitor.markProcessed(record.assetId);
+    await jobRepository.removeByAssetId(record.assetId);
+    await clearTrace(record.assetId);
+  }
+  await screenshotRepository.remove(id);
 }
 
 /**
@@ -41,6 +66,30 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
   organizedToday: 0,
   loading: false,
   lastRefreshedAt: null,
+  hiddenIds: [],
+  pendingDelete: null,
+
+  requestDelete(id) {
+    // Only one delete can be undone, so an earlier one becomes final now.
+    void get().commitDelete();
+    set((state) => ({ hiddenIds: [...state.hiddenIds, id], pendingDelete: id }));
+  },
+
+  undoDelete() {
+    const id = get().pendingDelete;
+    if (!id) return;
+    set((state) => ({
+      hiddenIds: state.hiddenIds.filter((hidden) => hidden !== id),
+      pendingDelete: null,
+    }));
+  },
+
+  async commitDelete() {
+    const id = get().pendingDelete;
+    if (!id) return;
+    set({ pendingDelete: null });
+    await get().remove(id);
+  },
 
   async refresh() {
     set({ loading: true });
@@ -93,7 +142,17 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
   },
 
   async remove(id) {
-    await screenshotRepository.remove(id);
+    await removeRecord(id);
     await get().refresh();
+  },
+
+  async removeMany(ids) {
+    for (const id of ids) await removeRecord(id);
+    await get().refresh();
+  },
+
+  async allIds() {
+    const records = await screenshotRepository.list({ limit: 1_000_000 });
+    return records.map((record) => record.id);
   },
 }));

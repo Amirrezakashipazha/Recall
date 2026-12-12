@@ -10,6 +10,7 @@ import { currentSettings } from '@/store/settingsStore';
 import type { ScreenshotJob, ScreenshotRecord } from '@/types';
 
 import { prepareForAnalysis, resolveLocalUri } from './imagePreparation';
+import { trace } from './trace';
 
 export type ProcessOutcome =
   | { kind: 'analyzed'; record: ScreenshotRecord; notified: boolean }
@@ -30,9 +31,13 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     throw new PermanentAIError(`No screenshot row for asset ${job.assetId}`);
   }
 
+  const step = (message: string) => trace(job.assetId, message);
+  step(`started, attempt ${job.retries + 1}`);
   await screenshotRepository.update(record.id, { status: 'processing' });
 
   const localUri = await resolveLocalUri(job.assetId, job.localUri ?? job.uri);
+
+  step(`image file: ${localUri}`);
 
   // 1. Privacy pre-check — the last point at which nothing has been uploaded.
   const privacy = await heuristicPrivacyScanner.scan({
@@ -44,6 +49,7 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
   });
 
   if (settings.sensitiveContentProtection && privacy.verdict === 'sensitive') {
+    step('kept private: looks sensitive, not analysed');
     log.info('pipeline', `withheld ${job.assetId}: ${privacy.kinds.join(', ')}`);
 
     await screenshotRepository.update(record.id, {
@@ -62,10 +68,13 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
   // 2. Compress once — the same bytes are hashed, analysed and kept as a thumb.
   const prepared = await prepareForAnalysis(localUri);
 
+  step(`resized to ${prepared.width}×${prepared.height}`);
+
   // 3. Duplicate protection. Platform asset ids already de-dupe re-detection;
   //    the content hash catches the same image saved twice under new ids.
   const existing = await screenshotRepository.findByContentHash(prepared.contentHash);
   if (existing && existing.id !== record.id) {
+    step('duplicate of another screenshot, removed');
     log.info('pipeline', `duplicate of ${existing.id}, dropping ${job.assetId}`);
     await screenshotRepository.remove(record.id);
     await ScreenshotMonitor.markProcessed(job.assetId);
@@ -89,6 +98,7 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     height: prepared.height,
     fileName: record.fileName,
     language: settings.language,
+    onStep: step,
   });
 
   // 5. Persist, then decide whether the user needs to know.
@@ -102,6 +112,7 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
   });
 
   await ScreenshotMonitor.markProcessed(job.assetId);
+  step(`done: ${analysis.category}`);
 
   const analyzed = (await screenshotRepository.findById(record.id)) ?? record;
 

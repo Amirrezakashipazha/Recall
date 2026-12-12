@@ -15,4 +15,9 @@ docker build `
     -f Dockerfile.android `
     .
 
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "APK build failed (docker exit code $LASTEXITCODE)"
+    exit $LASTEXITCODE
+}
+
 Write-Host "APK ready at $root\build-output\app-release.apk"

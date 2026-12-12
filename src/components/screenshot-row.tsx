@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { ScreenshotThumb } from '@/components/screenshot-thumb';
+import { SwipeActions } from '@/components/swipe-actions';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
@@ -31,20 +32,22 @@ export function ScreenshotRow({
   const unfinished = record.status === 'pending' || record.status === 'processing';
 
   return (
-    <Touchable onPress={onPress} className="flex-row items-center gap-4 px-5 py-3">
-      <ScreenshotThumb record={record} />
-      <View className="flex-1">
-        <Text variant="body" numberOfLines={1} className="font-medium">
-          {record.title ?? (unfinished ? t('screenshotRow.newScreenshot') : t('screenshotRow.screenshot'))}
+    <SwipeActions recordId={record.id}>
+      <Touchable onPress={onPress} className="flex-row items-center gap-4 px-5 py-3">
+        <ScreenshotThumb record={record} />
+        <View className="flex-1">
+          <Text variant="body" numberOfLines={1} className="font-medium">
+            {record.title ?? (unfinished ? t('screenshotRow.newScreenshot') : t('screenshotRow.screenshot'))}
+          </Text>
+          <Text variant="footnote" tone="secondary" numberOfLines={1} className="mt-0.5">
+            {subtitle(record, t)}
+          </Text>
+        </View>
+        <Text variant="footnote" tone="tertiary">
+          {formatTime(record.createdAt, language)}
         </Text>
-        <Text variant="footnote" tone="secondary" numberOfLines={1} className="mt-0.5">
-          {subtitle(record, t)}
-        </Text>
-      </View>
-      <Text variant="footnote" tone="tertiary">
-        {formatTime(record.createdAt, language)}
-      </Text>
-    </Touchable>
+      </Touchable>
+    </SwipeActions>
   );
 }
 

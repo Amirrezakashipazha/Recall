@@ -8,7 +8,7 @@ import { nerEntities } from '@/services/datevision/nerRuntime';
 import { log } from '@/services/logger';
 import type { ScreenshotAnalysis } from '@/types';
 
-import { toAnalysis } from './datevisionAIService';
+import { toAnalysis } from './datevisionAnalysis';
 import { PermanentAIError, type AnalysisContext, type ScreenshotAIService } from './types';
 
 const LANGS = 'fas+eng';
@@ -47,20 +47,26 @@ class DatevisionLocalService implements ScreenshotAIService {
   }
 
   async analyze(uri: string, context: AnalysisContext = {}): Promise<ScreenshotAnalysis> {
+    const step = context.onStep ?? (() => {});
     const ocr = getTesseractOcr();
     if (!ocr) throw new PermanentAIError('Tesseract OCR module is not linked');
+    step('preparing OCR language files');
     const dataDir = await ensureTessdata();
+    step(`reading text (${LANGS})`);
     const result = await ocr.recognize(uri.replace(/^file:\/\//, ''), dataDir, LANGS);
     const rows: OcrRow[] = result.lines.map((l) => {
       const [x0, y0, x1, y1] = l.box;
       return [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], l.text, l.confidence / 100];
     });
+    step(`OCR found ${rows.length} lines`);
+    for (const [, text] of rows.slice(0, 5)) step(`  “${String(text).slice(0, 80)}”`);
     const referenceIso = localDate(context.capturedAt ?? Date.now());
     const analysed = await analyseRows(rows, {
       imageWidth: result.width,
       referenceIso,
       entities: (t) => nerEntities(t).catch(() => []),
     });
+    step(`date reading: ${analysed.status}`);
     log.debug('ai', `datevision(local) ${rows.length} lines → ${analysed.status}`);
     return toAnalysis(analysed);
   }

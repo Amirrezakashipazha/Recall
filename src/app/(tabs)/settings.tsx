@@ -7,7 +7,6 @@ import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
 import { LANGUAGES, LANGUAGE_META } from '@/localization/languages';
-import { getAIService } from '@/services/ai';
 import { resetDatabase } from '@/services/database';
 import {
   isUsablePermission,
@@ -143,13 +142,7 @@ export default function SettingsScreen() {
         <Separator className="ms-5" />
         <InfoRow
           label={t('settings.analyzer')}
-          detail={
-            getAIService().name === 'datevision'
-              ? t('settings.analyzerDatevision')
-              : getAIService().name === 'vision'
-                ? t('settings.analyzerVision')
-                : t('settings.analyzerMock')
-          }
+          detail={t('settings.analyzerDatevision')}
         />
       </Group>
 

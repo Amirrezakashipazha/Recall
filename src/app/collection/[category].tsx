@@ -16,6 +16,8 @@ export default function CollectionScreen() {
   const { t, isRTL } = useTranslation();
   const listByCategory = useLibraryStore((state) => state.listByCategory);
 
+  const lastRefreshedAt = useLibraryStore((state) => state.lastRefreshedAt);
+
   const [records, setRecords] = useState<ScreenshotRecord[]>([]);
 
   const resolved = SCREENSHOT_CATEGORIES.includes(category as ScreenshotCategory)
@@ -25,7 +27,7 @@ export default function CollectionScreen() {
   useEffect(() => {
     if (!resolved) return;
     void listByCategory(resolved).then(setRecords);
-  }, [listByCategory, resolved]);
+  }, [lastRefreshedAt, listByCategory, resolved]);
 
   return (
     <Screen>

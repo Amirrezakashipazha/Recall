@@ -120,7 +120,7 @@ class ExpoNotificationService implements NotificationService {
       importance: Notifications.AndroidImportance.DEFAULT,
       lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
       vibrationPattern: [0, 120],
-      lightColor: '#0A84FF',
+      lightColor: '#6950E5',
     });
     this.channelReady = true;
   }

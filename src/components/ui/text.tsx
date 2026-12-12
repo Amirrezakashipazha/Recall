@@ -25,7 +25,7 @@ const TONES: Record<TextTone, string> = {
   primary: 'text-ink dark:text-[#FAFAFA]',
   secondary: 'text-ink-muted dark:text-[#A1A1AA]',
   tertiary: 'text-ink-faint dark:text-[#71717A]',
-  accent: 'text-accent dark:text-[#409CFF]',
+  accent: 'text-accent dark:text-accent-light',
   live: 'text-live',
   warn: 'text-warn',
 };

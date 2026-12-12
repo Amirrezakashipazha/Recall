@@ -14,7 +14,7 @@ Recall discovers it            (native MediaStore / PhotoKit observer)
         ↓
 Privacy pre-check              (on device, before anything is uploaded)
         ↓
-AI analyses it                 (mock by default, real vision model when configured)
+AI analyses it                 (on the phone: Tesseract OCR and date reading)
         ↓
 Categorised + intent inferred
         ↓
@@ -54,9 +54,9 @@ Metro with `--dev-client`.
 > Metro's resolver and Expo's autolinking walk `node_modules` directly and do
 > not follow pnpm's default symlinked store. Do not remove that line.
 
-On a fresh checkout there is nothing to configure: the analyzer defaults to a
-**mock** that never touches the network, so the end-to-end flow can be
-demonstrated immediately.
+There is nothing to configure: screenshots are analysed on the device, and no
+image or recognised text is sent to a server. Analysis needs an Android build
+that includes the native OCR module.
 
 ### Proving the zero-input flow
 
@@ -90,7 +90,7 @@ src/
     onboarding/                 5-step first run
   components/                   UI, all styled with NativeWind
   services/
-    ai/                         Analyzer abstraction: mock + vision
+    ai/                         On-device analyzer
     database/                   SQLite schema and repositories
     screenshots/                Permissions, monitor, queue, pipeline
     privacy/                    On-device sensitive-content scanner
@@ -100,7 +100,6 @@ src/
   types/                        Domain types
 
 supabase/
-  functions/analyze-screenshot/ The only place a model API key exists
   migrations/                   Table + row-level security
 ```
 
@@ -157,28 +156,7 @@ under a new id.
 
 ---
 
-## Connecting the real analyzer
-
-The mock analyzer is the default. To use a real vision model:
-
-```bash
-supabase secrets set GEMINI_API_KEY=...
-supabase functions deploy analyze-screenshot
-```
-
-Then set the endpoint in `.env` (see `.env.example`):
-
-```
-EXPO_PUBLIC_RECALL_ANALYSIS_URL=https://<project>.functions.supabase.co/analyze-screenshot
-```
-
-**The model key never goes in the app.** Every `EXPO_PUBLIC_*` value is embedded
-in the bundle and readable by anyone who unzips the APK, so the model call
-happens in the edge function. The client sends a downscaled JPEG and gets
-schema-validated JSON back; the response is normalised again on device so a
-malformed analysis can never reach the database.
-
-Optional metadata backup:
+## Optional metadata backup
 
 ```
 EXPO_PUBLIC_SUPABASE_URL=...

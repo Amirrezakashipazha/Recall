@@ -68,7 +68,7 @@
       [
         "expo-notifications",
         {
-          "color": "#0A84FF",
+          "color": "#6950E5",
           "defaultChannel": "recall-attention"
         }
       ],

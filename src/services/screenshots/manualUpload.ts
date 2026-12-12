@@ -10,6 +10,7 @@ import { currentSettings } from '@/store/settingsStore';
 import type { ScreenshotRecord } from '@/types';
 
 import { prepareForAnalysis } from './imagePreparation';
+import { trace } from './trace';
 
 export type ManualUploadOutcome =
   | { kind: 'analyzed'; record: ScreenshotRecord }
@@ -95,6 +96,7 @@ export async function analyzeManualUpload(
       height: prepared.height,
       fileName: record.fileName,
       language: settings.language,
+      onStep: (message) => trace(assetId, message),
     });
 
     const attention = resolveAttention(analysis, record.createdAt);
@@ -119,6 +121,7 @@ export async function analyzeManualUpload(
     return { kind: 'analyzed', record: analyzed };
   } catch (error) {
     log.warn('manual-upload', `failed ${assetId}`, error);
+    trace(assetId, `FAILED: ${error instanceof Error ? error.message : String(error)}`);
     await screenshotRepository.update(record.id, { status: 'failed' });
     const failed = (await screenshotRepository.findById(record.id)) ?? record;
     return { kind: 'failed', record: failed, error };

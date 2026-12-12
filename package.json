@@ -69,6 +69,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "dev:web": "expo start -c --web",
+    "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1",
     "datevision:start": "docker compose -f datevision/compose.yaml up -d --build",
     "datevision:stop": "docker compose -f datevision/compose.yaml down",
     "datevision:train": "sh datevision/train.sh",

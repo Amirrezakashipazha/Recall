@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { UndoToast } from '@/components/undo-toast';
 import { Colors } from '@/constants/theme';
 import { useThemeName } from '@/hooks/use-theme';
 import { bootstrapRecall } from '@/services/bootstrap';
@@ -64,6 +65,7 @@ export default function RootLayout() {
             />
             <Stack.Screen name="collection/[category]" options={{ headerShown: false }} />
           </Stack>
+          <UndoToast />
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

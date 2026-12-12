@@ -137,9 +137,7 @@
     "detectorLinked": "Native module linked · {{status}}",
     "detectorNotLinked": "Not linked — build a development client",
     "analyzer": "Analyzer",
-    "analyzerVision": "AI Vision API",
-    "analyzerDatevision": "DateVision model API",
-    "analyzerMock": "Mock analyzer — no screenshots leave this device",
+    "analyzerDatevision": "On-device (no screenshots leave this phone)",
     "sectionSync": "Sync",
     "cloudSync": "Back up to Supabase",
     "cloudSyncDetail": "Uploads titles and analysis only. Screenshots never leave the device.",
@@ -155,6 +153,23 @@
     "resetPromptTitle": "Reset Recall?",
     "resetPromptBody": "Everything Recall has organised will be deleted. Your photo library is not affected.",
     "resetConfirm": "Reset"
+  },
+
+  "deleteAll": {
+    "action": "Delete all",
+    "title_one": "Delete {{count}} screenshot?",
+    "title_other": "Delete all {{count}} screenshots?",
+    "body": "They are removed from Recall only. The images stay in your photo library."
+  },
+
+  "processingLog": {
+    "title": "Processing log",
+    "retry": "Run again"
+  },
+
+  "undoDelete": {
+    "message": "Screenshot deleted",
+    "action": "Undo"
   },
 
   "collection": {
