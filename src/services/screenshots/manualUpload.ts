@@ -9,6 +9,7 @@ import { heuristicPrivacyScanner } from '@/services/privacy/privacyScanner';
 import { currentSettings } from '@/store/settingsStore';
 import type { ScreenshotRecord } from '@/types';
 
+import { captureTimeOf } from './captureTime';
 import { prepareForAnalysis } from './imagePreparation';
 import { trace } from './trace';
 
@@ -31,7 +32,8 @@ export type ManualUploadOutcome =
  */
 export async function analyzeManualUpload(
   sourceUri: string,
-  fileName?: string | null
+  fileName?: string | null,
+  exif?: Record<string, unknown> | null
 ): Promise<ManualUploadOutcome> {
   const settings = currentSettings();
   const now = Date.now();
@@ -44,7 +46,7 @@ export async function analyzeManualUpload(
     uri: sourceUri,
     localUri: sourceUri,
     fileName: fileName ?? null,
-    createdAt: now,
+    createdAt: captureTimeOf(fileName, exif, now) ?? now,
     detectedAt: now,
   });
 

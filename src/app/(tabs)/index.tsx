@@ -61,13 +61,13 @@ export default function HomeScreen() {
       }
     }
 
-    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'] });
+    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], exif: true });
     if (picked.canceled || !picked.assets.length) return;
 
     setUploading(true);
     try {
       const asset = picked.assets[0];
-      const outcome = await analyzeManualUpload(asset.uri, asset.fileName ?? null);
+      const outcome = await analyzeManualUpload(asset.uri, asset.fileName ?? null, asset.exif);
       await refresh();
 
       if (outcome.kind === 'analyzed' || outcome.kind === 'duplicate') {
