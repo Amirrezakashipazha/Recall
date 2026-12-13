@@ -6,6 +6,7 @@ import { getTesseractOcr, type OcrResult } from '@modules/tesseract-ocr';
 import { analyseRows, type OcrRow } from '@/services/datevision/analyse';
 import { readChatContext } from '@/services/datevision/chatContext';
 import { rewriteDay } from '@/services/datevision/dayWording';
+import { mergePersian } from '@/services/datevision/mergePersian';
 import { nerEntities } from '@/services/datevision/nerRuntime';
 import { shareDay } from '@/services/datevision/shareDay';
 import { log } from '@/services/logger';
@@ -15,23 +16,40 @@ import { toAnalysis } from './datevisionAnalysis';
 import { canUseDevOcr, recognizeOnDevServer } from './devOcr';
 import { PermanentAIError, type AnalysisContext, type ScreenshotAIService } from './types';
 
-const LANGS = 'fas+eng';
+/** Read together for mixed text, then Persian alone to correct it. */
+const LANGUAGES = ['fas+eng', 'fas'];
 
-/** Copies the bundled traineddata into <dir>/tessdata once, where Tesseract expects it. */
+const TRAINEDDATA: [name: string, module: number][] = [
+  ['eng.traineddata', require('../../../assets/tessdata/eng.traineddata')],
+  ['fas.traineddata', require('../../../assets/tessdata/fas.traineddata')],
+];
+
+/**
+ * Copies the bundled traineddata into <dir>/tessdata, where Tesseract expects it.
+ *
+ * The folder is named after the files' hashes: an app update that ships a newly
+ * trained model gets a new folder instead of silently keeping the old model.
+ */
 async function ensureTessdata(): Promise<string> {
-  const dir = `${FileSystem.documentDirectory}ocr/`;
+  const root = `${FileSystem.documentDirectory}ocr/`;
+  const assets = TRAINEDDATA.map(([name, mod]) => ({ name, asset: Asset.fromModule(mod) }));
+  const version = assets.map(({ asset }) => (asset.hash ?? 'none').slice(0, 12)).join('-');
+  const dir = `${root}${version}/`;
   const tessdata = `${dir}tessdata/`;
   await FileSystem.makeDirectoryAsync(tessdata, { intermediates: true }).catch(() => {});
-  const files: [string, number][] = [
-    ['eng.traineddata', require('../../../assets/tessdata/eng.traineddata')],
-    ['fas.traineddata', require('../../../assets/tessdata/fas.traineddata')],
-  ];
-  for (const [name, mod] of files) {
+
+  for (const { name, asset } of assets) {
     const target = `${tessdata}${name}`;
     if ((await FileSystem.getInfoAsync(target)).exists) continue;
-    const asset = Asset.fromModule(mod);
     await asset.downloadAsync();
-    await FileSystem.copyAsync({ from: asset.localUri ?? asset.uri, to: target });
+    // Copied under another name first, so an interrupted copy is never used.
+    await FileSystem.copyAsync({ from: asset.localUri ?? asset.uri, to: `${target}.part` });
+    await FileSystem.moveAsync({ from: `${target}.part`, to: target });
+  }
+
+  const entries = await FileSystem.readDirectoryAsync(root).catch(() => [] as string[]);
+  for (const entry of entries) {
+    if (entry !== version) await FileSystem.deleteAsync(`${root}${entry}`, { idempotent: true }).catch(() => {});
   }
   return dir;
 }
@@ -56,11 +74,11 @@ async function readText(
   if (ocr) {
     step('preparing OCR language files');
     const dataDir = await ensureTessdata();
-    step(`reading text (${LANGS})`);
-    return ocr.recognize(toPath(uri), toPath(dataDir), LANGS);
+    step(`reading text (${LANGUAGES[0]})`);
+    return ocr.recognize(toPath(uri), toPath(dataDir), LANGUAGES);
   }
   if (canUseDevOcr) {
-    step(`Expo Go: reading text on the Metro computer (${LANGS})`);
+    step(`Expo Go: reading text on the Metro computer (${LANGUAGES[0]})`);
     return recognizeOnDevServer(context);
   }
   throw new PermanentAIError('Tesseract OCR module is not linked');
@@ -81,7 +99,8 @@ class DatevisionLocalService implements ScreenshotAIService {
     const step = context.onStep ?? (() => {});
     const result = await readText(uri, context, step);
     // The phone's status bar clock is not an event: drop text in the top strip.
-    const lines = result.lines.filter((l) => l.box[3] > result.height * 0.04);
+    const [mixed, persian] = result.readings;
+    const lines = mergePersian(mixed, persian).filter((l) => l.box[3] > result.height * 0.04);
     const rows: OcrRow[] = lines.map((l) => {
       const [x0, y0, x1, y1] = l.box;
       return [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], l.text, l.confidence / 100];
