@@ -32,11 +32,15 @@ class TesseractOcrModule : Module() {
       }
       api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
       api.setImage(bitmap)
+      // setImage only stores the picture. This call runs the recognition that
+      // the result iterator reads; without it the iterator has no lines.
+      api.getUTF8Text()
 
       val lines = mutableListOf<Map<String, Any>>()
       val level = TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE
       val iterator = api.resultIterator
       if (iterator != null) {
+        iterator.begin()
         do {
           val text = iterator.getUTF8Text(level)?.trim().orEmpty()
           if (text.isNotEmpty()) {
@@ -51,6 +55,7 @@ class TesseractOcrModule : Module() {
             )
           }
         } while (iterator.next(level))
+        iterator.delete()
       }
 
       return mapOf(

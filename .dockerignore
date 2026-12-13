@@ -13,3 +13,9 @@ web-build
 .vscode
 .claude
 *.orig.*
+
+# Signing material is passed in as build secrets, never copied.
+credentials.json
+credentials
+**/*.jks
+build-output

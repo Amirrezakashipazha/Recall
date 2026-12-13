@@ -1,3 +1,6 @@
+/** A browser has no photo library to ask for. */
+export const canRequestPhotoAccess = false;
+
 export type MediaPermissionStatus =
   | 'granted'
   /** iOS limited selection / Android partial access — not enough for discovery. */

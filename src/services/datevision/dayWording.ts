@@ -1,0 +1,174 @@
+/**
+ * Everyday ways to name a day, rewritten into the few forms resolve() knows.
+ *
+ * resolve() is a tested port of the Python and stays as it is. This runs on the
+ * normalized text just before it, and knows the day the message was written.
+ */
+import { daysToIso, isoToDays, pyMod, weekday } from './calendar';
+import { EN_MONTHS, MONTHS, NUMBERS, resolve, WEEKDAYS } from './resolver';
+
+const START = '(?<![\\p{L}\\p{N}_])';
+const END = '(?![\\p{L}\\p{N}_])';
+const word = (pattern: string, flags = 'gu') => new RegExp(`${START}(?:${pattern})${END}`, flags);
+
+const EN_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+/** Letters that differ only by dots, which is what OCR gets wrong. */
+const DOTS: [RegExp, string][] = [
+  [/[فق]/g, 'ف'],
+  [/[دذ]/g, 'د'],
+  [/[بپتثنی]/g, 'ب'],
+  [/[جچحخ]/g, 'ح'],
+  [/[سش]/g, 'س'],
+  [/[رزژ]/g, 'ر'],
+];
+const undotted = (s: string) => DOTS.reduce((out, [from, to]) => out.replace(from, to), s);
+
+/** Long enough that no other common word differs only by dots. */
+const REPAIRABLE = new Map(
+  [
+    'فردا', 'پسفردا', 'امروز', 'دیروز', 'یکشنبه', 'دوشنبه', 'چهارشنبه', 'پنجشنبه',
+    'فروردین', 'اردیبهشت', 'شهریور', 'اسفند',
+  ].map((w) => [undotted(w), w])
+);
+
+const GREGORIAN_IN_PERSIAN: [string, number][] = [
+  ['ژانویه', 0], ['فوریه', 1], ['مارس', 2], ['آوریل', 3], ['مه', 4], ['می', 4], ['ژوئن', 5],
+  ['ژوئیه', 6], ['جولای', 6], ['اوت', 7], ['آگوست', 7], ['سپتامبر', 8], ['اکتبر', 9],
+  ['نوامبر', 10], ['دسامبر', 11],
+];
+
+const ORDINALS = 'یکم دوم سوم چهارم پنجم ششم هفتم هشتم نهم دهم یازدهم دوازدهم سیزدهم چهاردهم پانزدهم شانزدهم هفدهم هجدهم نوزدهم بیستم'.split(' ');
+const ORDINAL_DAY = new Map<string, number>([['اول', 1], ...ORDINALS.map((w, i): [string, number] => [w, i + 1])]);
+for (let i = 1; i <= 9; i++) ORDINAL_DAY.set(`بیست و ${ORDINALS[i - 1]}`, 20 + i);
+ORDINAL_DAY.set('سی ام', 30).set('سی و یکم', 31);
+
+const alternatives = (words: Iterable<string>) => [...words].sort((a, b) => b.length - a.length).join('|');
+const MONTH = alternatives([...MONTHS, ...EN_MONTHS]);
+const NUMBER = `\\d{1,2}|${alternatives(Object.keys(NUMBERS))}`;
+const toNumber = (s: string) => (/^\d+$/.test(s) ? Number(s) : NUMBERS[s]);
+
+const WEEKDAY = alternatives([...WEEKDAYS, ...EN_DAYS]);
+const WEEKDAY_INDEX = (name: string) =>
+  WEEKDAYS.includes(name) ? WEEKDAYS.indexOf(name) : EN_DAYS.indexOf(name);
+
+/** Spelling only: same meaning, in the form resolve() expects. */
+function canonical(text: string): string {
+  let s = text
+    .split(' ')
+    .map((token) => token.replace(/\p{L}+/u, (w) => REPAIRABLE.get(undotted(w)) ?? w))
+    .join(' ');
+
+  s = s
+    // "4شنبه", "چارشنبه", "سشنبه"
+    .replace(word('(?:یک|1)\\s*شنبه'), 'یکشنبه')
+    .replace(word('(?:دو|2)\\s*شنبه'), 'دوشنبه')
+    .replace(word('(?:سه|س|3)\\s*شنبه'), 'سه شنبه')
+    .replace(word('(?:چهار|چار|4)\\s*شنبه'), 'چهارشنبه')
+    .replace(word('(?:پنج|پن|5)\\s*شنبه'), 'پنجشنبه')
+    .replace(word('پس\\s*فردا'), 'پس فردا')
+    .replace(word('(پس فردا|فردا|یکشنبه|دوشنبه|سه شنبه|چهارشنبه|پنجشنبه|شنبه|جمعه)شب'), '$1 شب')
+    .replace(word('امشب'), 'امروز شب')
+    .replace(word('tonight'), 'today evening')
+    .replace(word('tmrw|tmr|tomorow|tommorow|tommorrow|tomorrrow'), 'tomorrow')
+    .replace(word('(هفته|ماه|سال) (?:دیگه|دیگر|ی? ?بعدی)'), '$1 بعد')
+    .replace(word('همین (هفته|ماه)'), 'این $1');
+
+  // "on Wed", "Wed at 6", but not "she sat down".
+  EN_DAYS.forEach((day) => {
+    const short = day === 'tuesday' ? 'tues?' : day === 'thursday' ? 'thu(?:rs?)?' : day.slice(0, 3);
+    s = s
+      .replace(new RegExp(`${START}(on|this|next|last) ${short}${END}`, 'gu'), `$1 ${day}`)
+      .replace(new RegExp(`${START}${short}(?=,? (?:at |\\d))`, 'gu'), day);
+  });
+
+  // Month names next to a day number.
+  EN_MONTHS.forEach((month) => {
+    const short = month === 'september' ? 'sept?' : month.slice(0, 3);
+    s = s
+      .replace(new RegExp(`${START}${short}\\.?(?= \\d)`, 'gu'), month)
+      .replace(new RegExp(`(?<=\\d(?:st|nd|rd|th)? )${short}${END}`, 'gu'), month);
+  });
+  for (const [name, index] of GREGORIAN_IN_PERSIAN) {
+    s = s.replace(new RegExp(`(?<=\\d(?: ?ا?م)? )${name}${END}`, 'gu'), EN_MONTHS[index]);
+  }
+
+  return s
+    .replace(
+      new RegExp(`${START}(${alternatives(ORDINAL_DAY.keys())})(?= (?:${MONTH})${END})`, 'gu'),
+      (_m, ordinal: string) => String(ORDINAL_DAY.get(ordinal))
+    )
+    .replace(new RegExp(`${START}(\\d{1,2}) ?(?:ا?م|st|nd|rd|th)(?: of)?(?= (?:${MONTH})${END})`, 'gu'), '$1')
+    .replace(new RegExp(`(?<=${START}(?:${MONTH}) )(\\d{1,2})(?:st|nd|rd|th)${END}`, 'gu'), '$1');
+}
+
+const HAS_MONTH_DAY = new RegExp(`${START}(?:\\d{1,2} (?:${MONTH})|(?:${EN_MONTHS.join('|')}) \\d{1,2})${END}`, 'u');
+const HAS_YEAR = word('\\d{4}', 'u');
+const HAS_WEEK = word('هفته|week', 'u');
+const IS_PAST = word('قبل|گذشته|پیش|last|دیروز|yesterday', 'u');
+
+/** Half a year: past this, "5 فروردین" means the coming one. */
+const FAR_PAST = 180;
+
+/** Rewrites `text` (already normalized) so resolve() lands on the day it means. */
+export function rewriteDay(text: string, referenceIso: string): string {
+  let s = canonical(text);
+  const reference = isoToDays(referenceIso);
+  const iso = (days: number) => ` ${daysToIso(days)} `;
+  const tidy = (out: string) => out.trim().replace(/\s+/g, ' ');
+
+  // Counted days: "3 روز دیگه", "in two weeks".
+  const counted =
+    new RegExp(`${START}(${NUMBER}) (روز|هفته) (?:ی )?(?:دیگه|دیگر|بعد|آینده)${END}`, 'u').exec(s) ??
+    new RegExp(`${START}in (${NUMBER}|a) (day|week)s?${END}`, 'u').exec(s) ??
+    new RegExp(`${START}(${NUMBER}|a) (day|week)s? (?:later|from now)${END}`, 'u').exec(s);
+  if (counted) {
+    const amount = counted[1] === 'a' ? 1 : toNumber(counted[1]);
+    const days = amount * (counted[2] === 'هفته' || counted[2] === 'week' ? 7 : 1);
+    return tidy(s.replace(counted[0], iso(reference + days)));
+  }
+
+  if (HAS_MONTH_DAY.test(s)) {
+    if (HAS_YEAR.test(s)) return s;
+    const { date } = resolve(s, referenceIso);
+    if (!date || reference - isoToDays(date) <= FAR_PAST || IS_PAST.test(s)) return s;
+    const next = resolve(`${s} سال بعد`, referenceIso).date;
+    const named = HAS_MONTH_DAY.exec(s);
+    return next && named ? tidy(s.replace(named[0], iso(isoToDays(next)))) : s;
+  }
+  if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}/.test(s)) return s;
+
+  // "9/25" is month/day in a Persian text that is clearly about a date.
+  const numeric = /(?<![\d/.])(\d{1,2})\/(\d{1,2})(?![\d/.])/.exec(s);
+  if (numeric && word(`ساعت|تاریخ|مورخ|روز|${WEEKDAYS.join('|')}`, 'u').test(s)) {
+    const [a, b] = [Number(numeric[1]), Number(numeric[2])];
+    const [month, day] = a > 12 ? [b, a] : [a, b];
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return rewriteDay(s.replace(numeric[0], `${day} ${MONTHS[month - 1]}`), referenceIso);
+    }
+  }
+
+  // "29ام": this month, or the next one once it has passed.
+  const ofMonth = new RegExp(`${START}(\\d{1,2}) ?ا?م${END}`, 'u').exec(s);
+  if (ofMonth && Number(ofMonth[1]) >= 1 && Number(ofMonth[1]) <= 31) {
+    const here = resolve(`روز ${ofMonth[1]}`, referenceIso).date;
+    const date = here && here >= referenceIso ? here : resolve(`روز ${ofMonth[1]} ماه بعد`, referenceIso).date;
+    if (date) return tidy(s.replace(ofMonth[0], iso(isoToDays(date))));
+  }
+
+  // A weekday on its own is the coming one. resolve() stays inside the current week.
+  const named = word(WEEKDAY, 'u').exec(s);
+  if (named && !HAS_WEEK.test(s) && !IS_PAST.test(s) && !word('next', 'u').test(s)) {
+    const ahead = pyMod(WEEKDAY_INDEX(named[0]) - weekday(reference), 7);
+    s = tidy(s.replace(named[0], iso(reference + ahead)));
+  }
+  return s;
+}
+
+const NAMES_DAY = new RegExp(
+  `\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}|${START}(?:امروز|فردا|دیروز|today|tomorrow|yesterday|هفته|week|روز \\d{1,2}|${WEEKDAY}|\\d{1,2} (?:${MONTH})|(?:${EN_MONTHS.join('|')}) \\d{1,2})${END}`,
+  'u'
+);
+
+/** Whether the text itself says which day, rather than the day being assumed. */
+export const namesDay = (normalizedText: string): boolean => NAMES_DAY.test(normalizedText);

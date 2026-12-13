@@ -249,6 +249,8 @@
   },
 
   "intent": {
+    "todayOnly": "Today",
+    "tomorrowOnly": "Tomorrow",
     "today": "Today · {{time}}",
     "tomorrow": "Tomorrow · {{time}}",
     "weekday": "{{weekday}} · {{time}}",

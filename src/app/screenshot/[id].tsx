@@ -12,7 +12,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatFullDateTime, localizeNumber } from '@/localization/datetime';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotRepository } from '@/services/database';
-import { describeMoment, resolveAttention } from '@/services/intent';
+import { describeDay, resolveAttention } from '@/services/intent';
 import { useLibraryStore } from '@/store/libraryStore';
 import type { Language, ScreenshotRecord } from '@/types';
 
@@ -251,10 +251,7 @@ function Details({
   );
   push(
     t('screenshotDetail.dates'),
-    analysis.entities.dates?.map((date) => {
-      const parsed = Date.parse(date);
-      return Number.isFinite(parsed) ? describeMoment(parsed, language) : date;
-    })
+    analysis.entities.dates?.map((date) => describeDay(date, language))
   );
   push(t('screenshotDetail.links'), analysis.entities.urls);
 

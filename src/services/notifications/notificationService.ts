@@ -1,4 +1,4 @@
-import * as Notifications from 'expo-notifications';
+import { isRunningInExpoGo } from 'expo';
 import { Platform } from 'react-native';
 
 import { translate } from '@/localization/i18n';
@@ -8,6 +8,11 @@ import { log } from '@/services/logger';
 import { currentSettings } from '@/store/settingsStore';
 import type { NotificationPriority, ScreenshotRecord } from '@/types';
 
+// Android Expo Go throws as soon as expo-notifications is imported, so it is
+// only loaded in a real build. In Expo Go notifications do nothing.
+const expoGo = isRunningInExpoGo();
+const Notifications = (expoGo ? null : require('expo-notifications')) as typeof import('expo-notifications');
+
 const CHANNEL_ID = 'recall-attention';
 const LAST_NOTIFIED_KEY = 'notifications.lastSentAt';
 const DAILY_COUNT_KEY = 'notifications.dailyCount';
@@ -16,7 +21,7 @@ const DAILY_COUNT_KEY = 'notifications.dailyCount';
 const MIN_GAP_MS = 20 * 60_000;
 const MAX_PER_DAY = 4;
 
-Notifications.setNotificationHandler({
+Notifications?.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
     shouldShowList: true,
@@ -193,4 +198,15 @@ export function decideNotification(record: ScreenshotRecord): NotificationDecisi
   return { priority: 'low', title, body: record.summary ?? '' };
 }
 
-export const notificationService: NotificationService = new ExpoNotificationService();
+const silentNotificationService: NotificationService = {
+  // Nothing to ask for, so the settings switch still works.
+  ensurePermission: async () => true,
+  hasPermission: async () => false,
+  notifyIfWorthIt: async () => false,
+  scheduleReminder: async () => null,
+  cancel: async () => {},
+};
+
+export const notificationService: NotificationService = expoGo
+  ? silentNotificationService
+  : new ExpoNotificationService();

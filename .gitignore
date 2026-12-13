@@ -42,3 +42,8 @@ example
 # generated native folders
 /ios
 /android
+
+# signing and local build output
+credentials.json
+/credentials/
+/build-output/

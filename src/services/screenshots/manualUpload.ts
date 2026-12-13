@@ -36,6 +36,7 @@ export async function analyzeManualUpload(
   const settings = currentSettings();
   const now = Date.now();
   const assetId = `manual:${Crypto.randomUUID()}`;
+  trace(assetId, 'image picked, preparing it');
 
   const { record } = await screenshotRepository.insertIfAbsent({
     id: Crypto.randomUUID(),

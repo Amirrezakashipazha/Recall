@@ -24,6 +24,10 @@ export interface AnalyseOptions {
   retryClock?: (box: number[][], text: string) => Promise<RetryOutcome>;
   /** Chat screens: detect separators such as "Tuesday 12 May". Default true. */
   context?: boolean;
+  /** Rows already known to be chat date separators, e.g. "Yesterday". Not in the Python. */
+  separators?: (row: OcrRow) => string | undefined;
+  /** Rewrites a normalized row before it is resolved against its anchor day. Not in the Python. */
+  rewrite?: (text: string, anchorIso: string) => string;
 }
 
 export interface Candidate extends ResolveResult {
@@ -103,7 +107,7 @@ export async function analyseRows(rows: OcrRow[], options: AnalyseOptions): Prom
     const s = normalize(text);
     const bbox = box.map((p) => p.map(Number));
 
-    const separatorDate = separators.get(i);
+    const separatorDate = separators.get(i) ?? options.separators?.(ordered[i]);
     if (separatorDate !== undefined) {
       anchor = separatorDate;
       anchorSource = 'chat_date_separator';
@@ -113,7 +117,7 @@ export async function analyseRows(rows: OcrRow[], options: AnalyseOptions): Prom
     if (/^[\d\s:;./-]+$/.test(s) && !DATE_ONLY_RE.test(s)) continue;
     if (/^(?:@|last seen|pinned message|آخرین بازدید)/.test(s)) continue;
 
-    let corrected = s;
+    let corrected = options.rewrite?.(s, anchor) ?? s;
     let evidence: unknown[] = [];
     const malformed = isSuspicious(s);
     if (malformed && options.retryClock) {
@@ -123,7 +127,8 @@ export async function analyseRows(rows: OcrRow[], options: AnalyseOptions): Prom
         const m = new RegExp(TIME_TOKEN_SOURCE, 'u').exec(s);
         if (m) {
           const start = m.index + m[0].length - m[1].length;
-          corrected = s.slice(0, start) + retry.clock + s.slice(start + m[1].length);
+          const repaired = s.slice(0, start) + retry.clock + s.slice(start + m[1].length);
+          corrected = options.rewrite?.(repaired, anchor) ?? repaired;
         }
       }
     }

@@ -41,18 +41,21 @@ export default function RootLayout() {
   useEffect(() => {
     bootstrapRecall()
       .catch((error) => log.error('bootstrap', 'failed to start Recall', error))
-      .finally(() => {
-        setReady(true);
-        void SplashScreen.hideAsync();
-      });
+      .finally(() => setReady(true));
   }, []);
 
   useOnboardingGate(ready);
 
   if (!ready) return null;
 
+  // The splash is hidden only once something is on screen behind it.
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView
+      style={{ flex: 1 }}
+      onLayout={() => {
+        log.info('bootstrap', 'first screen laid out, hiding splash');
+        void SplashScreen.hideAsync();
+      }}>
       <SafeAreaProvider>
         <ThemeProvider value={navigationTheme(scheme)}>
           <StatusBar style="auto" />

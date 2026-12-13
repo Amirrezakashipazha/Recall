@@ -103,6 +103,22 @@ RUN for attempt in 1 2 3 4 5; do \
 # same as they would for a local `eas build`) --------------------------------
 COPY . .
 
+# --- Build variant ------------------------------------------------------------
+# Defaults give the preview-style APK. scripts/build-apk-docker.ps1 -Production
+# overrides them to match the eas.json "production" profile.
+ENV NODE_OPTIONS=--max-old-space-size=4096
+ARG ABIS=armeabi-v7a,arm64-v8a
+ARG VERSION_CODE=
+ARG UPDATE_CHANNEL=
+# "debug" builds the development client, which loads JS from `pnpm start`. It
+# gets its own app ID so it installs alongside the real app.
+ARG VARIANT=release
+RUN node -e "const fs=require('fs'),c=JSON.parse(fs.readFileSync('app.json')),e=process.env; \
+    if(e.VARIANT==='debug'){c.expo.android.package+='.dev';c.expo.name='Recall Dev'} \
+    if(e.VERSION_CODE)c.expo.android.versionCode=Number(e.VERSION_CODE); \
+    if(e.UPDATE_CHANNEL)c.expo.updates.requestHeaders={'expo-channel-name':e.UPDATE_CHANNEL}; \
+    fs.writeFileSync('app.json',JSON.stringify(c,null,2))"
+
 # --- Generate the native android/ project, same as EAS's prebuild step ------
 RUN npx expo prebuild --platform android --clean --no-install
 
@@ -112,7 +128,7 @@ RUN npx expo prebuild --platform android --clean --no-install
 # surfaces to `docker build` as:
 #   ERROR: failed to receive status: rpc error: code = Unavailable ... EOF
 #
-#  * reactNativeArchitectures drops x86/x86_64 (emulator-only), halving the
+#  * reactNativeArchitectures (ABIS, passed to gradlew below) drops x86/x86_64 (emulator-only), halving the
 #    amount of C++ the NDK has to compile. Use "arm64-v8a" alone for the
 #    fastest build, or restore "armeabi-v7a,arm64-v8a,x86,x86_64" if you need
 #    to run this APK on an emulator.
@@ -125,7 +141,6 @@ org.gradle.parallel=false
 org.gradle.workers.max=3
 org.gradle.caching=true
 org.gradle.vfs.watch=false
-reactNativeArchitectures=armeabi-v7a,arm64-v8a
 org.gradle.java.installations.auto-detect=true
 org.gradle.java.installations.auto-download=false
 
@@ -168,15 +183,39 @@ RUN chmod +x gradlew
 # instead of restarting a ~30-minute build from zero. assembleRelease is
 # idempotent, so re-running it is safe.
 RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
+    task=assembleRelease; [ "$VARIANT" = debug ] && task=assembleDebug; \
     for attempt in 1 2 3; do \
-        echo ">>> gradle assembleRelease (attempt $attempt/3)"; \
+        echo ">>> gradle assemble $VARIANT (attempt $attempt/3)"; \
         ./gradlew --no-daemon --max-workers=3 \
             --init-script /app/android/no-lint-vital.gradle \
-            assembleRelease && exit 0; \
+            -PreactNativeArchitectures="$ABIS" \
+            "$task" && exit 0; \
         echo ">>> attempt $attempt failed; backing off"; \
         sleep 15; \
     done; \
     echo ">>> all 3 attempts failed"; exit 1
 
+# --- Release signing ----------------------------------------------------------
+# Replaces the debug signature when a keystore is passed in. Secrets are mounted
+# for this step only and never stored in an image layer. Docker does not rebuild
+# when a secret changes, so SIGN_ID (a hash of the keystore) busts the cache.
+ARG SIGN_ID=
+RUN --mount=type=secret,id=keystore \
+    --mount=type=secret,id=ks_pass \
+    --mount=type=secret,id=key_alias \
+    --mount=type=secret,id=key_pass \
+    if [ -n "$SIGN_ID" ]; then \
+        tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"; \
+        apk=/app/android/app/build/outputs/apk/release/app-release.apk; \
+        "$tools/apksigner" sign \
+            --ks /run/secrets/keystore \
+            --ks-pass file:/run/secrets/ks_pass \
+            --ks-key-alias "$(cat /run/secrets/key_alias)" \
+            --key-pass file:/run/secrets/key_pass \
+            "$apk" \
+        && "$tools/apksigner" verify --print-certs "$apk"; \
+    fi
+
 FROM scratch AS export
-COPY --from=builder /app/android/app/build/outputs/apk/release/*.apk /
+ARG VARIANT=release
+COPY --from=builder /app/android/app/build/outputs/apk/${VARIANT}/*.apk /

@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import * as MediaLibrary from 'expo-media-library';
+import * as MediaLibrary from 'expo-media-library/legacy';
 
 import { log } from '@/services/logger';
 
@@ -16,13 +16,12 @@ export interface PreparedImage {
 }
 
 /**
- * Longest edge sent for analysis.
+ * Longest edge kept for analysis.
  *
- * 1568px keeps a full-screen phone screenshot legible while staying in the
- * cheaper image-token tier. Raising this to 2576 (the model's high-resolution
- * maximum) noticeably helps dense text at roughly 3x the image tokens.
+ * OCR runs on the phone, so phone screenshots stay at full size: shrinking them
+ * makes small Persian text much harder to read. Only larger images are scaled.
  */
-const MAX_EDGE = 1568;
+const MAX_EDGE = 3200;
 const JPEG_QUALITY = 0.8;
 
 /**

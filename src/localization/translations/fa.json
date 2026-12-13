@@ -249,6 +249,8 @@
   },
 
   "intent": {
+    "todayOnly": "امروز",
+    "tomorrowOnly": "فردا",
     "today": "امروز · {{time}}",
     "tomorrow": "فردا · {{time}}",
     "weekday": "{{weekday}} · {{time}}",

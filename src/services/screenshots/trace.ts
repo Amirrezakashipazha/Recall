@@ -1,6 +1,8 @@
 import { keyValueStore } from '@/services/database/keyValueStore';
+import { log } from '@/services/logger';
 
-/** Per-screenshot processing log, shown on the detail screen. Stays on the device. */
+/** Per-screenshot processing log, shown on the detail screen. Stays on the
+ * device, except that development builds also print it in the Metro terminal. */
 const MAX_LINES = 60;
 const key = (assetId: string) => `trace:${assetId}`;
 
@@ -8,6 +10,7 @@ const key = (assetId: string) => `trace:${assetId}`;
 let writes: Promise<void> = Promise.resolve();
 
 export function trace(assetId: string, message: string): void {
+  log.debug('trace', message);
   const line = `${new Date().toLocaleTimeString('en-GB')}  ${message}`;
   writes = writes
     .then(async () => {

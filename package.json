@@ -58,6 +58,8 @@
     "babel-preset-expo": "~57.0.7",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~57.0.1",
+    "jimp-compact": "0.16.1",
+    "tesseract.js": "^7.0.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
@@ -70,6 +72,8 @@
     "lint": "expo lint",
     "dev:web": "expo start -c --web",
     "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1",
+    "apk:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Dev",
+    "apk:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Production",
     "datevision:start": "docker compose -f datevision/compose.yaml up -d --build",
     "datevision:stop": "docker compose -f datevision/compose.yaml down",
     "datevision:train": "sh datevision/train.sh",

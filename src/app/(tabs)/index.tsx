@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { isRunningInExpoGo } from 'expo';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -51,10 +52,13 @@ export default function HomeScreen() {
   const onManualUpload = useCallback(async () => {
     if (uploading) return;
 
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      Alert.alert(t('home.uploadPermissionTitle'), t('home.uploadPermissionBody'));
-      return;
+    // The system picker works without a permission, so Expo Go skips the ask.
+    if (!isRunningInExpoGo()) {
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert(t('home.uploadPermissionTitle'), t('home.uploadPermissionBody'));
+        return;
+      }
     }
 
     const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'] });
