@@ -43,6 +43,15 @@ class ScreenshotMonitorFacade implements ScreenshotMonitorModule {
     await this.module?.stop();
   }
 
+  // Optional calls: iOS and binaries built earlier do not have these.
+  async startWatching(title: string, text: string): Promise<void> {
+    await this.module?.startWatching?.(title, text);
+  }
+
+  async stopWatching(): Promise<void> {
+    await this.module?.stopWatching?.();
+  }
+
   async getStatus(): Promise<ScreenshotMonitorStatus> {
     // Without the native module there is no execution path that can discover
     // screenshots on its own, which is exactly what `background_restricted`

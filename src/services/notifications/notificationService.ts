@@ -1,6 +1,7 @@
 import { isRunningInExpoGo } from 'expo';
 import { Platform } from 'react-native';
 
+import { localizeTitle } from '@/localization/datetime';
 import { translate } from '@/localization/i18n';
 import { keyValueStore } from '@/services/database';
 import { describeMoment } from '@/services/intent';
@@ -101,7 +102,9 @@ class ExpoNotificationService implements NotificationService {
 
     return Notifications.scheduleNotificationAsync({
       content: {
-        title: record.title ?? translate(language, 'notifications.reminderTitle'),
+        title: record.title
+          ? localizeTitle(record.title, language)
+          : translate(language, 'notifications.reminderTitle'),
         body: record.summary ?? translate(language, 'notifications.reminderBody'),
         data: { screenshotId: record.id },
         ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
@@ -167,7 +170,9 @@ class ExpoNotificationService implements NotificationService {
  */
 export function decideNotification(record: ScreenshotRecord): NotificationDecision {
   const language = currentSettings().language;
-  const title = record.title ?? translate(language, 'screenshotRow.newScreenshot');
+  const title = record.title
+    ? localizeTitle(record.title, language)
+    : translate(language, 'screenshotRow.newScreenshot');
   const analysis = record.analysis;
 
   if (!analysis || !record.needsAttention) {

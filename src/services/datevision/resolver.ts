@@ -84,7 +84,7 @@ export interface ResolveResult {
 }
 
 /** Python parts(dt, cal): calendar year, month, day of an epoch-day value. */
-function parts(dt: number, calendar: string): [number, number, number] {
+export function parts(dt: number, calendar: string): [number, number, number] {
   if (calendar === 'gregorian') {
     const c = daysToCivil(dt);
     return [c.y, c.m, c.d];

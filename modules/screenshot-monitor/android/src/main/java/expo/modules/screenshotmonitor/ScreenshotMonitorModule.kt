@@ -77,6 +77,15 @@ class ScreenshotMonitorModule : Module() {
       emitStatus()
     }
 
+    // Android only: detection that carries on while the app is closed.
+    AsyncFunction("startWatching") { title: String, text: String ->
+      if (hasMediaPermission()) ScreenshotWatcherService.enable(context, title, text)
+    }
+
+    AsyncFunction("stopWatching") {
+      ScreenshotWatcherService.disable(context)
+    }
+
     AsyncFunction("getStatus") {
       currentStatus()
     }

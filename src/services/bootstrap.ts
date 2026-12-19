@@ -30,6 +30,22 @@ TaskManager.defineTask(BACKGROUND_TASK, async () => {
   }
 });
 
+/**
+ * One screenshot found by the Android watcher service. The app may have no
+ * screen at all here, so this prepares only what the queue needs.
+ */
+export async function analyseInBackground(): Promise<void> {
+  try {
+    await getDatabase();
+    await useSettingsStore.getState().hydrate();
+    await screenshotMonitorService.catchUp();
+    await screenshotQueue.drain();
+    await syncService.push();
+  } catch (error) {
+    log.error('background', 'analysis of a new screenshot failed', error);
+  }
+}
+
 let bootstrapped: Promise<void> | null = null;
 
 /** Runs once per app launch, before the first screen renders. */

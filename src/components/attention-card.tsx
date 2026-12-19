@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/layout';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
+import { localizeTitle } from '@/localization/datetime';
 import { resolveAttention } from '@/services/intent';
 import type { ScreenshotRecord, SuggestedAction } from '@/types';
 
@@ -41,7 +42,7 @@ export function AttentionCard({
           <ScreenshotThumb record={record} />
           <View className="flex-1">
             <Text variant="headline" numberOfLines={1}>
-              {record.title ?? 'Screenshot'}
+              {record.title ? localizeTitle(record.title, language) : 'Screenshot'}
             </Text>
             <Text variant="footnote" tone="secondary" numberOfLines={1} className="mt-1">
               {verdict?.detail ?? record.summary ?? ''}

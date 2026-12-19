@@ -3,6 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
+dependencies {
+  // For HeadlessJsTaskService; the version comes from the React Native plugin.
+  implementation 'com.facebook.react:react-android'
+}
+
 group = 'com.recallapp.screenshotmonitor'
 version = '0.1.0'
 

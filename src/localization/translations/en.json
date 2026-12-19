@@ -273,5 +273,10 @@
     "reminderTitle": "Recall reminder",
     "reminderBody": "You wanted to come back to this.",
     "replyBody": "This looks like something you may want to reply to."
+  },
+
+  "watching": {
+    "title": "Recall is watching for screenshots",
+    "body": "New screenshots are analysed on this phone."
   }
 }

@@ -6,6 +6,7 @@ import ScreenshotMonitor, {
 import { isRunningInExpoGo } from 'expo';
 import { AppState, type AppStateStatus } from 'react-native';
 
+import { translate } from '@/localization/i18n';
 import { log } from '@/services/logger';
 import { currentSettings, isPaused } from '@/store/settingsStore';
 
@@ -80,6 +81,10 @@ class ScreenshotMonitorService {
     this.attachListeners();
     await ScreenshotMonitor.start();
     this.started = true;
+    await ScreenshotMonitor.startWatching(
+      translate(settings.language, 'watching.title'),
+      translate(settings.language, 'watching.body')
+    ).catch((error) => log.warn('monitor', 'could not start background watching', error));
 
     const status = await ScreenshotMonitor.getStatus();
     this.setStatus(status);
@@ -96,6 +101,11 @@ class ScreenshotMonitorService {
       this.started = false;
     }
     this.detachListeners();
+    // A timed pause keeps watching, so detection is still there when it ends.
+    const { automaticDetection, pause } = currentSettings();
+    if (!automaticDetection || (pause && pause.until === null)) {
+      await ScreenshotMonitor.stopWatching().catch(() => undefined);
+    }
     this.setStatus('paused');
   }
 

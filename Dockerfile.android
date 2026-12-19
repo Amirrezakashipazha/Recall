@@ -168,6 +168,12 @@ allprojects {
   tasks.configureEach { t ->
     if (t.name.toLowerCase().contains("lintvital")) { t.enabled = false }
   }
+  // Modules that pin no NDK (expo-updates) make Gradle download a second one,
+  // over 600 MB on every build, which often arrives corrupted. They get the
+  // NDK installed above instead; modules that pin their own still win.
+  plugins.withId("com.android.library") {
+    android.ndkVersion = System.getenv("NDK_VERSION")
+  }
 }
 INIT
 
@@ -186,7 +192,7 @@ RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
     task=assembleRelease; [ "$VARIANT" = debug ] && task=assembleDebug; \
     for attempt in 1 2 3; do \
         echo ">>> gradle assemble $VARIANT (attempt $attempt/3)"; \
-        ./gradlew --no-daemon --max-workers=3 \
+        NDK_VERSION="$NDK_VERSION" ./gradlew --no-daemon --max-workers=3 \
             --init-script /app/android/no-lint-vital.gradle \
             -PreactNativeArchitectures="$ABIS" \
             "$task" && exit 0; \

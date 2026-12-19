@@ -5,7 +5,7 @@ import { SwipeActions } from '@/components/swipe-actions';
 import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
-import { formatClock, formatMonthDay } from '@/localization/datetime';
+import { formatClock, formatMonthDay, localizeTitle } from '@/localization/datetime';
 import type { Language, ScreenshotRecord } from '@/types';
 
 function subtitle(
@@ -37,7 +37,11 @@ export function ScreenshotRow({
         <ScreenshotThumb record={record} />
         <View className="flex-1">
           <Text variant="body" numberOfLines={1} className="font-medium">
-            {record.title ?? (unfinished ? t('screenshotRow.newScreenshot') : t('screenshotRow.screenshot'))}
+            {record.title
+              ? localizeTitle(record.title, language)
+              : unfinished
+                ? t('screenshotRow.newScreenshot')
+                : t('screenshotRow.screenshot')}
           </Text>
           <Text variant="footnote" tone="secondary" numberOfLines={1} className="mt-0.5">
             {subtitle(record, t)}

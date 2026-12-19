@@ -9,6 +9,8 @@ import type {
 declare class ScreenshotMonitorNativeModule extends NativeModule<ScreenshotMonitorEvents> {
   start(): Promise<void>;
   stop(): Promise<void>;
+  startWatching?(title: string, text: string): Promise<void>;
+  stopWatching?(): Promise<void>;
   getStatus(): Promise<ScreenshotMonitorStatus>;
   getRecentUnprocessedScreenshots(limit: number): Promise<ScreenshotAsset[]>;
   markProcessed(id: string): Promise<void>;
