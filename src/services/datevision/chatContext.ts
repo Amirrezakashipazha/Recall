@@ -14,6 +14,8 @@ export interface ChatContext {
   rows: OcrRow[];
   /** The day a separator such as "Yesterday" stands for, for analyseRows. */
   separator: (row: OcrRow) => string | undefined;
+  /** When the message in this box was sent, in minutes of its day, if that was readable. */
+  sentAt: (box: number[][]) => number | undefined;
 }
 
 /** Wording that only chat apps put on screen. */
@@ -103,10 +105,15 @@ export function readChatContext(rows: OcrRow[], width: number, referenceIso: str
 
   // Without chat wording, read marks are what separates a chat from a timetable.
   const isChat = hasChatUi || run.filter((stamp) => stamp.marked).length >= 2;
-  if (!isChat) return { isChat, rows, separator: () => undefined };
+  if (!isChat) return { isChat, rows, separator: () => undefined, sentAt: () => undefined };
 
   // A clock with read marks is a sent time even where OCR got its digits wrong.
-  const sent = new Map([...run, ...stamps.filter((stamp) => stamp.marked)].map((stamp) => [stamp.index, stamp]));
+  // So is one that stands alone, next to nothing but a letter or two of noise.
+  const alone = (stamp: Stamp) => stamp.rest.split(' ').every((token) => token.length <= 2);
+  const sent = new Map(
+    [...run, ...stamps.filter((stamp) => stamp.marked || alone(stamp))].map((stamp) => [stamp.index, stamp])
+  );
+  const sentAt = new Map(run.map((stamp) => [bounds(ordered[stamp.index][0]).join(), stamp.minutes]));
   const cleaned: OcrRow[] = [];
   ordered.forEach((row, i) => {
     const stamp = sent.get(i);
@@ -117,6 +124,7 @@ export function readChatContext(rows: OcrRow[], width: number, referenceIso: str
   return {
     isChat,
     rows: cleaned,
+    sentAt: (box) => sentAt.get(bounds(box).join()),
     separator: ([box, text]) => {
       const s = normalize(text);
       const [x0, , x1] = bounds(box);

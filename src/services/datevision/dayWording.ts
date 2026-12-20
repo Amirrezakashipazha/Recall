@@ -52,6 +52,36 @@ const WEEKDAY = alternatives([...WEEKDAYS, ...EN_DAYS]);
 const WEEKDAY_INDEX = (name: string) =>
   WEEKDAYS.includes(name) ? WEEKDAYS.indexOf(name) : EN_DAYS.indexOf(name);
 
+/** After a number, these make it an amount or a day of the month, not an hour. */
+const COUNTED = [
+  'ا?م', 'تا', 'تایی', 'نفر', 'نفره', 'نفری', 'عدد', 'دونه', 'دانه', 'بار', 'دفعه', 'مورد', 'درصد', 'سال', 'ساله', 'سالگی',
+  'ثانیه', 'دقیقه', 'ساعت', 'ساعته', 'روز', 'روزه', 'شب', 'هفته', 'ماه', 'ماهه', 'شنبه',
+  'تومان', 'تومن', 'ریال', 'هزار', 'میلیون', 'میلیارد', 'دلار', 'کیلو', 'کیلومتر', 'گرم', 'متر', 'لیتر',
+  'قسمت', 'فصل', 'صفحه', 'واحد', 'جلد', 'بسته', 'جفت', 'پیام', 'فایل', 'عکس',
+].join('|');
+/** "3 جلسه داریم" counts meetings, "9 جلسه داریم" is more likely at nine. */
+const COUNTED_WHEN_FEW = 'جلسه|کلاس|قرار|امتحان|بازی|سانس|پرواز|نوبت|کار';
+
+/**
+ * "امروز 9 بریم", "فردا شب حدود 8", "19ام 10 صبح": the bare number after a day
+ * is the hour. After a weekday, numbers above 12 are more likely a date.
+ */
+function nameHour(s: string): string {
+  const lead = '(?: (?:صبح|ظهر|عصر|شب|بعد از ظهر))?(?: (?:از|تا|حدود|حدودا|حدودای|طرفای|سر|راس|رأس|برای|واسه))?';
+  const end = `(?![\\p{L}\\p{N}_]|[:/.-]\\d| (?:${COUNTED}|${MONTH})${END})`;
+  const spoken = 'پنج|شش|هفت|هشت|ده|یازده|دوازده';
+  const after = (day: string, hours: string) =>
+    new RegExp(`(${START}(?:${day})${lead}) ((?:${hours}|${spoken})${end})(?! (?:${COUNTED_WHEN_FEW})${END})`, 'gu');
+  const few = (day: string) =>
+    new RegExp(`(${START}(?:${day})${lead}) ((?:[6-9]|1[0-2])${end})(?= (?:${COUNTED_WHEN_FEW})${END})`, 'gu');
+
+  const exactDay = `پس فردا|فردا|امروز|دیروز|\\d{1,2} ?ا?م|\\d{1,2} (?:${MONTHS.join('|')})`;
+  return s
+    .replace(after(exactDay, '2[0-3]|1\\d|[1-9]'), '$1 ساعت $2')
+    .replace(after(WEEKDAYS.join('|'), '1[0-2]|[1-9]'), '$1 ساعت $2')
+    .replace(few(`${exactDay}|${WEEKDAYS.join('|')}`), '$1 ساعت $2');
+}
+
 /** Spelling only: same meaning, in the form resolve() expects. */
 function canonical(text: string): string {
   let s = text
@@ -82,6 +112,7 @@ function canonical(text: string): string {
     // "آذرماه", "دی ماه 15"
     .replace(new RegExp(`${START}(${MONTHS.join('|')}) ?ماه (\\d{1,2})(?![\\d:])`, 'gu'), '$2 $1')
     .replace(word(`(${MONTHS.join('|')}) ?ماه(?! (?:بعد|قبل|گذشته|آینده))`), '$1')
+    .replace(/^.*$/s, nameHour)
     // "ساعت 7 و نیم", "ساعت یه ربع به 8"
     .replace(
       word(`ساعت (${NUMBER}) و (نیم|ربع)`),

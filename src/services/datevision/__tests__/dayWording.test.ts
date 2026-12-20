@@ -4,6 +4,7 @@ import { test } from 'node:test';
 
 import { localizeTitle } from '../../../localization/datetime';
 import { toAnalysis } from '../../ai/datevisionAnalysis';
+import { describeDay, resolveAttention } from '../../intent';
 import { captureTimeOf } from '../../screenshots/captureTime';
 import { analyseRows, type OcrRow } from '../analyse';
 import { readChatContext } from '../chatContext';
@@ -177,4 +178,58 @@ test('Persian day wording', () => {
     if (r.time) assert.equal(r.time, time, text);
     else assert.deepEqual([r.hour, r.minute], [hour % 12, minute], text);
   }
+});
+
+// Read on Saturday 2026-12-19. null: the number is not an hour.
+const BARE_HOURS: [text: string, date: string, hour: number | null][] = [
+  ['هستی امروز ۹ بریم باشگاه ؟', '2026-12-19', 9],
+  ['فردا ۷ بیا', '2026-12-20', 7],
+  ['پس فردا ۱۹ میام', '2026-12-21', 19],
+  ['فردا شب ۸ بریم شام', '2026-12-20', 20],
+  ['فردا صبح ۹', '2026-12-20', 9],
+  ['فردا حدود ۸ اونجام', '2026-12-20', 8],
+  ['فردا ۷ و نیم بریم', '2026-12-20', 7],
+  ['فردا هشت بریم', '2026-12-20', 8],
+  ['جمعه ۱۰ بریم کوه', '2026-12-25', 10],
+  ['فردا ۹ جلسه داریم', '2026-12-20', 9],
+  ['۱۵ دی ۱۰ بریم', '2027-01-05', 10],
+  ['۲۹ام ۹ بریم', '2026-12-20', 9],
+  // The 19th, not 19:00.
+  ['۱۹ام بریم', '2027-01-09', null],
+  ['۱۹ ام بریم', '2027-01-09', null],
+  ['فردا ۳ جلسه داریم', '2026-12-20', null],
+  ['امروز ۵ نفر میان', '2026-12-19', null],
+  ['فردا ۲ تا نون بگیر', '2026-12-20', null],
+  ['امروز ۱۰ هزار تومان دادم', '2026-12-19', null],
+  ['فردا نه بریم پس فردا', '2026-12-21', null],
+  ['شنبه ۲۸ آذر', '2026-12-19', null],
+];
+
+test('a bare number after a day is the hour', () => {
+  for (const [text, date, hour] of BARE_HOURS) {
+    const r = resolve(rewriteDay(normalize(text), '2026-12-19'), '2026-12-19');
+    assert.equal(r.date, date, text);
+    assert.equal(r.time ? Number(r.time.slice(0, 2)) : (r.hour ?? null), hour, text);
+  }
+});
+
+test('"today at 9" written in the evening is 21:00', async () => {
+  for (const message of ['هستی امروز ۹ بریم باشگاه ؟', 'هستی امروز ساعت ۹ بریم باشگاه ؟']) {
+    const times = async (sent: number, reference = '2026-12-19') => {
+      const rows: OcrRow[] = [[[[0, 0], [500, 0], [500, 40], [0, 40]], message, 0.9]];
+      const read = await analyseRows(rows, { imageWidth: 1080, referenceIso: reference, rewrite: rewriteDay });
+      return toAnalysis(read, reference, () => sent).entities.times;
+    };
+    assert.deepEqual(await times(20 * 60 + 46), ['21:00'], message);
+    assert.deepEqual(await times(8 * 60), ['09:00'], message);
+    assert.deepEqual(await times(22 * 60), ['09:00'], message);
+  }
+});
+
+test('a day without a time is not shown as midnight', () => {
+  const today = new Date();
+  const iso = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  const verdict = resolveAttention(toAnalysis({ status: 'partial', date: iso, normalized_text: 'امروز' }, iso), Date.now(), 'fa');
+  assert.equal(verdict.detail, describeDay(iso, 'fa'));
+  assert.equal(verdict.needsAttention, true);
 });

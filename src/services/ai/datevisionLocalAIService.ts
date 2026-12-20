@@ -107,7 +107,8 @@ class DatevisionLocalService implements ScreenshotAIService {
     });
     step(`OCR found ${rows.length} lines`);
     for (const [, text] of rows.slice(0, 5)) step(`  “${String(text).slice(0, 80)}”`);
-    const referenceIso = localDate(context.capturedAt ?? Date.now());
+    const captured = new Date(context.capturedAt ?? Date.now());
+    const referenceIso = localDate(captured.getTime());
     const chat = readChatContext(rows, result.width, referenceIso);
     if (chat.isChat) step('chat screen: ignoring the times messages were sent');
     const read = await analyseRows(chat.rows, {
@@ -118,7 +119,12 @@ class DatevisionLocalService implements ScreenshotAIService {
       entities: (t) => nerEntities(t).catch(() => []),
     });
     const analysed = shareDay(read, chat.rows, chat.isChat);
-    const analysis = toAnalysis(analysed, referenceIso);
+    const capturedMinutes = captured.getHours() * 60 + captured.getMinutes();
+    const analysis = toAnalysis(
+      analysed,
+      referenceIso,
+      (r) => (r.bbox && chat.sentAt(r.bbox)) ?? (r.date === referenceIso ? capturedMinutes : undefined)
+    );
     step(`taken on ${referenceIso}; found ${analysis.title}`);
     step(`date reading: ${analysed.status}`);
     log.debug('ai', `datevision(local) ${rows.length} lines → ${analysed.status}`);
