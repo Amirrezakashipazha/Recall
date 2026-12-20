@@ -2,12 +2,13 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 
+import { localizeTitle } from '../../../localization/datetime';
 import { toAnalysis } from '../../ai/datevisionAnalysis';
 import { captureTimeOf } from '../../screenshots/captureTime';
 import { analyseRows, type OcrRow } from '../analyse';
 import { readChatContext } from '../chatContext';
 import { rewriteDay } from '../dayWording';
-import { normalize } from '../resolver';
+import { normalize, resolve } from '../resolver';
 import { shareDay } from '../shareDay';
 
 // "|" separates lines of the same message.
@@ -125,4 +126,55 @@ test('capture time comes from EXIF or the file name', () => {
   assert.equal(captureTimeOf('1000012345.jpg', { DateTimeOriginal: '2026:12:12 19:32:19' }, now), taken);
   assert.equal(captureTimeOf('1000012345.jpg', null, now), null);
   assert.equal(captureTimeOf('Screenshot_20301212_193219.jpg', null, now), null);
+});
+
+test('the minutes of a sent time are not a day of May', () => {
+  for (const text of ['cache می 0:31', 'راهنما 09:35 می', 'ساعت 5 می بینمت']) {
+    assert.doesNotMatch(rewriteDay(normalize(text), '2026-12-12'), /may/, text);
+  }
+  assert.match(rewriteDay(normalize('25 می ساعت 10'), '2026-12-12'), /2027-05-25/);
+});
+
+test('Farsi shows Persian dates, English keeps the title', () => {
+  assert.equal(localizeTitle('2026-12-06 19:40', 'fa'), '۱۵ آذر ۱۴۰۵ - ۱۹:۴۰');
+  assert.equal(localizeTitle('2026-03-21', 'fa'), '۱ فروردین ۱۴۰۵');
+  assert.equal(localizeTitle('2026-12-06 19:40', 'en'), '2026-12-06 19:40');
+  assert.equal(localizeTitle('Screenshot', 'fa'), 'Screenshot');
+});
+
+// Read on Saturday 2026-12-19, which is 28 Azar 1405.
+const PERSIAN_WORDING: [text: string, date: string, time?: string][] = [
+  ['فرداساعت ۷:۴۰', '2026-12-20', '19:40'],
+  ['امروزساعت 6', '2026-12-19', '18:00'],
+  ['فرداصبح ساعت ۷', '2026-12-20', '07:00'],
+  ['فـــردا', '2026-12-20'],
+  ['پسون فردا', '2026-12-21'],
+  ['دیشب', '2026-12-18'],
+  ['پریروز', '2026-12-17'],
+  ['فردا ساعت ۷ و نیم', '2026-12-20', '19:30'],
+  ['فردا ساعت ۷ و ربع', '2026-12-20', '19:15'],
+  ['فردا ساعت یه ربع به ۸', '2026-12-20', '19:45'],
+  ['شنبه‌ی آینده', '2026-12-26'],
+  ['جمعه بعد از ظهر ساعت 5', '2026-12-25', '17:00'],
+  ['آخر هفته', '2026-12-24'],
+  ['اول هفته بعد', '2026-12-26'],
+  ['آخر ماه', '2026-12-21'],
+  ['اول ماه بعد', '2026-12-22'],
+  ['دی ماه ۱۵', '2027-01-05'],
+  ['۲۰ آذرماه', '2026-12-11'],
+  ['روز ۲۵', '2027-01-15'],
+  ['روز بیست و پنجم', '2027-01-15'],
+  ['پنجم ماه بعد', '2026-12-26'],
+];
+
+test('Persian day wording', () => {
+  for (const [text, date, time] of PERSIAN_WORDING) {
+    const r = resolve(rewriteDay(normalize(text), '2026-12-19'), '2026-12-19');
+    assert.equal(r.date, date, text);
+    if (!time) continue;
+    // A 12-hour clock comes back as hour and minute, still to be placed in the day.
+    const [hour, minute] = time.split(':').map(Number);
+    if (r.time) assert.equal(r.time, time, text);
+    else assert.deepEqual([r.hour, r.minute], [hour % 12, minute], text);
+  }
 });

@@ -4,8 +4,8 @@
  * resolve() is a tested port of the Python and stays as it is. This runs on the
  * normalized text just before it, and knows the day the message was written.
  */
-import { daysToIso, isoToDays, pyMod, weekday } from './calendar';
-import { EN_MONTHS, MONTHS, NUMBERS, resolve, WEEKDAYS } from './resolver';
+import { daysToIso, isoToDays, jalaliToGregorian, pyMod, weekday } from './calendar';
+import { EN_MONTHS, MONTHS, NUMBERS, parts, resolve, WEEKDAYS } from './resolver';
 
 const START = '(?<![\\p{L}\\p{N}_])';
 const END = '(?![\\p{L}\\p{N}_])';
@@ -60,6 +60,12 @@ function canonical(text: string): string {
     .join(' ');
 
   s = s
+    // Stretched letters and words typed together: "فـــردا", "فرداا", "فرداساعت".
+    .replace(/ـ/g, '')
+    .replace(word('(فردا|دیروز)ا+'), '$1')
+    .replace(word('(فردا|امروز|دیروز)(ساعت|صبح|ظهر|عصر)'), '$1 $2')
+    .replace(word('پسون ?فردا|پسین ?فردا'), 'پس فردا')
+    .replace(word('دیشب'), 'دیروز شب')
     // "4شنبه", "چارشنبه", "سشنبه"
     .replace(word('(?:یک|1)\\s*شنبه'), 'یکشنبه')
     .replace(word('(?:دو|2)\\s*شنبه'), 'دوشنبه')
@@ -72,7 +78,30 @@ function canonical(text: string): string {
     .replace(word('tonight'), 'today evening')
     .replace(word('tmrw|tmr|tomorow|tommorow|tommorrow|tomorrrow'), 'tomorrow')
     .replace(word('(هفته|ماه|سال) (?:دیگه|دیگر|ی? ?بعدی)'), '$1 بعد')
-    .replace(word('همین (هفته|ماه)'), 'این $1');
+    .replace(word('همین (هفته|ماه)'), 'این $1')
+    // "آذرماه", "دی ماه 15"
+    .replace(new RegExp(`${START}(${MONTHS.join('|')}) ?ماه (\\d{1,2})(?![\\d:])`, 'gu'), '$2 $1')
+    .replace(word(`(${MONTHS.join('|')}) ?ماه(?! (?:بعد|قبل|گذشته|آینده))`), '$1')
+    // "ساعت 7 و نیم", "ساعت یه ربع به 8"
+    .replace(
+      word(`ساعت (${NUMBER}) و (نیم|ربع)`),
+      (_m, hour: string, part: string) => `ساعت ${toNumber(hour)}:${part === 'نیم' ? '30' : '15'}`
+    )
+    .replace(word(`ساعت (?:(?:یه|یک|1) )?ربع (?:به|مانده به) (${NUMBER})`), (_m, hour: string) => {
+      const before = toNumber(hour) - 1;
+      return `ساعت ${before || 12}:45`;
+    });
+
+  // "روز بیست و پنجم", "پنجم ماه". Low ordinals after "روز" count days of a trip.
+  s = s
+    .replace(word(`روز (${alternatives(ORDINAL_DAY.keys())})`), (m, ordinal: string) =>
+      ORDINAL_DAY.get(ordinal)! > 10 ? `روز ${ORDINAL_DAY.get(ordinal)}` : m
+    )
+    .replace(
+      word(`(?:روز )?(${alternatives([...ORDINAL_DAY.keys()].filter((w) => w !== 'اول'))}) (?:این )?ماه`),
+      (_m, ordinal: string) => `روز ${ORDINAL_DAY.get(ordinal)} ماه`
+    )
+    .replace(word('(روز \\d{1,2}) ماه(?! (?:بعد|قبل|گذشته|آینده))'), '$1');
 
   // "on Wed", "Wed at 6", but not "she sat down".
   EN_DAYS.forEach((day) => {
@@ -90,7 +119,10 @@ function canonical(text: string): string {
       .replace(new RegExp(`(?<=\\d(?:st|nd|rd|th)? )${short}${END}`, 'gu'), month);
   });
   for (const [name, index] of GREGORIAN_IN_PERSIAN) {
-    s = s.replace(new RegExp(`(?<=\\d(?: ?ا?م)? )${name}${END}`, 'gu'), EN_MONTHS[index]);
+    // The minutes of a clock ("0:31 می") are not a day number. "می" also starts
+    // Persian verbs ("5 می بینمت"), so it is May only where no verb can follow.
+    const next = name === 'می' ? '(?=$| \\d| ساعت| ماه|[،,.!؟?)])' : END;
+    s = s.replace(new RegExp(`(?<=(?<![\\d:.])\\d{1,2}(?: ?ا?م)? )${name}${next}`, 'gu'), EN_MONTHS[index]);
   }
 
   return s
@@ -128,6 +160,31 @@ export function rewriteDay(text: string, referenceIso: string): string {
     return tidy(s.replace(counted[0], iso(reference + days)));
   }
 
+  if (word('پریروز', 'u').test(s)) return tidy(s.replace('پریروز', iso(reference - 2)));
+
+  // "آخر هفته" is Thursday, the start of the weekend; "اول هفته" is Saturday.
+  const ofWeek = word('(اول|آخر) هفته(?: (بعد|آینده))?', 'u').exec(s);
+  if (ofWeek) {
+    const start = reference - pyMod(weekday(reference) - 5, 7);
+    let day = start + (ofWeek[1] === 'اول' ? 0 : 5);
+    if (ofWeek[2]) day += 7;
+    else if (ofWeek[1] === 'اول' && day < reference) day += 7;
+    else if (day < reference) day = reference;
+    return tidy(s.replace(ofWeek[0], iso(day)));
+  }
+
+  // "اول ماه", "آخر ماه بعد": the first or last day of a Persian month.
+  const ofEnd = word(`(اول|آخر) (?:این )?ماه( (?:بعد|آینده))?(?! (?:${MONTHS.join('|')}))`, 'u').exec(s);
+  if (ofEnd) {
+    const [year, month, day] = parts(reference, 'jalali');
+    const firstOf = (ahead: number) =>
+      jalaliToGregorian(year + Math.floor((month - 1 + ahead) / 12), pyMod(month - 1 + ahead, 12) + 1, 1);
+    const later = ofEnd[2] ? 1 : 0;
+    const date =
+      ofEnd[1] === 'آخر' ? firstOf(1 + later) - 1 : firstOf(later || (day === 1 ? 0 : 1));
+    return tidy(s.replace(ofEnd[0], iso(date)));
+  }
+
   if (HAS_MONTH_DAY.test(s)) {
     if (HAS_YEAR.test(s)) return s;
     const { date } = resolve(s, referenceIso);
@@ -149,11 +206,20 @@ export function rewriteDay(text: string, referenceIso: string): string {
   }
 
   // "29ام": this month, or the next one once it has passed.
-  const ofMonth = new RegExp(`${START}(\\d{1,2}) ?ا?م${END}`, 'u').exec(s);
+  const ofMonth =
+    new RegExp(`${START}(\\d{1,2}) ?ا?م${END}`, 'u').exec(s) ??
+    (IS_PAST.test(s) ? null : new RegExp(`${START}روز (\\d{1,2})(?![\\d:]| ماه)`, 'u').exec(s));
   if (ofMonth && Number(ofMonth[1]) >= 1 && Number(ofMonth[1]) <= 31) {
     const here = resolve(`روز ${ofMonth[1]}`, referenceIso).date;
     const date = here && here >= referenceIso ? here : resolve(`روز ${ofMonth[1]} ماه بعد`, referenceIso).date;
     if (date) return tidy(s.replace(ofMonth[0], iso(isoToDays(date))));
+  }
+
+  // "شنبه آینده", "جمعه ی بعد": never today. "جمعه بعد از ظهر" is not one.
+  const following = word(`(${WEEKDAY}) (?:ی )?(?:آینده|بعدی?|دیگه)(?! از)`, 'u').exec(s);
+  if (following && !HAS_WEEK.test(s)) {
+    const ahead = pyMod(WEEKDAY_INDEX(following[1]) - weekday(reference), 7) || 7;
+    return tidy(s.replace(following[0], iso(reference + ahead)));
   }
 
   // A weekday on its own is the coming one. resolve() stays inside the current week.

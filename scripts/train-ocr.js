@@ -10,6 +10,12 @@
  * continues training from Tesseract's official model, and replaces the app's
  * file only if the result reads unseen lines better. The old file is kept.
  *
+ * Sentences to draw: patterns in train-ocr-lines.txt, and complete ones in
+ * train-ocr-data.txt (written by make-train-data.js). Each line is learnt once
+ * per step, so to use more of them raise --lines and --iterations together:
+ *
+ *   pnpm train --lines 60000 --iterations 100000      several hours
+ *
  * Your own examples: put a picture of ONE line of text and its exact text in
  * training/ocr/real as name.png + name.txt. They are mixed in automatically.
  *
@@ -38,8 +44,8 @@ const option = (name, fallback) => {
   return value;
 };
 const quick = args.includes('--quick');
-const ITERATIONS = option('iterations', quick ? 200 : 3000);
-const LINES = option('lines', quick ? 400 : 4000);
+const ITERATIONS = option('iterations', quick ? 200 : 9000);
+const LINES = option('lines', quick ? 400 : 12000);
 const TEST_LINES = quick ? 100 : 400;
 
 const firstExisting = (paths) => paths.find((p) => p && fs.existsSync(p));
@@ -71,7 +77,7 @@ const two = (n) => String(n).padStart(2, '0');
 
 const MONTHS = 'فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
 const DAYS = ['شنبه', 'یکشنبه', 'یک شنبه', 'دوشنبه', 'دو شنبه', 'سه شنبه', 'چهارشنبه', 'چهار شنبه', 'پنجشنبه', 'پنج شنبه', 'جمعه'];
-const RELATIVE = ['امروز', 'فردا', 'پس فردا', 'امشب', 'فردا شب', 'دیروز', 'هفته بعد', 'هفته دیگه', 'این هفته', 'ماه بعد'];
+const RELATIVE = ['امروز', 'فردا', 'پس فردا', 'پسفردا', 'فرداشب', 'دیشب', 'پریروز', 'آخر هفته', 'اول ماه', 'امشب', 'فردا شب', 'دیروز', 'هفته بعد', 'هفته دیگه', 'این هفته', 'ماه بعد'];
 const PARTS = ['صبح', 'ظهر', 'عصر', 'شب', 'بعد از ظهر'];
 const THINGS = ['جلسه', 'قرار', 'کلاس', 'نوبت دکتر', 'پرواز', 'مصاحبه', 'تولد', 'شام', 'ناهار', 'تمرین', 'امتحان', 'دندانپزشک', 'باشگاه', 'سینما', 'بلیط', 'تحویل پروژه', 'مراسم', 'پذیرش', 'سخنرانی', 'کارگاه'];
 const VERBS = ['داریم', 'بیا', 'میام', 'بریم', 'هست', 'یادت نره', 'منتظرتم', 'می بینمت', 'شروع میشه', 'باشه؟', 'خوبه؟', 'ثبت شد', 'لغو شد'];
@@ -95,7 +101,53 @@ const date = () => {
 };
 const day = () => (random() < 0.5 ? date() : pick([...DAYS, ...RELATIVE]));
 
+/** Hand-written chat lines, with a fresh day and time each time one is drawn. */
+const readLines = (name) =>
+  fs
+    .readFileSync(path.join(__dirname, name), 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+const WRITTEN = readLines('train-ocr-lines.txt');
+const COMPLETE = readLines('train-ocr-data.txt');
+const SLOTS = { day: () => fa(day()), date, time, clock: () => fa(clock()), n: () => fa(int(2, 12)) };
+const written = () => pick(WRITTEN).replace(/\{(\w+)\}/g, (_all, slot) => SLOTS[slot]());
+
+const ORDINALS = 'اول دوم سوم چهارم پنجم ششم هفتم هشتم نهم دهم یازدهم دوازدهم سیزدهم چهاردهم پانزدهم شانزدهم هفدهم هجدهم نوزدهم بیستم'.split(' ');
+ORDINALS.push(...ORDINALS.slice(0, 9).map((w) => `بیست و ${w === 'اول' ? 'یکم' : w}`), 'سی ام', 'سی و یکم');
+const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+const GREGORIAN = 'ژانویه فوریه مارس آوریل مه ژوئن ژوئیه اوت سپتامبر اکتبر نوامبر دسامبر'.split(' ');
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+/** Every way of naming a day or a time, so that training sees each at least once. */
+function everyForm() {
+  const forms = [
+    ...MONTHS.flatMap((month, i) =>
+      range(1, i < 6 ? 31 : 30).flatMap((day) => [`${day} ${month}`, `${int(1403, 1407)}/${two(i + 1)}/${two(day)}`])
+    ),
+    ...MONTHS.flatMap((month) => [`${month} ماه`, `${int(1, 29)} ${month} ماه`, `${pick(ORDINALS)} ${month}`]),
+    ...ORDINALS.flatMap((word) => [`${word} ${pick(MONTHS)}`, `روز ${word}`, `${word} ماه`]),
+    ...GREGORIAN.map((month) => `${int(1, 28)} ${month}`),
+    ...WEEKDAYS.flatMap((day) =>
+      ['', ' صبح', ' ظهر', ' عصر', ' شب', ' بعد', ' آینده', ' هفته بعد', ' این هفته', ' هفته دیگه', ' ساعت'].map(
+        (tail) => `${day}${tail}${tail === ' ساعت' ? ` ${clock()}` : ''}`
+      )
+    ),
+    ...['امروز', 'فردا', 'پس فردا', 'دیروز', 'پریروز'].flatMap((day) =>
+      ['', ' صبح', ' ظهر', ' عصر', ' شب', ' بعد از ظهر', ` ساعت ${int(1, 12)}`].map((tail) => `${day}${tail}`)
+    ),
+    ...range(1, 30).flatMap((n) => [`${n} روز دیگه`, `روز ${n}`, `${n}ام`]),
+    ...range(1, 8).flatMap((n) => [`${n} هفته دیگه`, `${n} ماه بعد`]),
+    ...range(1, 12).flatMap((n) => [`ساعت ${n} و نیم`, `ساعت ${n} و ربع`, `ساعت یه ربع به ${n}`]),
+    ...range(0, 23).flatMap((hour) => range(0, 11).map((m) => `ساعت ${two(hour)}:${two(m * 5)}`)),
+  ];
+  return forms.map((form) => `${fa(form)}${random() < 0.4 ? ` ${pick(VERBS)}` : ''}`);
+}
+
 function sentence() {
+  const source = random();
+  if (source < 0.3) return written();
+  if (source < 0.6) return pick(COMPLETE);
   return pick([
     () => `${day()} ${time()} ${pick(THINGS)} ${pick(VERBS)}`,
     () => `${pick(THINGS)} ${day()} ${time()}`,
@@ -167,7 +219,8 @@ function cutLine(grey, width, top, height) {
   return { pixels, width: w, height: h };
 }
 
-async function drawLines(count, folder) {
+/** Draws `count` lines: the `first` texts, then random sentences. */
+async function drawLines(count, folder, first = []) {
   const jimp = require('jimp-compact');
   fs.mkdirSync(folder, { recursive: true });
   const samples = [];
@@ -176,7 +229,7 @@ async function drawLines(count, folder) {
 
   for (let start = 0; start < count; start += PER_PAGE) {
     const lines = Array.from({ length: Math.min(PER_PAGE, count - start) }, () => ({
-      text: sentence(),
+      text: first.shift() ?? sentence(),
       font: pick(FONTS),
       size: int(12, 21),
       weight: pick([400, 400, 400, 500, 700]),
@@ -372,7 +425,7 @@ async function main() {
   const test = await drawLines(TEST_LINES, path.join(RUN, 'test'));
   seed = (Date.now() % 2147483646) + 1;
   const testTexts = new Set(test.map((sample) => sample.text));
-  const drawn = (await drawLines(LINES, path.join(RUN, 'train'))).filter((s) => !testTexts.has(s.text));
+  const drawn = (await drawLines(LINES, path.join(RUN, 'train'), quick ? [] : everyForm())).filter((s) => !testTexts.has(s.text));
   const real = await readRealLines();
   if (real.length) console.log(`  plus ${real.length} of your own lines`);
 

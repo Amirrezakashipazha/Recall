@@ -8,6 +8,9 @@
 #                                    next version code picked automatically
 #   pnpm apk:prod -VersionCode 25    same, with a version code you choose
 #
+# Every build gets the next version code, and its file name ends with it, e.g.
+# app-production-arm64-v8a-v21.apk. Older APKs are kept.
+#
 # -Production signs with the key named in credentials.json. Both are local and
 # ignored by git: back them up, updates must be signed with the same key.
 # The last version code used is kept in android-version-code.txt.
@@ -22,12 +25,33 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+# Checked first: without Docker the build otherwise fails with no explanation.
+$dockerReady = $false
+if (Get-Command docker.exe -ErrorAction SilentlyContinue) {
+    $ErrorActionPreference = "Continue"
+    docker.exe version --format "{{.Server.Version}}" 2>&1 | Out-Null
+    $dockerReady = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = "Stop"
+    if (-not $dockerReady) {
+        Write-Host "Docker is installed but not running. Open Docker Desktop, wait until it says 'Engine running', then try again."
+    }
+}
+else {
+    Write-Host "Docker is not installed on this computer. Install Docker Desktop, restart the terminal, then try again."
+}
+if (-not $dockerReady) { exit 1 }
+
 $env:DOCKER_BUILDKIT = "1"
 
-$buildArgs = @()
-$apk = "app-release.apk"
-$built = "app-release.apk"
 $versionFile = "android-version-code.txt"
+# Counted locally, for every kind of build: one above the last successful one.
+if ($VersionCode -lt 1) {
+    $VersionCode = [int](Get-Content $versionFile -TotalCount 1) + 1
+}
+
+$buildArgs = @("--build-arg", "VERSION_CODE=$VersionCode")
+$apk = "app-release-v$VersionCode.apk"
+$built = "app-release.apk"
 
 if ($Production) {
     if (-not (Test-Path "credentials.json")) {
@@ -36,10 +60,6 @@ if ($Production) {
     $keystore = (Get-Content "credentials.json" -Raw | ConvertFrom-Json).android.keystore
     if (-not (Test-Path $keystore.keystorePath)) {
         throw "Keystore not found: $($keystore.keystorePath)"
-    }
-    # Counted locally: one above the last successful production build.
-    if ($VersionCode -lt 1) {
-        $VersionCode = [int](Get-Content $versionFile) + 1
     }
     Write-Host "Production build, version code $VersionCode"
     if (-not (Test-Path ".env")) {
@@ -51,9 +71,8 @@ if ($Production) {
     $env:KEY_ALIAS = $keystore.keyAlias
     $env:KEY_PASS = $keystore.keyPassword
 
-    $buildArgs = @(
+    $buildArgs += @(
         "--build-arg", "ABIS=arm64-v8a",
-        "--build-arg", "VERSION_CODE=$VersionCode",
         "--build-arg", "UPDATE_CHANNEL=production",
         "--build-arg", "SIGN_ID=$((Get-FileHash $keystore.keystorePath).Hash)",
         "--secret", "id=keystore,src=$($keystore.keystorePath)",
@@ -61,19 +80,20 @@ if ($Production) {
         "--secret", "id=key_alias,env=KEY_ALIAS",
         "--secret", "id=key_pass,env=KEY_PASS"
     )
-    $apk = "app-production-arm64-v8a.apk"
+    $apk = "app-production-arm64-v8a-v$VersionCode.apk"
 }
 
 if ($Dev) {
-    $buildArgs = @("--build-arg", "VARIANT=debug", "--build-arg", "ABIS=arm64-v8a")
-    $apk = $built = "app-debug.apk"
+    $buildArgs += @("--build-arg", "VARIANT=debug", "--build-arg", "ABIS=arm64-v8a")
+    $built = "app-debug.apk"
+    $apk = "app-debug-v$VersionCode.apk"
 }
 
 # Built into a scratch folder first so one variant never overwrites the other.
 $staging = "build-output\.staging-$apk"
 
 try {
-    docker build `
+    docker.exe build `
         @buildArgs `
         --target export `
         --output "type=local,dest=./$staging" `
@@ -92,6 +112,6 @@ if ($exitCode -ne 0) {
 
 Move-Item "$staging\$built" "build-output\$apk" -Force
 Remove-Item $staging -Recurse -Force
-if ($Production) { Set-Content $versionFile $VersionCode }
+Set-Content $versionFile $VersionCode
 
 Write-Host "APK ready at $root\build-output\$apk"

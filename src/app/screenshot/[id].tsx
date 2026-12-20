@@ -9,7 +9,7 @@ import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
-import { formatFullDateTime, localizeNumber } from '@/localization/datetime';
+import { formatFullDateTime, localizeNumber, localizeTitle } from '@/localization/datetime';
 import { runSuggestedAction } from '@/services/actions';
 import { screenshotRepository } from '@/services/database';
 import { describeDay, resolveAttention } from '@/services/intent';
@@ -55,7 +55,7 @@ export default function ScreenshotDetailScreen() {
       <Header onBack={() => router.back()} t={t} isRTL={isRTL} />
 
       <View className="px-5 pt-2">
-        <Text variant="title">{record.title ?? t('screenshotDetail.fallbackTitle')}</Text>
+        <Text variant="title">{record.title ? localizeTitle(record.title, language) : t('screenshotDetail.fallbackTitle')}</Text>
         <Text variant="footnote" tone="tertiary" className="mt-2">
           {[
             record.category ? t(`categories.${record.category}`) : null,

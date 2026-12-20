@@ -68,6 +68,9 @@ export interface ScreenshotMonitorModule {
   readonly isAvailable: boolean;
 
   start(): Promise<void>;
+  /** Keeps detecting while the app is closed, with a permanent notification. Android only. */
+  startWatching(title: string, text: string): Promise<void>;
+  stopWatching(): Promise<void>;
   stop(): Promise<void>;
 
   getStatus(): Promise<ScreenshotMonitorStatus>;

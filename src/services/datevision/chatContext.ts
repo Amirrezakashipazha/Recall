@@ -20,6 +20,8 @@ export interface ChatContext {
 const CHAT_UI = [
   /^(?:last seen|آخرین بازدید|pinned message|پیام سنجاق|پیام پین)/,
   /^(?:saved messages|پیام های ذخیره)/,
+  // The message box's placeholder, with its icons read as stray characters.
+  /پیام خود را/,
   /^\W*(?:message|type a message|write a message|imessage|online|typing)\W*$/,
   /^[^\p{L}]*(?:پیام|پیام بنویسید|نوشتن پیام|پیام\.\.\.|آنلاین|در حال نوشتن)[^\p{L}]*$/u,
 ];
