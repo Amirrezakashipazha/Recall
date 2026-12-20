@@ -4,6 +4,7 @@ import type {
   ScreenshotMonitorEvents,
   ScreenshotMonitorModule,
   ScreenshotMonitorStatus,
+  ScreenshotQuestion,
   Subscription,
 } from './ScreenshotMonitor.types';
 import {
@@ -50,6 +51,17 @@ class ScreenshotMonitorFacade implements ScreenshotMonitorModule {
 
   async stopWatching(): Promise<void> {
     await this.module?.stopWatching?.();
+  }
+
+  async showQuestion(question: ScreenshotQuestion): Promise<boolean> {
+    if (!this.module?.showQuestion) return false;
+    const { assetId, channelId, title, yes, no, rtl } = question;
+    await this.module.showQuestion(assetId, channelId, title, yes, no, rtl);
+    return true;
+  }
+
+  async dismissQuestion(assetId: string): Promise<void> {
+    await this.module?.dismissQuestion?.(assetId);
   }
 
   async getStatus(): Promise<ScreenshotMonitorStatus> {

@@ -1,9 +1,11 @@
+import ScreenshotMonitor from '@modules/screenshot-monitor';
 import { isRunningInExpoGo } from 'expo';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
 import { formatClock, localizeTitle } from '@/localization/datetime';
 import { translate } from '@/localization/i18n';
+import { isRTLLanguage } from '@/localization/languages';
 import { keyValueStore } from '@/services/database';
 import { describeMoment } from '@/services/intent';
 import { log } from '@/services/logger';
@@ -147,6 +149,17 @@ class ExpoNotificationService implements NotificationService {
         lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
       });
     }
+    // Android hides ordinary buttons until the notification is expanded.
+    const shown = await ScreenshotMonitor.showQuestion({
+      assetId: record.assetId,
+      channelId: ASK_CHANNEL_ID,
+      title: translate(language, 'ask.title'),
+      yes: translate(language, 'ask.yes'),
+      no: translate(language, 'ask.no'),
+      rtl: isRTLLanguage(language),
+    });
+    if (shown) return;
+
     await Notifications.setNotificationCategoryAsync(ASK_CATEGORY, [
       {
         identifier: ACTION_YES,
@@ -174,6 +187,7 @@ class ExpoNotificationService implements NotificationService {
   }
 
   async dismissQuestion(assetId: string): Promise<void> {
+    await ScreenshotMonitor.dismissQuestion(assetId);
     await Notifications.dismissNotificationAsync(ASK_PREFIX + assetId);
   }
 

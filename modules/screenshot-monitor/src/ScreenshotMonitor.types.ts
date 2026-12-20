@@ -63,6 +63,15 @@ export type ScreenshotMonitorEventName = keyof ScreenshotMonitorEvents;
 
 export type Subscription = { remove(): void };
 
+export interface ScreenshotQuestion {
+  assetId: string;
+  channelId: string;
+  title: string;
+  yes: string;
+  no: string;
+  rtl: boolean;
+}
+
 export interface ScreenshotMonitorModule {
   /** `true` when the native module is linked into this binary. */
   readonly isAvailable: boolean;
@@ -71,6 +80,12 @@ export interface ScreenshotMonitorModule {
   /** Keeps detecting while the app is closed, with a permanent notification. Android only. */
   startWatching(title: string, text: string): Promise<void>;
   stopWatching(): Promise<void>;
+  /**
+   * Android only: posts a question with its buttons visible while collapsed.
+   * Resolves `false` where that is not available.
+   */
+  showQuestion(question: ScreenshotQuestion): Promise<boolean>;
+  dismissQuestion(assetId: string): Promise<void>;
   stop(): Promise<void>;
 
   getStatus(): Promise<ScreenshotMonitorStatus>;
