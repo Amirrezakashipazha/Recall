@@ -106,8 +106,13 @@
     "sectionRecall": "Recall",
     "automaticDetection": "Automatic screenshot detection",
     "automaticDetectionDetail": "Finds new screenshots without you doing anything.",
+    "sectionNewScreenshots": "New screenshots",
+    "analyseAlways": "Always analyse",
+    "analyseAlwaysDetail": "Every new screenshot is analysed without asking.",
+    "analyseAsk": "Ask me first",
+    "analyseAskDetail": "You choose for each screenshot. “No” leaves it out of Recall; the picture stays in your gallery.",
     "notifications": "Notifications",
-    "notificationsDetail": "Only for time-sensitive things, at most a few a day.",
+    "notificationsDetail": "Questions about new screenshots, and time-sensitive things at most a few a day.",
     "notificationsOffTitle": "Notifications are off",
     "notificationsOffBody": "Turn them on for Recall in your device settings.",
     "sensitiveProtection": "Sensitive content protection",
@@ -239,6 +244,7 @@
   "screenshotRow": {
     "keptPrivate": "Kept private on this device",
     "organising": "Organising…",
+    "awaiting": "Waiting for your answer",
     "failed": "Could not be analysed — will retry",
     "newScreenshot": "New screenshot",
     "screenshot": "Screenshot"
@@ -275,8 +281,17 @@
     "replyBody": "This looks like something you may want to reply to."
   },
 
+  "ask": {
+    "channel": "New screenshots",
+    "section": "New screenshots",
+    "title": "Analyse this screenshot?",
+    "body": "Taken at {{time}}",
+    "yes": "Analyse",
+    "no": "No"
+  },
+
   "watching": {
     "title": "Recall is watching for screenshots",
-    "body": "New screenshots are analysed on this phone."
+    "body": "Everything is analysed on this phone."
   }
 }

@@ -127,6 +127,8 @@ export interface PrivacyResult {
 // ---------------------------------------------------------------- persistence
 
 export type ScreenshotStatus =
+  /** Found, but the user has not yet said whether to analyse it. */
+  | 'awaiting'
   | 'pending'
   | 'processing'
   | 'analyzed'
@@ -195,6 +197,8 @@ export interface PauseState {
 
 export interface RecallSettings {
   automaticDetection: boolean;
+  /** Ask about each new screenshot instead of analysing it straight away. */
+  askBeforeAnalysing: boolean;
   notifications: boolean;
   sensitiveContentProtection: boolean;
   cloudSync: boolean;

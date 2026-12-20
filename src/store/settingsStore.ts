@@ -12,6 +12,7 @@ const STORAGE_KEY = 'settings.v1';
 
 const DEFAULTS: RecallSettings = {
   automaticDetection: true,
+  askBeforeAnalysing: true,
   notifications: true,
   sensitiveContentProtection: true,
   cloudSync: false,
@@ -90,6 +91,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 export function currentSettings(): RecallSettings {
   const {
     automaticDetection,
+    askBeforeAnalysing,
     notifications,
     sensitiveContentProtection,
     cloudSync,
@@ -99,6 +101,7 @@ export function currentSettings(): RecallSettings {
   } = useSettingsStore.getState();
   return {
     automaticDetection,
+    askBeforeAnalysing,
     notifications,
     sensitiveContentProtection,
     cloudSync,

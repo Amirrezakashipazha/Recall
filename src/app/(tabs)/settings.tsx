@@ -19,7 +19,6 @@ import { notificationService } from '@/services/notifications/notificationServic
 import ScreenshotMonitor from '@modules/screenshot-monitor';
 import { useLibraryStore } from '@/store/libraryStore';
 import { describePause, useSettingsStore, type PauseOption } from '@/store/settingsStore';
-import type { Language } from '@/types';
 
 export default function SettingsScreen() {
   const settings = useSettingsStore();
@@ -81,13 +80,30 @@ export default function SettingsScreen() {
         />
       </Group>
 
+      <SectionHeader title={t('settings.sectionNewScreenshots')} />
+      <Group>
+        <ChoiceRow
+          label={t('settings.analyseAlways')}
+          detail={t('settings.analyseAlwaysDetail')}
+          selected={!settings.askBeforeAnalysing}
+          onSelect={() => void settings.update({ askBeforeAnalysing: false })}
+        />
+        <Separator className="ms-5" />
+        <ChoiceRow
+          label={t('settings.analyseAsk')}
+          detail={t('settings.analyseAskDetail')}
+          selected={settings.askBeforeAnalysing}
+          onSelect={() => void settings.update({ askBeforeAnalysing: true })}
+        />
+      </Group>
+
       <SectionHeader title={t('settings.language')} />
       <Group>
         {LANGUAGES.map((code, index) => (
           <View key={code}>
             {index > 0 ? <Separator className="ms-5" /> : null}
-            <LanguageRow
-              code={code}
+            <ChoiceRow
+              label={LANGUAGE_META[code].nativeLabel}
               selected={code === language}
               onSelect={() => void settings.setLanguage(code)}
             />
@@ -276,19 +292,26 @@ function SwitchRow({
   );
 }
 
-function LanguageRow({
-  code,
+function ChoiceRow({
+  label,
+  detail,
   selected,
   onSelect,
 }: {
-  code: Language;
+  label: string;
+  detail?: string;
   selected: boolean;
   onSelect: () => void;
 }) {
   return (
     <Touchable onPress={onSelect} className="flex-row items-center gap-4 px-5 py-4">
       <View className="flex-1">
-        <Text variant="body">{LANGUAGE_META[code].nativeLabel}</Text>
+        <Text variant="body">{label}</Text>
+        {detail ? (
+          <Text variant="footnote" tone="tertiary" className="mt-1">
+            {detail}
+          </Text>
+        ) : null}
       </View>
       {selected ? (
         <Text variant="callout" tone="accent" className="font-medium">

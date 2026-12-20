@@ -1,11 +1,13 @@
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { Platform } from 'react-native';
 
 import { getTesseractOcr, type OcrResult } from '@modules/tesseract-ocr';
 import { analyseRows, type OcrRow } from '@/services/datevision/analyse';
 import { readChatContext } from '@/services/datevision/chatContext';
 import { rewriteDay } from '@/services/datevision/dayWording';
+import { retryLines, type Region } from '@/services/datevision/lineRetry';
 import { mergePersian } from '@/services/datevision/mergePersian';
 import { nerEntities } from '@/services/datevision/nerRuntime';
 import { shareDay } from '@/services/datevision/shareDay';
@@ -84,6 +86,22 @@ async function readText(
   throw new PermanentAIError('Tesseract OCR module is not linked');
 }
 
+/** Reads one part of the screenshot again, at another size. */
+async function rereadRegion(uri: string, region: Region, scale: number): Promise<string[]> {
+  const context = ImageManipulator.manipulate(uri);
+  context.crop({ originX: region.left, originY: region.top, width: region.width, height: region.height });
+  context.resize({ width: Math.round(region.width * scale) });
+  const rendered = await context.renderAsync();
+  const part = await rendered.saveAsync({ format: SaveFormat.PNG, base64: canUseDevOcr });
+  try {
+    const { base64, width, height } = part;
+    const { readings } = await readText(part.uri, { base64, width, height }, () => {});
+    return mergePersian(readings[0], readings[1]).map((line) => line.text);
+  } finally {
+    await FileSystem.deleteAsync(part.uri, { idempotent: true }).catch(() => {});
+  }
+}
+
 /**
  * DateVision fully on the phone: Tesseract OCR + date resolver, no network.
  * The one exception is Expo Go during development, see devOcr.ts.
@@ -107,18 +125,32 @@ class DatevisionLocalService implements ScreenshotAIService {
     });
     step(`OCR found ${rows.length} lines`);
     for (const [, text] of rows.slice(0, 5)) step(`  “${String(text).slice(0, 80)}”`);
-    const referenceIso = localDate(context.capturedAt ?? Date.now());
+    const captured = new Date(context.capturedAt ?? Date.now());
+    const referenceIso = localDate(captured.getTime());
     const chat = readChatContext(rows, result.width, referenceIso);
     if (chat.isChat) step('chat screen: ignoring the times messages were sent');
-    const read = await analyseRows(chat.rows, {
+    const clearRows = await retryLines(chat.rows, {
+      width: result.width,
+      height: result.height,
+      referenceIso,
+      isChat: chat.isChat,
+      reread: (region, scale) => rereadRegion(uri, region, scale),
+      step,
+    });
+    const read = await analyseRows(clearRows, {
       imageWidth: result.width,
       referenceIso,
       separators: chat.separator,
       rewrite: rewriteDay,
       entities: (t) => nerEntities(t).catch(() => []),
     });
-    const analysed = shareDay(read, chat.rows, chat.isChat);
-    const analysis = toAnalysis(analysed, referenceIso);
+    const analysed = shareDay(read, clearRows, chat.isChat);
+    const capturedMinutes = captured.getHours() * 60 + captured.getMinutes();
+    const analysis = toAnalysis(
+      analysed,
+      referenceIso,
+      (r) => (r.bbox && chat.sentAt(r.bbox)) ?? (r.date === referenceIso ? capturedMinutes : undefined)
+    );
     step(`taken on ${referenceIso}; found ${analysis.title}`);
     step(`date reading: ${analysed.status}`);
     log.debug('ai', `datevision(local) ${rows.length} lines → ${analysed.status}`);

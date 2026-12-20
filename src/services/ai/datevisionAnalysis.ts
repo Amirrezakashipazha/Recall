@@ -12,6 +12,7 @@ interface DatevisionReading {
   raw_text?: string;
   normalized_text?: string;
   reference_date?: string;
+  bbox?: number[][];
 }
 
 /** Top-level response: either one reading, or `candidates` when ambiguous. */
@@ -35,14 +36,22 @@ function toDueAt(date: string, time: string): string | undefined {
  * 8 to 11 is read as morning, 12 as noon and 1 to 7 as afternoon. "06:40" is
  * not ambiguous: only a 24-hour clock is written with a leading zero.
  */
-function likelyTime(candidates: string[] = [], text = ''): string | undefined {
+function likelyTime(candidates: string[] = [], text = '', writtenAt?: number): string | undefined {
   const padded = /(?<!\d)0\d:\d{2}(?!\d)/.exec(text)?.[0];
   if (padded && candidates.includes(padded)) return padded;
-  return candidates.find((time) => {
+  const likely = candidates.find((time) => {
     const hour = Number(time.split(':')[0]);
     return hour >= 8 && hour < 20;
   });
+  // "Today at 9", written at 20:46, is 21:00.
+  if (writtenAt === undefined || !likely || minutesOf(likely) >= writtenAt) return likely;
+  return candidates.find((time) => minutesOf(time) >= writtenAt) ?? likely;
 }
+
+const minutesOf = (time: string) => {
+  const [hour, minute] = time.split(':').map(Number);
+  return hour * 60 + minute;
+};
 
 function unique<T>(values: (T | null | undefined)[]): T[] {
   return [...new Set(values.filter((v): v is T => v != null && v !== ''))];
@@ -54,11 +63,24 @@ function unique<T>(values: (T | null | undefined)[]): T[] {
  * DateVision only reads dates and times, so this is a partial analysis: the
  * category is `events` when a date was found, and the one suggested action is
  * "add to calendar" — offered only when both a date and an exact time exist.
+ *
+ * `writtenAt` gives the minute of the day a reading was written, when known.
  */
-export function toAnalysis(response: DatevisionResponse, todayIso = ''): ScreenshotAnalysis {
+export function toAnalysis(
+  response: DatevisionResponse,
+  todayIso = '',
+  writtenAt: (reading: DatevisionReading) => number | undefined = () => undefined
+): ScreenshotAnalysis {
   const all = (response.candidates?.length ? response.candidates : [response]).map((r) => ({
     ...r,
-    time: r.time ?? likelyTime(r.time_candidates, r.normalized_text),
+    time:
+      r.time ??
+      likelyTime(
+        r.time_candidates,
+        r.normalized_text,
+        // Only a plan for the day it was written on can already have passed.
+        saysDay(r) && r.date === r.reference_date ? writtenAt(r) : undefined
+      ),
   }));
   // The reading that names both a day and a time is the one to act on.
   const timed = all.filter((r) => r.date && r.time);

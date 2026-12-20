@@ -36,13 +36,15 @@ export function resolveAttention(
   capturedAt: number,
   language: Language = 'en'
 ): AttentionVerdict {
-  const dueAt = earliestMoment(analysis, capturedAt);
+  const moment = earliestMoment(analysis, capturedAt);
+  const dueAt = moment?.at;
   const intent = analysis.likelyIntent ?? '';
   const actionable = ACTIONABLE_INTENTS.has(intent);
 
-  if (dueAt) {
-    const untilDue = dueAt - Date.now();
-    const detail = describeMoment(dueAt, language);
+  if (moment && dueAt) {
+    // A day without a time lasts until it ends, and is not shown as 00:00.
+    const untilDue = dueAt + (moment.day ? DAY : 0) - Date.now();
+    const detail = moment.day ? describeDay(moment.day, language) : describeMoment(dueAt, language);
 
     // Already passed — nothing to chase.
     if (untilDue < -HOUR) {
@@ -76,26 +78,30 @@ export function resolveAttention(
   return { needsAttention: false, priority: 'none' };
 }
 
+/** A point in time, or a whole day when no time was found for it. */
+interface Moment {
+  at: number;
+  day?: string;
+}
+
 /** Earliest concrete moment referenced by the analysis, if any. */
-function earliestMoment(analysis: ScreenshotAnalysis, capturedAt: number): number | undefined {
-  const candidates: number[] = [];
+function earliestMoment(analysis: ScreenshotAnalysis, capturedAt: number): Moment | undefined {
+  const candidates: Moment[] = [];
 
   for (const action of analysis.suggestedActions) {
     const parsed = parseIso(action.dueAt);
-    if (parsed) candidates.push(parsed);
+    if (parsed) candidates.push({ at: parsed });
   }
 
   const times = analysis.entities.times ?? [];
   for (const date of analysis.entities.dates ?? []) {
     const parsed = parseIso(times.length ? `${date}T${padTime(times[0])}:00` : date);
-    if (parsed) candidates.push(parsed);
+    if (parsed) candidates.push({ at: parsed, day: !times.length && isBareDate(date) ? date : undefined });
   }
 
   // Anything before the screenshot was taken is a reference, not an appointment.
-  const future = candidates.filter((value) => value >= capturedAt - DAY);
-  if (!future.length) return undefined;
-
-  return Math.min(...future);
+  const future = candidates.filter(({ at }) => at >= capturedAt - DAY);
+  return future.sort((a, b) => a.at - b.at)[0];
 }
 
 function isBareDate(value: string): boolean {

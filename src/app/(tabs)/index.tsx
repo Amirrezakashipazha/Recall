@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, RefreshControl, View } from 'react-native';
 
+import { AnalyseQuestions } from '@/components/analyse-questions';
 import { AttentionCard } from '@/components/attention-card';
 import { CollectionTile } from '@/components/collection-tile';
 import { DeleteAllButton } from '@/components/delete-all-button';
@@ -83,6 +84,8 @@ export default function HomeScreen() {
   }, [refresh, router, t, uploading]);
 
   const collections = CollectionOrder.filter((category) => (counts[category] ?? 0) > 0);
+  // The ones still waiting for an answer are already shown above the list.
+  const organised = recent.filter((record) => record.status !== 'awaiting');
   const pauseLabel = describePause(pause, language);
 
   return (
@@ -146,6 +149,8 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
+      <AnalyseQuestions />
+
       {attention.length ? (
         <>
           <SectionHeader title={t('home.needsAttention')} />
@@ -180,8 +185,8 @@ export default function HomeScreen() {
         }
       />
 
-      {recent.length ? (
-        recent
+      {organised.length ? (
+        organised
           .slice(0, 8)
           .map((record) => (
             <ScreenshotRow
