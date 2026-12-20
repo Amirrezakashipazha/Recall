@@ -3,6 +3,7 @@ import * as TaskManager from 'expo-task-manager';
 
 import { getDatabase } from '@/services/database';
 import { log } from '@/services/logger';
+import { notificationService } from '@/services/notifications/notificationService';
 import { screenshotMonitorService, screenshotQueue } from '@/services/screenshots';
 import { syncService } from '@/services/sync/syncService';
 import { useLibraryStore } from '@/store/libraryStore';
@@ -27,6 +28,16 @@ TaskManager.defineTask(BACKGROUND_TASK, async () => {
   } catch (error) {
     log.error('background', 'catch-up task failed', error);
     return BackgroundTask.BackgroundTaskResult.Failed;
+  }
+});
+
+notificationService.listenForAnswers(async (assetId, analyse) => {
+  try {
+    await getDatabase();
+    if (!useSettingsStore.getState().hydrated) await useSettingsStore.getState().hydrate();
+    await screenshotQueue.answer(assetId, analyse);
+  } catch (error) {
+    log.error('background', 'could not apply the answer about a screenshot', error);
   }
 });
 

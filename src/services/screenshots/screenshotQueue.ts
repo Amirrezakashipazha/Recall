@@ -1,14 +1,18 @@
+import ScreenshotMonitor from '@modules/screenshot-monitor';
 import * as Crypto from 'expo-crypto';
 
 import { jobRepository, screenshotRepository } from '@/services/database';
 import { log } from '@/services/logger';
+import { notificationService } from '@/services/notifications/notificationService';
 import { currentSettings, isPaused } from '@/store/settingsStore';
 import type { ScreenshotAsset, ScreenshotJobStatus } from '@/types';
 
 import { isRetryable, processJob, retryDelayMs } from './processingPipeline';
-import { trace } from './trace';
+import { clearTrace, trace } from './trace';
 
 const MAX_RETRIES = 4;
+/** A long catch-up must not fill the notification shade; the rest wait in Inbox. */
+const MAX_QUESTIONS_AT_ONCE = 3;
 /** A job stuck in `processing` this long was orphaned by a process kill. */
 const STALE_PROCESSING_MS = 5 * 60_000;
 
@@ -31,6 +35,7 @@ class ScreenshotQueue {
   private listeners = new Set<Listener>();
   private draining: Promise<void> | null = null;
   private wakeRequested = false;
+  private answering = new Map<string, Promise<void>>();
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
@@ -38,11 +43,13 @@ class ScreenshotQueue {
   }
 
   /**
-   * Records a detected screenshot and schedules its analysis.
+   * Records a detected screenshot, then schedules its analysis or, when the
+   * user wants to be asked first, asks.
    * Safe to call repeatedly for the same asset — the second call is a no-op.
    */
-  async enqueue(asset: ScreenshotAsset): Promise<boolean> {
+  async enqueue(asset: ScreenshotAsset, notify = true): Promise<boolean> {
     const now = Date.now();
+    const ask = currentSettings().askBeforeAnalysing;
 
     const { record, created } = await screenshotRepository.insertIfAbsent({
       id: Crypto.randomUUID(),
@@ -55,10 +62,24 @@ class ScreenshotQueue {
       byteSize: asset.byteSize ?? null,
       createdAt: asset.createdAt,
       detectedAt: now,
+      status: ask ? 'awaiting' : 'pending',
     });
 
     if (!created && record.status !== 'failed') {
       return false;
+    }
+
+    if (created && ask) {
+      trace(asset.id, 'waiting for your answer');
+      // The stored row now remembers it, so the detector need not report it again.
+      await ScreenshotMonitor.markProcessed(asset.id);
+      this.emit({ type: 'enqueued', assetId: asset.id });
+      if (notify) {
+        await notificationService
+          .askToAnalyse(record)
+          .catch((error) => log.warn('queue', 'could not ask about a screenshot', error));
+      }
+      return true;
     }
 
     const { created: jobCreated } = await jobRepository.enqueue({
@@ -80,10 +101,43 @@ class ScreenshotQueue {
 
   async enqueueMany(assets: ScreenshotAsset[]): Promise<number> {
     let added = 0;
-    for (const asset of assets) {
-      if (await this.enqueue(asset)) added++;
+    for (const [index, asset] of assets.entries()) {
+      // Oldest first, so the last few are the newest.
+      const notify = index >= assets.length - MAX_QUESTIONS_AT_ONCE;
+      if (await this.enqueue(asset, notify)) added++;
     }
     return added;
+  }
+
+  /**
+   * The user's reply to "analyse this screenshot?". Resolves once the analysis
+   * is done. One tap can arrive twice (listener and background task), and both
+   * then wait for the same work.
+   */
+  answer(assetId: string, analyse: boolean): Promise<void> {
+    const running = this.answering.get(assetId);
+    if (running) return running;
+
+    const work = this.applyAnswer(assetId, analyse).finally(() => this.answering.delete(assetId));
+    this.answering.set(assetId, work);
+    return work;
+  }
+
+  private async applyAnswer(assetId: string, analyse: boolean): Promise<void> {
+    await notificationService.dismissQuestion(assetId).catch(() => undefined);
+
+    const record = await screenshotRepository.findByAssetId(assetId);
+    if (record?.status !== 'awaiting') return;
+
+    if (analyse) {
+      await this.rerun(assetId);
+      await this.drain();
+      return;
+    }
+
+    await screenshotRepository.remove(record.id);
+    await clearTrace(assetId);
+    this.emit({ type: 'settled', assetId });
   }
 
   /**

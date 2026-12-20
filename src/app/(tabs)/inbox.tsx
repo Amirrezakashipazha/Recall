@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
+import { AnalyseQuestions } from '@/components/analyse-questions';
 import { AttentionCard } from '@/components/attention-card';
 import { DeleteAllButton } from '@/components/delete-all-button';
 import { ScreenshotRow } from '@/components/screenshot-row';
@@ -23,6 +24,7 @@ export default function InboxScreen() {
   const { t, language } = useTranslation();
 
   const attention = useLibraryStore((state) => state.attention);
+  const awaiting = useLibraryStore((state) => state.awaiting);
   const recent = useLibraryStore((state) => state.recent);
   const refresh = useLibraryStore((state) => state.refresh);
   const resolveAttentionFor = useLibraryStore((state) => state.resolveAttention);
@@ -76,6 +78,8 @@ export default function InboxScreen() {
         ) : null}
       </View>
 
+      <AnalyseQuestions />
+
       {attention.length ? (
         <>
           <SectionHeader title={t('inbox.needsDecision')} />
@@ -122,7 +126,7 @@ export default function InboxScreen() {
         </>
       ) : null}
 
-      {!attention.length && failed === 0 ? (
+      {!awaiting.length && !attention.length && failed === 0 ? (
         <EmptyState title={t('inbox.emptyTitle')} body={t('inbox.emptyBody')} />
       ) : null}
     </Screen>

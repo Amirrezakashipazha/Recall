@@ -12,6 +12,8 @@ const RECENT_LIMIT = 60;
 interface LibraryState {
   recent: ScreenshotRecord[];
   attention: ScreenshotRecord[];
+  /** New screenshots the user has not yet said yes or no to. */
+  awaiting: ScreenshotRecord[];
   countsByCategory: Record<string, number>;
   organizedToday: number;
   loading: boolean;
@@ -62,6 +64,7 @@ async function removeRecord(id: string): Promise<void> {
 export const useLibraryStore = create<LibraryState>((set, get) => ({
   recent: [],
   attention: [],
+  awaiting: [],
   countsByCategory: {},
   organizedToday: 0,
   loading: false,
@@ -94,9 +97,10 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
   async refresh() {
     set({ loading: true });
     try {
-      const [recent, attention, countsByCategory, organizedToday] = await Promise.all([
+      const [recent, attention, awaiting, countsByCategory, organizedToday] = await Promise.all([
         screenshotRepository.list({ limit: RECENT_LIMIT }),
         screenshotRepository.list({ needsAttention: true, limit: 20 }),
+        screenshotRepository.list({ statuses: ['awaiting'], limit: 50 }),
         screenshotRepository.countsByCategory(),
         screenshotRepository.countCreatedSince(startOfToday()),
       ]);
@@ -104,6 +108,7 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
       set({
         recent,
         attention,
+        awaiting,
         countsByCategory,
         organizedToday,
         loading: false,

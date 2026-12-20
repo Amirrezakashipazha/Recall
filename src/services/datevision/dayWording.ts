@@ -92,6 +92,7 @@ function canonical(text: string): string {
   s = s
     // Stretched letters and words typed together: "فـــردا", "فرداا", "فرداساعت".
     .replace(/ـ/g, '')
+    .replace(word('ساغع?ت'), 'ساعت')
     .replace(word('(فردا|دیروز)ا+'), '$1')
     .replace(word('(فردا|امروز|دیروز)(ساعت|صبح|ظهر|عصر)'), '$1 $2')
     .replace(word('پسون ?فردا|پسین ?فردا'), 'پس فردا')

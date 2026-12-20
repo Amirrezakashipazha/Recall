@@ -12,6 +12,8 @@ User takes a normal screenshot
         ↓
 Recall discovers it            (native MediaStore / PhotoKit observer)
         ↓
+Asks "Analyse this screenshot?" (can be turned off in Settings)
+        ↓
 Privacy pre-check              (on device, before anything is uploaded)
         ↓
 AI analyses it                 (on the phone: Tesseract OCR and date reading)
@@ -189,7 +191,11 @@ that lands, treat sensitive-content protection as partial, not a guarantee.
 
 ## Notifications
 
-Recall interrupts rarely: at most a handful a day, never twice within 20
+Recall asks about each new screenshot, with **Analyse** and **No** buttons that
+work while the app is closed. Unanswered ones wait on Home and in Inbox. Turn this
+off by choosing *Always analyse* in Settings.
+
+Otherwise Recall interrupts rarely: at most a handful a day, never twice within 20
 minutes, and only for things that are time-bound. "Saved Sony WH-1000XM6 to
 Shopping" is not worth a notification; "Flight tomorrow at 8:35 AM" is.
 

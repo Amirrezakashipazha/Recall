@@ -1,7 +1,8 @@
 import { isRunningInExpoGo } from 'expo';
+import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
-import { localizeTitle } from '@/localization/datetime';
+import { formatClock, localizeTitle } from '@/localization/datetime';
 import { translate } from '@/localization/i18n';
 import { keyValueStore } from '@/services/database';
 import { describeMoment } from '@/services/intent';
@@ -15,6 +16,14 @@ const expoGo = isRunningInExpoGo();
 const Notifications = (expoGo ? null : require('expo-notifications')) as typeof import('expo-notifications');
 
 const CHANNEL_ID = 'recall-attention';
+/** Separate, because only a high-importance channel pops up with its buttons. */
+const ASK_CHANNEL_ID = 'recall-ask';
+// expo-notifications does not allow `-` or `:` in a category id.
+const ASK_CATEGORY = 'askToAnalyse';
+const ASK_PREFIX = 'ask-';
+const ACTION_YES = 'analyse';
+const ACTION_NO = 'skip';
+const ANSWER_TASK = 'recall-answer';
 const LAST_NOTIFIED_KEY = 'notifications.lastSentAt';
 const DAILY_COUNT_KEY = 'notifications.dailyCount';
 
@@ -44,7 +53,14 @@ export interface NotificationService {
   notifyIfWorthIt(record: ScreenshotRecord): Promise<boolean>;
   scheduleReminder(record: ScreenshotRecord, at: number): Promise<string | null>;
   cancel(identifier: string): Promise<void>;
+  /** Asks whether to analyse a new screenshot, with the answers as buttons. */
+  askToAnalyse(record: ScreenshotRecord): Promise<void>;
+  dismissQuestion(assetId: string): Promise<void>;
+  /** Call while the bundle loads: a button can start the app with no screen. */
+  listenForAnswers(handler: AnswerHandler): void;
 }
+
+type AnswerHandler = (assetId: string, analyse: boolean) => Promise<void>;
 
 class ExpoNotificationService implements NotificationService {
   private channelReady = false;
@@ -118,6 +134,77 @@ class ExpoNotificationService implements NotificationService {
 
   async cancel(identifier: string): Promise<void> {
     await Notifications.cancelScheduledNotificationAsync(identifier);
+  }
+
+  async askToAnalyse(record: ScreenshotRecord): Promise<void> {
+    const { language, notifications } = currentSettings();
+    if (!notifications || !(await this.hasPermission())) return;
+
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync(ASK_CHANNEL_ID, {
+        name: translate(language, 'ask.channel'),
+        importance: Notifications.AndroidImportance.HIGH,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
+      });
+    }
+    await Notifications.setNotificationCategoryAsync(ASK_CATEGORY, [
+      {
+        identifier: ACTION_YES,
+        buttonTitle: translate(language, 'ask.yes'),
+        options: { opensAppToForeground: false },
+      },
+      {
+        identifier: ACTION_NO,
+        buttonTitle: translate(language, 'ask.no'),
+        options: { opensAppToForeground: false },
+      },
+    ]);
+
+    await Notifications.scheduleNotificationAsync({
+      identifier: ASK_PREFIX + record.assetId,
+      content: {
+        title: translate(language, 'ask.title'),
+        body: translate(language, 'ask.body', {
+          time: formatClock(new Date(record.createdAt), language),
+        }),
+        categoryIdentifier: ASK_CATEGORY,
+      },
+      trigger: Platform.OS === 'android' ? { channelId: ASK_CHANNEL_ID } : null,
+    });
+  }
+
+  async dismissQuestion(assetId: string): Promise<void> {
+    await Notifications.dismissNotificationAsync(ASK_PREFIX + assetId);
+  }
+
+  listenForAnswers(handler: AnswerHandler): void {
+    if (Platform.OS === 'web') return;
+
+    const handle = async (response: {
+      actionIdentifier: string;
+      notification: { request: { identifier: string } };
+    }): Promise<void> => {
+      const { actionIdentifier: action } = response;
+      const { identifier } = response.notification.request;
+      // Tapping the notification itself only opens Recall, which asks again there.
+      if (!identifier.startsWith(ASK_PREFIX)) return;
+      if (action !== ACTION_YES && action !== ACTION_NO) return;
+      await handler(identifier.slice(ASK_PREFIX.length), action === ACTION_YES);
+    };
+
+    Notifications.addNotificationResponseReceivedListener((response) => void handle(response));
+
+    if (Platform.OS !== 'android') return;
+    // Android reports a button pressed while the app is closed only to a task.
+    TaskManager.defineTask<import('expo-notifications').NotificationTaskPayload>(
+      ANSWER_TASK,
+      async ({ data }) => {
+        if (data && 'actionIdentifier' in data) await handle(data);
+      }
+    );
+    Notifications.registerTaskAsync(ANSWER_TASK).catch((error) =>
+      log.warn('notifications', 'could not register the answer task', error)
+    );
   }
 
   private async ensureChannel(): Promise<void> {
@@ -210,6 +297,9 @@ const silentNotificationService: NotificationService = {
   notifyIfWorthIt: async () => false,
   scheduleReminder: async () => null,
   cancel: async () => {},
+  askToAnalyse: async () => {},
+  dismissQuestion: async () => {},
+  listenForAnswers: () => {},
 };
 
 export const notificationService: NotificationService = expoGo

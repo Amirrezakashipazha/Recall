@@ -19,6 +19,8 @@ export interface NewScreenshotInput {
   byteSize?: number | null;
   createdAt: number;
   detectedAt: number;
+  /** Defaults to `pending`. */
+  status?: ScreenshotStatus;
 }
 
 export interface ScreenshotQuery {
@@ -152,7 +154,7 @@ class SqliteScreenshotRepository implements ScreenshotRepository {
       `INSERT OR IGNORE INTO screenshots
         (id, asset_id, uri, local_uri, file_name, width, height, byte_size,
          created_at, detected_at, status, privacy, tags, needs_attention, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'unknown', '[]', 0, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', '[]', 0, ?)`,
       [
         input.id,
         input.assetId,
@@ -164,6 +166,7 @@ class SqliteScreenshotRepository implements ScreenshotRepository {
         input.byteSize ?? null,
         input.createdAt,
         input.detectedAt,
+        input.status ?? 'pending',
         now,
       ]
     );
@@ -295,7 +298,7 @@ class SqliteScreenshotRepository implements ScreenshotRepository {
   async countCreatedSince(timestamp: number): Promise<number> {
     const db = await getDatabase();
     const row = await db.getFirstAsync<{ total: number }>(
-      'SELECT COUNT(*) AS total FROM screenshots WHERE detected_at >= ?',
+      `SELECT COUNT(*) AS total FROM screenshots WHERE detected_at >= ? AND status != 'awaiting'`,
       [timestamp]
     );
     return row?.total ?? 0;

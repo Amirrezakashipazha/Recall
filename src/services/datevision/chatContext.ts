@@ -81,6 +81,9 @@ function findStamp(text: string, index: number): Stamp | null {
   );
 }
 
+/** The text of one chat line without the time it was sent. */
+export const withoutSentTime = (text: string): string => findStamp(text, 0)?.rest ?? text;
+
 /** Sent times only go forward down the screen: keeps the longest run that does. */
 function inOrder(stamps: Stamp[]): Stamp[] {
   const best: Stamp[][] = [];

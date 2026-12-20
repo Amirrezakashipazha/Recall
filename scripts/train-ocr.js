@@ -2,9 +2,9 @@
 /**
  * Trains the Persian text reader (assets/tessdata/fas.traineddata).
  *
- *   pnpm train                       a full round
- *   pnpm train --quick               a short trial, to see that it works
- *   pnpm train --iterations 6000     train longer
+ *   pnpm train:ocr                       a full round
+ *   pnpm train:ocr --quick               a short trial, to see that it works
+ *   pnpm train:ocr --iterations 6000     train longer
  *
  * It draws lines of Persian dates, times and chat text the way phones show them,
  * continues training from Tesseract's official model, and replaces the app's
@@ -14,7 +14,7 @@
  * train-ocr-data.txt (written by make-train-data.js). Each line is learnt once
  * per step, so to use more of them raise --lines and --iterations together:
  *
- *   pnpm train --lines 60000 --iterations 100000      several hours
+ *   pnpm train:ocr --lines 60000 --iterations 100000      several hours
  *
  * Your own examples: put a picture of ONE line of text and its exact text in
  * training/ocr/real as name.png + name.txt. They are mixed in automatically.

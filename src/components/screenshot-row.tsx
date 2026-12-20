@@ -13,6 +13,7 @@ function subtitle(
   t: ReturnType<typeof useTranslation>['t']
 ): string {
   if (record.status === 'withheld') return t('screenshotRow.keptPrivate');
+  if (record.status === 'awaiting') return t('screenshotRow.awaiting');
   if (record.status === 'pending' || record.status === 'processing') return t('screenshotRow.organising');
   if (record.status === 'failed') return t('screenshotRow.failed');
 
@@ -29,7 +30,7 @@ export function ScreenshotRow({
   onPress: () => void;
 }) {
   const { t, language } = useTranslation();
-  const unfinished = record.status === 'pending' || record.status === 'processing';
+  const unfinished = ['awaiting', 'pending', 'processing'].includes(record.status);
 
   return (
     <SwipeActions recordId={record.id}>
