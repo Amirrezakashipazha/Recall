@@ -61,6 +61,9 @@ if (-not $abis -and (Test-Path ".env")) {
     $line = Get-Content ".env" | Where-Object { $_ -match "^\s*APK_ABIS\s*=" } | Select-Object -First 1
     if ($line) { $abis = ($line -split "=", 2)[1].Trim().Trim('"').Trim("'") }
 }
+# Bundles skip the emulator-only x86 ABIs: Play devices don't use them, and compiling
+# all four can run the Docker VM out of memory on a 16 GB machine.
+if (-not $abis -and $Aab) { $abis = "armeabi-v7a,arm64-v8a" }
 if (-not $abis) { $abis = "armeabi-v7a,arm64-v8a,x86,x86_64" }
 
 if ($Production) {
@@ -98,7 +101,7 @@ if ($Aab) {
     if ($Dev) { throw "-Aab cannot be combined with -Dev." }
     $buildArgs += @("--build-arg", "FORMAT=aab")
     $built = "app-release.aab"
-    # Google Play splits the bundle per device, so it always carries every ABI.
+    # Google Play splits the bundle per device; the ABIs come from APK_ABIS (default: the two ARM ones).
     $apk = "app-production-v$VersionCode.aab"
 }
 
@@ -125,7 +128,8 @@ finally {
 }
 
 if ($exitCode -ne 0) {
-    Write-Host "APK build failed (docker exit code $exitCode)"
+    $kind = if ($Aab) { "AAB" } else { "APK" }
+    Write-Host "$kind build failed (docker exit code $exitCode)"
     exit $exitCode
 }
 
@@ -133,4 +137,4 @@ Move-Item "$staging\$built" "build-output\$apk" -Force
 Remove-Item $staging -Recurse -Force
 Set-Content $versionFile $VersionCode
 
-Write-Host "APK ready at $root\build-output\$apk"
+Write-Host "$(if ($Aab) { 'AAB' } else { 'APK' }) ready at $root\build-output\$apk"
