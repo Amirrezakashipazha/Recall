@@ -54,6 +54,8 @@ export interface NotificationService {
   /** Returns `true` when a notification was actually posted. */
   notifyIfWorthIt(record: ScreenshotRecord): Promise<boolean>;
   scheduleReminder(record: ScreenshotRecord, at: number): Promise<string | null>;
+  /** Says that no more free automatic reminders are left this month. */
+  notifyReminderLimit(): Promise<void>;
   cancel(identifier: string): Promise<void>;
   /** Asks whether to analyse a new screenshot, with the answers as buttons. */
   askToAnalyse(record: ScreenshotRecord): Promise<void>;
@@ -131,6 +133,19 @@ class ExpoNotificationService implements NotificationService {
         type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds,
       },
+    });
+  }
+
+  async notifyReminderLimit(): Promise<void> {
+    const { language } = currentSettings();
+    await this.ensureChannel();
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: translate(language, 'notifications.limitTitle'),
+        body: translate(language, 'notifications.limitBody'),
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
+      },
+      trigger: null,
     });
   }
 
@@ -310,6 +325,7 @@ const silentNotificationService: NotificationService = {
   hasPermission: async () => false,
   notifyIfWorthIt: async () => false,
   scheduleReminder: async () => null,
+  notifyReminderLimit: async () => {},
   cancel: async () => {},
   askToAnalyse: async () => {},
   dismissQuestion: async () => {},

@@ -1,5 +1,6 @@
 import ScreenshotMonitor from '@modules/screenshot-monitor';
 
+import { claimAutoReminder, shouldTellAboutLimit } from '@/services/billing';
 import { getAIService, PermanentAIError, TransientAIError } from '@/services/ai';
 import { screenshotRepository } from '@/services/database';
 import { resolveAttention } from '@/services/intent';
@@ -164,5 +165,10 @@ async function scheduleAutoReminder(record: ScreenshotRecord): Promise<void> {
   if (fireAt <= Date.now()) return;
 
   if (!(await notificationService.hasPermission())) return;
+  if (!(await claimAutoReminder(record.id))) {
+    // Silence would read as "I will be reminded".
+    if (await shouldTellAboutLimit()) await notificationService.notifyReminderLimit();
+    return;
+  }
   await notificationService.scheduleReminder(record, fireAt);
 }

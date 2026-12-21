@@ -1,11 +1,22 @@
-import { View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Alert, View } from 'react-native';
 
-import { Card, Screen } from '@/components/ui/layout';
+import { Button, Card, Screen } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { localizeNumber } from '@/localization/datetime';
+import {
+  PRODUCT_IDS,
+  billingAvailable,
+  buyPlan,
+  currentPlan,
+  refreshPlan,
+  storePrices,
+  type PlanId,
+} from '@/services/billing';
 
-// Proposed prices in Toman, from PRICING.md. Nothing can be bought or is locked yet.
+// Prices in Toman, from PRICING.md, shown until Bazaar gives its own.
 const MONTHLY = 69_000;
 const SIX_MONTHS = 349_000;
 
@@ -18,10 +29,53 @@ const FREE_FEATURES = [
   'privacy',
 ] as const;
 
-const PLUS_FEATURES = ['unlimitedReminders', 'customTime', 'calendar', 'backup'] as const;
+// Only what is built. Never sell a feature before it works.
+const PLUS_FEATURES = ['unlimitedReminders'] as const;
 
 export default function PlansScreen() {
   const { t, language } = useTranslation();
+
+  const [plan, setPlan] = useState<PlanId | null>(null);
+  const [prices, setPrices] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!billingAvailable) return;
+      void currentPlan().then(setPlan);
+      // Without an answer the built-in prices stay.
+      storePrices().then(setPrices, () => {});
+    }, [])
+  );
+
+  /** One Bazaar request at a time, with any failure shown to the user. */
+  async function ask(work: () => Promise<void>): Promise<void> {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await work();
+    } catch (error) {
+      const unavailable = (error as { code?: string }).code === 'E_UNAVAILABLE';
+      Alert.alert(
+        t('pricing.errorTitle'),
+        t(unavailable ? 'pricing.errorBazaar' : 'pricing.errorBody')
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const buy = (id: PlanId) =>
+    ask(async () => {
+      if (await buyPlan(id)) setPlan(await currentPlan());
+    });
+
+  const restore = () =>
+    ask(async () => {
+      const found = await refreshPlan();
+      setPlan(found);
+      if (!found) Alert.alert(t('pricing.noneFound'));
+    });
 
   const price = (toman: number) =>
     localizeNumber(toman.toLocaleString('en-US'), language).replace(
@@ -52,13 +106,21 @@ export default function PlansScreen() {
       <View className="mx-5 mt-3 flex-row gap-3">
         <PaidPlan
           title={t('pricing.monthly')}
-          price={price(MONTHLY)}
-          period={t('pricing.perMonth')}
+          price={prices[PRODUCT_IDS.monthly] ?? price(MONTHLY)}
+          period={t(prices[PRODUCT_IDS.monthly] ? 'pricing.monthly' : 'pricing.perMonth')}
+          active={plan === 'monthly'}
+          onBuy={billingAvailable && !plan ? () => void buy('monthly') : undefined}
         />
         <PaidPlan
           title={t('pricing.sixMonths')}
-          price={price(SIX_MONTHS)}
-          period={t('pricing.perSixMonths', { percent: localizeNumber(saving, language) })}
+          price={prices[PRODUCT_IDS.sixMonths] ?? price(SIX_MONTHS)}
+          period={
+            prices[PRODUCT_IDS.sixMonths]
+              ? t('pricing.sixMonths')
+              : t('pricing.perSixMonths', { percent: localizeNumber(saving, language) })
+          }
+          active={plan === 'sixMonths'}
+          onBuy={billingAvailable && !plan ? () => void buy('sixMonths') : undefined}
           highlighted
         />
       </View>
@@ -71,8 +133,16 @@ export default function PlansScreen() {
       </View>
 
       <Text variant="footnote" tone="tertiary" className="px-5 pt-3">
-        {t('pricing.note')}
+        {t(billingAvailable ? 'pricing.note' : 'pricing.noteUnavailable')}
       </Text>
+      {billingAvailable ? (
+        <Button
+          label={t('pricing.restore')}
+          variant="quiet"
+          onPress={() => void restore()}
+          className="mt-1"
+        />
+      ) : null}
     </Screen>
   );
 }
@@ -83,11 +153,15 @@ function PaidPlan({
   price,
   period,
   highlighted,
+  active,
+  onBuy,
 }: {
   title: string;
   price: string;
   period: string;
   highlighted?: boolean;
+  active: boolean;
+  onBuy?: () => void;
 }) {
   const { t } = useTranslation();
 
@@ -103,9 +177,13 @@ function PaidPlan({
       <Text variant="footnote" tone="tertiary">
         {period}
       </Text>
-      <Text variant="caption" tone="accent" className="mt-2">
-        {t('pricing.comingSoon')}
-      </Text>
+      {onBuy ? (
+        <Button label={t('pricing.buy')} onPress={onBuy} className="mt-2 h-10" />
+      ) : (
+        <Text variant="caption" tone="accent" className="mt-2">
+          {active ? t('pricing.active') : billingAvailable ? '' : t('pricing.comingSoon')}
+        </Text>
+      )}
     </Card>
   );
 }

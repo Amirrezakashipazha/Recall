@@ -49,7 +49,7 @@ This is your strongest asset for Iran: offline, private, Jalali-aware, with no r
 
 ## 3. Fix before charging anyone
 
-1. **No way to sell.** There is no purchase code and nothing is locked. Add in-app purchase through Cafe Bazaar and Myket. The store handles payment, so you need no server or accounts of your own.
+1. **Set up Cafe Bazaar.** Payment is written (subscriptions checked on the phone, no server). In the developer panel create the subscriptions `recall_monthly` and `recall_6months`, and put the app's RSA key in `.env` as `EXPO_PUBLIC_BAZAAR_RSA_KEY`. Without the key nothing can be bought and nothing is limited. Myket is not covered. A modified app can fake a purchase, since no server checks it.
 2. **The app promises more than it does.** Onboarding shows Shopping, Places, Reply later and Travel examples, and the search box says "Prices, places, people, anything". Change them to dates and reminders.
 3. **Remove the "Back up to Supabase" switch.** It does nothing useful and contradicts "no online services".
 4. **Decide about over-the-air updates.** `app.json` still points to Expo's update server. It sends no screenshots, but it is an online service. Remove it if you want none.
@@ -74,7 +74,7 @@ The 6-month plan saves about 16% (about 58,200 Toman a month). Both paid plans h
 |---|:---:|:---:|
 | Automatic detection | ✅ | ✅ |
 | Date reading | Unlimited | Unlimited |
-| Automatic reminders | 5 per month 🔨 | Unlimited |
+| Automatic reminders | 5 per month | Unlimited |
 | Library, inbox and search | ✅ | ✅ |
 | Persian and Jalali support | ✅ | ✅ |
 | Privacy protection and pause | ✅ | ✅ |
