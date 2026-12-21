@@ -13,7 +13,8 @@ function env(name: string): string | undefined {
 export const config = {
   supabaseUrl: env('EXPO_PUBLIC_SUPABASE_URL'),
   supabaseAnonKey: env('EXPO_PUBLIC_SUPABASE_ANON_KEY'),
-
+  // Written out in full: only then does the build put the value in the bundle.
+  bazaarRsaKey: process.env.EXPO_PUBLIC_BAZAAR_RSA_KEY || undefined,
 } as const;
 
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey);

@@ -11,6 +11,15 @@ declare class ScreenshotMonitorNativeModule extends NativeModule<ScreenshotMonit
   stop(): Promise<void>;
   startWatching?(title: string, text: string): Promise<void>;
   stopWatching?(): Promise<void>;
+  showQuestion?(
+    assetId: string,
+    channelId: string,
+    title: string,
+    yes: string,
+    no: string,
+    rtl: boolean
+  ): Promise<void>;
+  dismissQuestion?(assetId: string): Promise<void>;
   getStatus(): Promise<ScreenshotMonitorStatus>;
   getRecentUnprocessedScreenshots(limit: number): Promise<ScreenshotAsset[]>;
   markProcessed(id: string): Promise<void>;

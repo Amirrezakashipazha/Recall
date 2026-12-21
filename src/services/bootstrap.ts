@@ -31,7 +31,8 @@ TaskManager.defineTask(BACKGROUND_TASK, async () => {
   }
 });
 
-notificationService.listenForAnswers(async (assetId, analyse) => {
+/** The user's reply to "analyse this screenshot?", possibly with no screen open. */
+export async function answerInBackground(assetId: string, analyse: boolean): Promise<void> {
   try {
     await getDatabase();
     if (!useSettingsStore.getState().hydrated) await useSettingsStore.getState().hydrate();
@@ -39,7 +40,9 @@ notificationService.listenForAnswers(async (assetId, analyse) => {
   } catch (error) {
     log.error('background', 'could not apply the answer about a screenshot', error);
   }
-});
+}
+
+notificationService.listenForAnswers(answerInBackground);
 
 /**
  * One screenshot found by the Android watcher service. The app may have no

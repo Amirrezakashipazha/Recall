@@ -14,6 +14,7 @@
   },
 
   "tabs": {
+    "plans": "Plans",
     "home": "Home",
     "library": "Library",
     "inbox": "Inbox",
@@ -278,7 +279,9 @@
   "notifications": {
     "reminderTitle": "Recall reminder",
     "reminderBody": "You wanted to come back to this.",
-    "replyBody": "This looks like something you may want to reply to."
+    "replyBody": "This looks like something you may want to reply to.",
+    "limitTitle": "No free reminders left this month",
+    "limitBody": "New screenshots are saved, but get no automatic reminder. See Plans."
   },
 
   "ask": {
@@ -288,6 +291,36 @@
     "body": "Taken at {{time}}",
     "yes": "Analyse",
     "no": "No"
+  },
+
+  "pricing": {
+    "title": "Plans",
+    "subtitle": "Everything is read on your phone. No account, no uploads.",
+    "free": "Free",
+    "comingSoon": "Coming soon",
+    "everythingFree": "Everything in Free, and:",
+    "note": "Paid through Cafe Bazaar. It renews by itself until you cancel it in Bazaar.",
+    "features": {
+      "detection": "Automatic screenshot detection",
+      "dates": "Unlimited date and time reading",
+      "fiveReminders": "5 automatic reminders a month",
+      "library": "Library, inbox and search",
+      "jalali": "Persian and Jalali calendar",
+      "privacy": "Privacy protection and pause",
+      "unlimitedReminders": "Unlimited automatic reminders"
+    },
+    "monthly": "Monthly",
+    "sixMonths": "6 months",
+    "perMonth": "Toman per month",
+    "perSixMonths": "Toman per 6 months · save {{percent}}%",
+    "buy": "Subscribe",
+    "active": "Your plan",
+    "restore": "Restore purchase",
+    "noneFound": "No subscription was found for your Bazaar account.",
+    "errorTitle": "Purchase not completed",
+    "errorBazaar": "Install or update Cafe Bazaar, sign in, and try again.",
+    "errorBody": "Something went wrong. If you were charged, tap “Restore purchase”.",
+    "noteUnavailable": "Paid plans can’t be bought in this version, so nothing is limited."
   },
 
   "watching": {

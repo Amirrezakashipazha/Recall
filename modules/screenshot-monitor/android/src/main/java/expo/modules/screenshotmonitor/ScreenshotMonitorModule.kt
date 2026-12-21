@@ -86,6 +86,15 @@ class ScreenshotMonitorModule : Module() {
       ScreenshotWatcherService.disable(context)
     }
 
+    // Android only: a question whose buttons show without expanding it.
+    AsyncFunction("showQuestion") { assetId: String, channelId: String, title: String, yes: String, no: String, rtl: Boolean ->
+      AskNotification.show(context, assetId, channelId, title, yes, no, rtl)
+    }
+
+    AsyncFunction("dismissQuestion") { assetId: String ->
+      AskNotification.dismiss(context, assetId)
+    }
+
     AsyncFunction("getStatus") {
       currentStatus()
     }

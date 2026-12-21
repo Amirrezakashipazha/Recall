@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.recallapp.bazaarbilling'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.bazaarbilling"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  // Cafe Bazaar's in-app billing SDK, from JitPack. Its manifest brings the
+  // PAY_THROUGH_BAZAAR permission and the <queries> entry for the Bazaar app.
+  implementation 'com.github.cafebazaar.Poolakey:poolakey:2.2.0'
+}

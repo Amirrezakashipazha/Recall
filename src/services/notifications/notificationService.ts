@@ -1,9 +1,11 @@
+import ScreenshotMonitor from '@modules/screenshot-monitor';
 import { isRunningInExpoGo } from 'expo';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
 import { formatClock, localizeTitle } from '@/localization/datetime';
 import { translate } from '@/localization/i18n';
+import { isRTLLanguage } from '@/localization/languages';
 import { keyValueStore } from '@/services/database';
 import { describeMoment } from '@/services/intent';
 import { log } from '@/services/logger';
@@ -52,6 +54,8 @@ export interface NotificationService {
   /** Returns `true` when a notification was actually posted. */
   notifyIfWorthIt(record: ScreenshotRecord): Promise<boolean>;
   scheduleReminder(record: ScreenshotRecord, at: number): Promise<string | null>;
+  /** Says that no more free automatic reminders are left this month. */
+  notifyReminderLimit(): Promise<void>;
   cancel(identifier: string): Promise<void>;
   /** Asks whether to analyse a new screenshot, with the answers as buttons. */
   askToAnalyse(record: ScreenshotRecord): Promise<void>;
@@ -132,6 +136,19 @@ class ExpoNotificationService implements NotificationService {
     });
   }
 
+  async notifyReminderLimit(): Promise<void> {
+    const { language } = currentSettings();
+    await this.ensureChannel();
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: translate(language, 'notifications.limitTitle'),
+        body: translate(language, 'notifications.limitBody'),
+        ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
+      },
+      trigger: null,
+    });
+  }
+
   async cancel(identifier: string): Promise<void> {
     await Notifications.cancelScheduledNotificationAsync(identifier);
   }
@@ -147,6 +164,17 @@ class ExpoNotificationService implements NotificationService {
         lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
       });
     }
+    // Android hides ordinary buttons until the notification is expanded.
+    const shown = await ScreenshotMonitor.showQuestion({
+      assetId: record.assetId,
+      channelId: ASK_CHANNEL_ID,
+      title: translate(language, 'ask.title'),
+      yes: translate(language, 'ask.yes'),
+      no: translate(language, 'ask.no'),
+      rtl: isRTLLanguage(language),
+    });
+    if (shown) return;
+
     await Notifications.setNotificationCategoryAsync(ASK_CATEGORY, [
       {
         identifier: ACTION_YES,
@@ -174,6 +202,7 @@ class ExpoNotificationService implements NotificationService {
   }
 
   async dismissQuestion(assetId: string): Promise<void> {
+    await ScreenshotMonitor.dismissQuestion(assetId);
     await Notifications.dismissNotificationAsync(ASK_PREFIX + assetId);
   }
 
@@ -296,6 +325,7 @@ const silentNotificationService: NotificationService = {
   hasPermission: async () => false,
   notifyIfWorthIt: async () => false,
   scheduleReminder: async () => null,
+  notifyReminderLimit: async () => {},
   cancel: async () => {},
   askToAnalyse: async () => {},
   dismissQuestion: async () => {},
