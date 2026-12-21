@@ -4,9 +4,10 @@
 # Usage:
 #   pnpm apk                         preview-style APK, debug signed
 #   pnpm apk:dev                     development client APK, loads JS from pnpm start
-#   pnpm apk:prod                    production APK: arm64-v8a, release signed,
+#   pnpm apk:prod                    production APK: ABIs from APK_ABIS (default all), release signed,
 #                                    next version code picked automatically
 #   pnpm apk:prod -VersionCode 25    same, with a version code you choose
+#   pnpm aab:prod                    release signed Android App Bundle (.aab) for Google Play
 #
 # Every build gets the next version code, and its file name ends with it, e.g.
 # app-production-arm64-v8a-v21.apk. Older APKs are kept.
@@ -18,6 +19,7 @@
 param(
     [switch]$Production,
     [switch]$Dev,
+    [switch]$Aab,
     [int]$VersionCode
 )
 
@@ -53,6 +55,14 @@ $buildArgs = @("--build-arg", "VERSION_CODE=$VersionCode")
 $apk = "app-release-v$VersionCode.apk"
 $built = "app-release.apk"
 
+# ABIs for production builds: APK_ABIS from the environment or .env, else all four.
+$abis = $env:APK_ABIS
+if (-not $abis -and (Test-Path ".env")) {
+    $line = Get-Content ".env" | Where-Object { $_ -match "^\s*APK_ABIS\s*=" } | Select-Object -First 1
+    if ($line) { $abis = ($line -split "=", 2)[1].Trim().Trim('"').Trim("'") }
+}
+if (-not $abis) { $abis = "armeabi-v7a,arm64-v8a,x86,x86_64" }
+
 if ($Production) {
     if (-not (Test-Path "credentials.json")) {
         throw "credentials.json not found. Restore it and the keystore from your backup."
@@ -72,7 +82,7 @@ if ($Production) {
     $env:KEY_PASS = $keystore.keyPassword
 
     $buildArgs += @(
-        "--build-arg", "ABIS=arm64-v8a",
+        "--build-arg", "ABIS=$abis",
         "--build-arg", "UPDATE_CHANNEL=production",
         "--build-arg", "SIGN_ID=$((Get-FileHash $keystore.keystorePath).Hash)",
         "--secret", "id=keystore,src=$($keystore.keystorePath)",
@@ -80,7 +90,16 @@ if ($Production) {
         "--secret", "id=key_alias,env=KEY_ALIAS",
         "--secret", "id=key_pass,env=KEY_PASS"
     )
-    $apk = "app-production-arm64-v8a-v$VersionCode.apk"
+    $apk = "app-production-$($abis -replace ',', '_')-v$VersionCode.apk"
+}
+
+if ($Aab) {
+    if (-not $Production) { throw "-Aab needs -Production (use: pnpm aab:prod)." }
+    if ($Dev) { throw "-Aab cannot be combined with -Dev." }
+    $buildArgs += @("--build-arg", "FORMAT=aab")
+    $built = "app-release.aab"
+    # Google Play splits the bundle per device, so it always carries every ABI.
+    $apk = "app-production-v$VersionCode.aab"
 }
 
 if ($Dev) {

@@ -63,7 +63,7 @@ RUN pnpm install --frozen-lockfile
 # /usr/lib/jvm and removes the network dependency entirely. Gradle itself keeps
 # running on 21 (JAVA_HOME is untouched); only the toolchain fork uses 17.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        openjdk-17-jdk-headless \
+        openjdk-17-jdk-headless zip \
     && rm -rf /var/lib/apt/lists/*
 
 # --- NDK + CMake, pre-installed into the image ------------------------------
@@ -113,6 +113,8 @@ ARG UPDATE_CHANNEL=
 # "debug" builds the development client, which loads JS from `pnpm start`. It
 # gets its own app ID so it installs alongside the real app.
 ARG VARIANT=release
+# "aab" builds an Android App Bundle (bundleRelease) for Google Play instead of an APK.
+ARG FORMAT=apk
 RUN node -e "const fs=require('fs'),c=JSON.parse(fs.readFileSync('app.json')),e=process.env; \
     if(e.VARIANT==='debug'){c.expo.android.package+='.dev';c.expo.name='Recall Dev'} \
     if(e.VERSION_CODE)c.expo.android.versionCode=Number(e.VERSION_CODE); \
@@ -190,6 +192,7 @@ RUN chmod +x gradlew
 # idempotent, so re-running it is safe.
 RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
     task=assembleRelease; [ "$VARIANT" = debug ] && task=assembleDebug; \
+    [ "$FORMAT" = aab ] && task=bundleRelease; \
     for attempt in 1 2 3; do \
         echo ">>> gradle assemble $VARIANT (attempt $attempt/3)"; \
         NDK_VERSION="$NDK_VERSION" ./gradlew --no-daemon --max-workers=3 \
@@ -210,7 +213,19 @@ RUN --mount=type=secret,id=keystore \
     --mount=type=secret,id=ks_pass \
     --mount=type=secret,id=key_alias \
     --mount=type=secret,id=key_pass \
-    if [ -n "$SIGN_ID" ]; then \
+    if [ -n "$SIGN_ID" ] && [ "$FORMAT" = aab ]; then \
+        # apksigner cannot sign bundles: use jarsigner. Gradle already signed the
+        # bundle with the debug key; drop that signature first, because Google Play
+        # rejects a bundle with more than one signer.
+        aab=/app/android/app/build/outputs/bundle/release/app-release.aab; \
+        zip -q -d "$aab" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' || true; \
+        jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore /run/secrets/keystore \
+            -storepass:file /run/secrets/ks_pass \
+            -keypass:file /run/secrets/key_pass \
+            "$aab" "$(cat /run/secrets/key_alias)" \
+        && jarsigner -verify -certs "$aab" | head -20; \
+    elif [ -n "$SIGN_ID" ]; then \
         tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"; \
         apk=/app/android/app/build/outputs/apk/release/app-release.apk; \
         "$tools/apksigner" sign \
@@ -222,6 +237,10 @@ RUN --mount=type=secret,id=keystore \
         && "$tools/apksigner" verify --print-certs "$apk"; \
     fi
 
+# Collect the artifact in one place so the export stage doesn't depend on the format.
+RUN mkdir /out && \
+    if [ "$FORMAT" = aab ]; then cp /app/android/app/build/outputs/bundle/release/*.aab /out/; \
+    else cp /app/android/app/build/outputs/apk/${VARIANT}/*.apk /out/; fi
+
 FROM scratch AS export
-ARG VARIANT=release
-COPY --from=builder /app/android/app/build/outputs/apk/${VARIANT}/*.apk /
+COPY --from=builder /out/ /
