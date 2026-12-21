@@ -14,6 +14,7 @@
   },
 
   "tabs": {
+    "plans": "Plans",
     "home": "Home",
     "library": "Library",
     "inbox": "Inbox",
@@ -288,6 +289,31 @@
     "body": "Taken at {{time}}",
     "yes": "Analyse",
     "no": "No"
+  },
+
+  "pricing": {
+    "title": "Plans",
+    "subtitle": "Everything is read on your phone. No account, no uploads.",
+    "free": "Free",
+    "comingSoon": "Coming soon",
+    "everythingFree": "Everything in Free, and:",
+    "note": "Paid plans can’t be bought yet. Until then nothing in Recall is limited.",
+    "features": {
+      "detection": "Automatic screenshot detection",
+      "dates": "Unlimited date and time reading",
+      "fiveReminders": "5 automatic reminders a month",
+      "library": "Library, inbox and search",
+      "jalali": "Persian and Jalali calendar",
+      "privacy": "Privacy protection and pause",
+      "unlimitedReminders": "Unlimited automatic reminders",
+      "customTime": "Your own reminder times, several per event",
+      "calendar": "Add events to your phone calendar",
+      "backup": "Back up to a file and restore"
+    },
+    "monthly": "Monthly",
+    "sixMonths": "6 months",
+    "perMonth": "Toman per month",
+    "perSixMonths": "Toman per 6 months · save {{percent}}%"
   },
 
   "watching": {

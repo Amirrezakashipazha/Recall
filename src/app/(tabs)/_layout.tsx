@@ -63,6 +63,10 @@ export default function TabsLayout() {
         options={{ href: null }}
       />
       <Tabs.Screen
+        name="plans"
+        options={{ title: t('tabs.plans'), tabBarIcon: icon('pricetag-outline', 'pricetag') }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{ title: t('tabs.settings'), tabBarIcon: icon('options-outline', 'options') }}
       />
