@@ -7,6 +7,8 @@ import {
   type SuggestedActionType,
 } from '@/types';
 
+import { applyJalaliDates } from './jalaliDates';
+
 const ACTION_TYPES: SuggestedActionType[] = [
   'wishlist',
   'price_watch',
@@ -52,13 +54,31 @@ export const SCREENSHOT_ANALYSIS_SCHEMA = {
       type: 'object',
       additionalProperties: false,
       // Dates and times first: everything else in the screenshot is read in
-      // the light of whether there is a plan in it.
-      required: ['dates', 'times', 'locations', 'people', 'products', 'brands', 'prices', 'urls'],
+      // the light of whether there is a plan in it. The Jalali reading comes
+      // before the Gregorian one so the Persian date is settled first and the
+      // Gregorian is derived from it, not the other way round.
+      required: [
+        'jalaliDates',
+        'dates',
+        'times',
+        'locations',
+        'people',
+        'products',
+        'brands',
+        'prices',
+        'urls',
+      ],
       properties: {
+        jalaliDates: {
+          type: 'array',
+          description:
+            'The same dates as "dates", written on the Persian (Jalali) calendar: "YYYY-MM-DD" with a Jalali year such as 1405 — ۱۵ بهمن ۱۴۰۵ is "1405-11-15". One entry per entry of "dates", in the same order, and an empty string where the screenshot wrote a Gregorian date. Fill this in before "dates": the app converts these to Gregorian itself, and the result is the date it keeps.',
+          items: { type: 'string', description: 'Jalali YYYY-MM-DD, or empty string.' },
+        },
         dates: {
           type: 'array',
           description:
-            'Every calendar date the screenshot refers to — the first search of the image, before anything else is read. Look for them anywhere: message text, captions, posters, tickets, forms, headings.',
+            'Every calendar date the screenshot refers to — the first search of the image, before anything else is read. Look for them anywhere: message text, captions, posters, tickets, forms, headings. Each entry is the same day as the "jalaliDates" entry beside it.',
           items: { type: 'string', description: 'ISO 8601 date (YYYY-MM-DD) where resolvable.' },
         },
         times: {
@@ -151,6 +171,18 @@ function stringArray(value: unknown, limit = 12): string[] {
 }
 
 /**
+ * The same, but holding its positions.
+ *
+ * `entities.dates` and `entities.jalaliDates` are paired by index, and the
+ * empty strings in the Jalali one are what the pairing is made of — dropping
+ * them would slide every later date onto the wrong day.
+ */
+function positionalArray(value: unknown, limit = 12): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, limit).map((entry) => clean(entry) ?? '');
+}
+
+/**
  * Coerces whatever came back into a valid {@link ScreenshotAnalysis}.
  *
  * Structured outputs make this mostly a formality, but the pipeline must never
@@ -198,6 +230,14 @@ export function normalizeAnalysis(raw: unknown, source: AnalysisSource): Screens
     }
   }
 
+  // The model resolves Persian dates well and converts them badly, so every
+  // date it also gave a Jalali reading for is converted here instead.
+  const reconciled = applyJalaliDates(
+    positionalArray(entities.dates),
+    positionalArray(entities.jalaliDates),
+    suggestedActions
+  );
+
   return {
     title: clean(input.title) ?? 'Screenshot',
     summary: clean(input.summary) ?? '',
@@ -210,12 +250,12 @@ export function normalizeAnalysis(raw: unknown, source: AnalysisSource): Screens
       brands: stringArray(entities.brands),
       locations: stringArray(entities.locations),
       prices,
-      dates: stringArray(entities.dates),
+      dates: reconciled.dates.filter(Boolean),
       times: stringArray(entities.times),
       urls: stringArray(entities.urls),
     },
     tags: stringArray(input.tags, 8).map((tag) => tag.toLowerCase().replace(/^#/, '')),
-    suggestedActions,
+    suggestedActions: reconciled.actions,
     source,
   };
 }

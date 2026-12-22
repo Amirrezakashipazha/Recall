@@ -50,6 +50,10 @@ export default function TabsLayout() {
         options={{ href: null }}
       />
       <Tabs.Screen
+        name="calendar"
+        options={{ title: t('tabs.calendar'), tabBarIcon: icon('calendar-outline', 'calendar') }}
+      />
+      <Tabs.Screen
         name="inbox"
         options={{
           title: t('tabs.inbox'),

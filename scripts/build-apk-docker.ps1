@@ -14,6 +14,8 @@
 #   pnpm apk -ForcePlan sixMonths    the six-month plan instead
 #   pnpm apk -ForcePlan none         a free user, to see the free app
 #
+#   pnpm apk -FixDocker              unwedge Docker Desktop first, then build
+#
 # Every build gets the next version code, and its file name ends with it, e.g.
 # app-production-arm64-v8a-v21.apk. Older APKs are kept.
 #
@@ -27,7 +29,8 @@ param(
     [switch]$Aab,
     [int]$VersionCode,
     [ValidateSet("monthly", "sixMonths", "none")]
-    [string]$ForcePlan
+    [string]$ForcePlan,
+    [switch]$FixDocker
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,6 +49,135 @@ function Get-Setting([string]$name) {
     if ($value) { return $value } else { return $null }
 }
 
+# --- Docker engine ------------------------------------------------------------
+
+# Runs something that is allowed to hang, and gives up on it.
+#
+# `wsl.exe` is the whole reason this exists. Once the VM behind Docker Desktop
+# wedges, `wsl --shutdown` and even `wsl --list` block forever instead of
+# failing, and a build script that inherits that hang is worse than one that
+# fails: there is nothing on screen and Ctrl-C does not always take.
+function Invoke-Capped([scriptblock]$Script, [int]$Seconds) {
+    $job = Start-Job $Script
+    if (Wait-Job $job -Timeout $Seconds) {
+        $out = Receive-Job $job -ErrorAction SilentlyContinue | Out-String
+        Remove-Job $job -Force
+        return @{ TimedOut = $false; Output = $out }
+    }
+    Stop-Job $job
+    Remove-Job $job -Force
+    return @{ TimedOut = $true; Output = "" }
+}
+
+function Test-DockerEngine {
+    $ErrorActionPreference = "Continue"
+    $probe = docker.exe version --format "{{.Server.Version}}" 2>&1 | Out-String
+    $ready = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = "Stop"
+    return @{ Ready = $ready; Output = $probe }
+}
+
+function Test-Elevated {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    return (New-Object Security.Principal.WindowsPrincipal $identity).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+# Restarts WSLService, asking for elevation when this shell has none.
+#
+# The elevated half writes its result to a file rather than returning it: an
+# exit code from a RunAs process says whether PowerShell started, not whether
+# the service came back.
+function Restart-WslService {
+    if (Test-Elevated) {
+        try { Restart-Service WSLService -Force -ErrorAction Stop }
+        catch { Write-Host "  $($_.Exception.Message)"; return $false }
+        return (Get-Service WSLService).Status -eq "Running"
+    }
+
+    Write-Host ">>> WSLService must be restarted as administrator - approve the prompt"
+    $marker = Join-Path $env:TEMP "recall-wsl-restart-$PID.txt"
+    Remove-Item $marker -Force -ErrorAction SilentlyContinue
+    $inner = "try { Restart-Service WSLService -Force -ErrorAction Stop; 'ok' } " +
+             "catch { `$_.Exception.Message } | Out-File -FilePath '$marker' -Encoding utf8"
+
+    try {
+        Start-Process powershell.exe -Verb RunAs -Wait -ErrorAction Stop `
+            -ArgumentList "-NoProfile", "-WindowStyle", "Hidden", "-Command", $inner
+    }
+    catch {
+        # Declined, or left unanswered until the prompt gave up.
+        Write-Host "  the elevation prompt was not accepted"
+        return $false
+    }
+
+    if (-not (Test-Path $marker)) { return $false }
+    $result = (Get-Content $marker -Raw).Trim()
+    Remove-Item $marker -Force -ErrorAction SilentlyContinue
+    if ($result -ne "ok") { Write-Host "  $result"; return $false }
+    return $true
+}
+
+# The recovery ladder for a wedged engine, cheapest rung first.
+#
+# Worked out the hard way on this machine. `wsl --shutdown` is the documented
+# fix and needs no elevation, so it goes first — but when the VM is wedged
+# badly enough it hangs rather than returning, and leaves its own blocked
+# clients behind. Only restarting WSLService clears that, and that needs
+# administrator. Below those two rungs is a reboot, which nothing here can do
+# for you.
+function Repair-DockerEngine {
+    Write-Host ">>> stopping Docker Desktop"
+    Get-Process 'Docker Desktop', 'com.docker.backend', 'com.docker.build', 'com.docker.dev-envs' `
+        -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 3
+
+    Write-Host ">>> wsl --shutdown"
+    $shutdown = Invoke-Capped { wsl.exe --shutdown 2>&1 } 45
+    if ($shutdown.TimedOut) {
+        Write-Host "  hung - only the service restart clears this"
+        # Blocked clients never return on their own, and the service will not
+        # come down cleanly underneath them. Safe to take out here and nowhere
+        # else: anything still talking to a wedged VM is already lost.
+        Get-Process wsl -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    }
+
+    $list = Invoke-Capped { wsl.exe --list --verbose 2>&1 } 25
+    if ($shutdown.TimedOut -or $list.TimedOut) {
+        if (-not (Restart-WslService)) {
+            Write-Host ""
+            Write-Host "Could not clear the WSL VM. Reboot and try again."
+            return $false
+        }
+        $list = Invoke-Capped { wsl.exe --list --verbose 2>&1 } 25
+        if ($list.TimedOut) {
+            Write-Host "WSL still is not answering after restarting the service. Reboot and try again."
+            return $false
+        }
+    }
+
+    $exe = Join-Path $env:ProgramFiles "Docker\Docker\Docker Desktop.exe"
+    if (-not (Test-Path $exe)) {
+        Write-Host "WSL is healthy again, but Docker Desktop is not at $exe."
+        Write-Host "Start it yourself, wait for 'Engine running', then build again."
+        return $false
+    }
+
+    Write-Host ">>> starting Docker Desktop"
+    Start-Process $exe
+    $deadline = (Get-Date).AddSeconds(240)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 6
+        if ((Test-DockerEngine).Ready) {
+            Write-Host ">>> engine is answering again"
+            return $true
+        }
+    }
+
+    Write-Host "Docker Desktop started but its engine did not come up within four minutes."
+    return $false
+}
+
 # Checked first: without Docker the build otherwise fails with no explanation.
 #
 # "Docker Desktop is not running" and "Docker Desktop is running but the Linux
@@ -53,21 +185,32 @@ function Get-Setting([string]$name) {
 # whether the engine answers at all: a dead engine has no pipe to talk to, while
 # a wedged one answers the pipe with a 500. Saying "open Docker Desktop" to
 # someone whose Docker Desktop is already open sends them in circles.
+#
+# The repair is behind -FixDocker rather than automatic: it kills Docker Desktop
+# and every WSL client on the machine, which is not something a build should do
+# to someone who only asked for an APK.
 $dockerReady = $false
 if (Get-Command docker.exe -ErrorAction SilentlyContinue) {
-    $ErrorActionPreference = "Continue"
-    $probe = docker.exe version --format "{{.Server.Version}}" 2>&1 | Out-String
-    $dockerReady = $LASTEXITCODE -eq 0
-    $ErrorActionPreference = "Stop"
+    $probe = Test-DockerEngine
+    $dockerReady = $probe.Ready
     if (-not $dockerReady) {
         $desktopUp = [bool](Get-Process 'Docker Desktop' -ErrorAction SilentlyContinue)
-        if ($desktopUp -or $probe -match 'Internal Server Error|500') {
+        $wedged = $desktopUp -or $probe.Output -match 'Internal Server Error|500'
+
+        if ($wedged -and $FixDocker) {
+            Write-Host "Docker Desktop is running, but its Linux engine is not answering. Repairing:"
+            $dockerReady = Repair-DockerEngine
+        }
+        elseif ($wedged) {
             Write-Host "Docker Desktop is running, but its Linux engine is not answering:"
-            Write-Host "  $($probe.Trim())"
+            Write-Host "  $($probe.Output.Trim())"
             Write-Host ""
-            Write-Host "The WSL VM behind the engine has usually hung. In an ADMIN PowerShell:"
+            Write-Host "The WSL VM behind the engine has usually hung. Either run this build again with"
+            Write-Host "  -FixDocker"
+            Write-Host "which stops Docker Desktop, clears the VM and starts it back up, or do it by hand"
+            Write-Host "in an ADMIN PowerShell:"
             Write-Host "  Restart-Service WSLService -Force"
-            Write-Host "then start Docker Desktop again. If 'wsl --shutdown' hangs too, reboot."
+            Write-Host "then start Docker Desktop again. If both fail, reboot."
         }
         else {
             Write-Host "Docker is installed but not running. Open Docker Desktop, wait until it says 'Engine running', then try again."

@@ -19,7 +19,8 @@
     "library": "Library",
     "inbox": "Inbox",
     "search": "Search",
-    "settings": "Settings"
+    "settings": "Settings",
+    "calendar": "Calendar"
   },
 
   "status": {
@@ -42,6 +43,22 @@
     "entertainment": "Watch",
     "receipts": "Receipts",
     "other": "Everything else"
+  },
+
+  "calendar": {
+    "savedThisMonth_one": "{{count}} saved this month",
+    "savedThisMonth_other": "{{count}} saved this month",
+    "noneThisMonth": "Nothing saved this month",
+    "today": "Today",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "allDay": "All day",
+    "more_one": "+{{count}}",
+    "more_other": "+{{count}}",
+    "untitled": "Screenshot",
+    "nothingOnDay": "Nothing saved for this day.",
+    "emptyTitle": "No dates yet",
+    "emptyBody": "When a screenshot turns out to hold a date, it shows up here on the day it points at."
   },
 
   "home": {

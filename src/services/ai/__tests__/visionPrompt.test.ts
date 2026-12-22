@@ -44,7 +44,7 @@ test('the Gemini schema keeps every field the normalizer reads', () => {
 
   const entities = (properties.entities as { properties: Record<string, unknown> }).properties;
   // Dates, times and places are the point of the whole prompt.
-  for (const field of ['dates', 'times', 'locations']) {
+  for (const field of ['jalaliDates', 'dates', 'times', 'locations']) {
     assert.ok(field in entities, `entities.${field} is missing`);
   }
 
@@ -71,10 +71,13 @@ test('the model is made to find the date before it writes the title', () => {
   const entities = GEMINI_ANALYSIS_SCHEMA.properties.entities as { properties: object };
   const fields = Object.keys(entities.properties);
   assert.deepEqual(
-    fields.slice(0, 3),
-    ['dates', 'times', 'locations'],
+    fields.slice(0, 4),
+    ['jalaliDates', 'dates', 'times', 'locations'],
     'when and where are searched for first'
   );
+  // The Persian date is settled before the Gregorian one, so the Gregorian is
+  // derived from the day the model actually read rather than the reverse.
+  assert.ok(fields.indexOf('jalaliDates') < fields.indexOf('dates'));
 });
 
 test('every object in the Gemini schema is given an explicit field order', () => {
@@ -93,7 +96,7 @@ test('the prompt pins the capture moment the model resolves dates against', () =
     capturedDate: '2026-12-22',
     capturedTime: '14:05',
     capturedWeekday: 'Tuesday',
-    capturedJalali: '1 دی 1405 (1405-10-01)',
+    capturedJalali: [1405, 10, 1],
     language: 'fa',
   });
 
@@ -103,8 +106,47 @@ test('the prompt pins the capture moment the model resolves dates against', () =
   // A Jalali date with no year ("۲۸ بهمن") can only be resolved against today
   // on the same calendar.
   assert.match(prompt, /1405-10-01/);
+  assert.match(prompt, /۱ دی ۱۴۰۵/);
   // Free text has to come back in the language the app is showing.
   assert.match(prompt, /Persian/);
+});
+
+test('the bare-day rule is worked out per capture date, not left to the model', () => {
+  // ۱۵ ام, screenshotted on ۲ دی ۱۴۰۵, came back as ۱۵ بهمن: the 15th of دی
+  // was more than a fortnight away. The standing instructions used to carry a
+  // worked example built on the day number ۱۵, and at temperature 0 the model
+  // copied its answer rather than applying its rule — so the two candidate
+  // months are computed here instead, where no example can be copied.
+  const prompt = buildUserPrompt({
+    capturedDate: '2026-12-23',
+    capturedTime: '00:07',
+    capturedWeekday: 'Wednesday',
+    capturedJalali: [1405, 10, 2],
+    language: 'fa',
+  });
+
+  assert.match(prompt, /دی ۱۴۰۵ when that number is 2 or higher/);
+  assert.match(prompt, /بهمن ۱۴۰۵ only when it is lower than 2/);
+  // No day number the model could lift straight out of an example.
+  assert.doesNotMatch(SYSTEM_INSTRUCTION, /۱۵ (?:دی|بهمن|آذر) ۱۴۰۵/);
+
+  // The last month of the year rolls the year over with it.
+  const esfand = buildUserPrompt({
+    capturedDate: '2027-03-15',
+    capturedTime: '09:00',
+    capturedWeekday: 'Monday',
+    capturedJalali: [1405, 12, 24],
+    language: 'fa',
+  });
+  assert.match(esfand, /اسفند ۱۴۰۵ when that number is 24 or higher/);
+  assert.match(esfand, /فروردین ۱۴۰۶ only when it is lower than 24/);
+});
+
+test('a month from another message cannot supply a missing one', () => {
+  // The screenshot also held "۲۸ ام بهمن ساعت ۵ بریم بیرون" further up the
+  // thread, and the reading of a bare "۱۵ ام" borrowed its month.
+  assert.match(SYSTEM_INSTRUCTION, /does NOT supply the missing month/);
+  assert.match(SYSTEM_INSTRUCTION, /never blend two of them into\s+one/);
 });
 
 test('the system instruction covers Jalali dates and the traps around them', () => {
@@ -119,11 +161,23 @@ test('a day number with no month is pinned to the capture month, or the next one
   // roll forward when the day has already gone past — and say that Persian
   // text counts Jalali months, not Gregorian ones.
   assert.match(SYSTEM_INSTRUCTION, /NO MONTH/);
-  assert.match(SYSTEM_INSTRUCTION, /NEXT month/);
-  assert.match(SYSTEM_INSTRUCTION, /۱۵ دی ۱۴۰۵/);
-  assert.match(SYSTEM_INSTRUCTION, /۱۵ بهمن ۱۴۰۵/);
+  assert.match(SYSTEM_INSTRUCTION, /NEXT Jalali month/);
+  assert.match(SYSTEM_INSTRUCTION, /never pick the later of the two/);
   // The title said ۳۰ آذر while the stored date was nine days off it.
-  assert.match(SYSTEM_INSTRUCTION, /never let the two disagree/);
+  assert.match(SYSTEM_INSTRUCTION, /never let the two\s+disagree/);
+});
+
+test('the model is told to hand over the Persian date rather than convert it', () => {
+  // A reading titled ۱۵ بهمن arrived with 2027-02-16 — ۲۷ بهمن — in
+  // entities.dates. The model resolves the Persian day well and converts it
+  // badly, so the conversion is taken off it entirely.
+  assert.match(SYSTEM_INSTRUCTION, /entities\.jalaliDates/);
+  assert.match(SYSTEM_INSTRUCTION, /DO NOT DO CALENDAR ARITHMETIC IN YOUR HEAD/);
+
+  const entities = (
+    GEMINI_ANALYSIS_SCHEMA.properties.entities as { properties: Record<string, unknown> }
+  ).properties;
+  assert.ok('jalaliDates' in entities, 'the schema has nowhere to put the Persian date');
 });
 
 test('the system instruction puts the date and time search before everything else', () => {

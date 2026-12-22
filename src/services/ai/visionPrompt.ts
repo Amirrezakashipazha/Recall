@@ -1,3 +1,5 @@
+import { faDigits } from '@/localization/datetime';
+import { MONTHS as JALALI_MONTHS } from '@/services/datevision/resolver';
 import type { Language } from '@/types';
 
 import { SCREENSHOT_ANALYSIS_SCHEMA } from './analysisSchema';
@@ -77,28 +79,40 @@ Rules for reading:
   place or a date that is not shown. An empty string or empty array is always
   better than a guess.
 - Read Persian and English equally. Persian screenshots are the common case.
-- Dates: always return ISO 8601 (YYYY-MM-DD) in "entities.dates", converted to
-  the Gregorian calendar. Jalali/Shamsi dates ("۲۵ آذر ۱۴۰۵", "۲۸ بهمن",
-  "1405/09/25") must be converted, not copied. A Jalali date written with no
-  year ("۲۸ بهمن") is the next time that day comes round from the capture date
-  given in the message. Persian-Indic digits (۰۱۲۳۴۵۶۷۸۹) are digits.
+- Dates: settle the day on the calendar it was WRITTEN on, then report it
+  twice. A Jalali/Shamsi date ("۲۵ آذر ۱۴۰۵", "۲۸ بهمن", "1405/09/25") goes in
+  "entities.jalaliDates" as "YYYY-MM-DD" with its Jalali year — ۲۵ آذر ۱۴۰۶
+  is "1406-09-25" — and its Gregorian equivalent goes in "entities.dates".
+  A date written in Gregorian leaves the "jalaliDates" entry an empty string.
+  The two arrays are read side by side, one entry each, in the same order.
+  Persian-Indic digits (۰۱۲۳۴۵۶۷۸۹) are digits.
+- DO NOT DO CALENDAR ARITHMETIC IN YOUR HEAD. Converting Jalali to Gregorian
+  is the one thing you are reliably bad at, and the app converts
+  "entities.jalaliDates" itself with a real conversion table — that result is
+  the date it keeps. Your job is only to name the right Persian day. Fill
+  "jalaliDates" before "dates", and never let a shaky conversion talk you out
+  of the Persian day you already read.
 - Relative dates ("فردا", "tomorrow", "پنجشنبه", "next Friday", "آخر هفته")
   are resolved against the capture date given in the message, and the resolved
-  calendar date is what you return.
+  calendar date is what you return. A Jalali date written with no year
+  ("۲۸ بهمن") is the next time that day comes round from the capture date.
 - A DAY NUMBER WITH NO MONTH ("۱۵ ام", "۱۵م", "روز ۱۵", "the 15th", "on the
-  3rd") means that day of the month the screenshot was taken in. If that day
-  has already gone past, it means the same day of the NEXT month. Never reach
-  for a month that was not written and is not the capture month or the one
-  after it.
-  In Persian text the month is the Jalali one, not the Gregorian: with a
-  capture date of ۱ دی ۱۴۰۵, "۱۵ ام" is ۱۵ دی ۱۴۰۵ — which is 2027-01-05, not
-  the 15th of December and not any day in آذر. With a capture date of
-  ۲۰ دی ۱۴۰۵, the same "۱۵ ام" is ۱۵ بهمن ۱۴۰۵, because the 15th of دی has
-  already passed.
-  Work the month out on the Persian calendar first, then convert the finished
-  Jalali date to Gregorian once. Any date you name in "title" or "summary"
-  must be the same day as the one in "entities.dates" — never convert twice
-  and never let the two disagree.
+  3rd") means that day of the month the screenshot was taken in, and in
+  Persian text that is the Jalali month, never the Gregorian one. If that day
+  has already gone past, it means the same day of the NEXT Jalali month.
+  The user message works this out for you and names the only two months a bare
+  day number may land in. Use the one its rule points at. Never reach for any
+  other month, and never pick the later of the two for a day that has not
+  gone past yet.
+- A month written somewhere else in the picture belongs to the message it was
+  written in. An older bubble, a quoted reply, a message further up the thread
+  that says "۲۸ بهمن" does NOT supply the missing month for a bare "۱۵ ام"
+  lower down. Each message carries its own date; never blend two of them into
+  one.
+- Commit to one reading. "title" and "summary" state a single date — no
+  alternatives, no "or", no "could also be". Any date you name in them must be
+  the same day as the one in "entities.jalaliDates": never let the two
+  disagree.
 - Times: 24-hour HH:MM in "entities.times". A bare "ساعت ۵" / "at 5" with no
   AM/PM is daytime unless the screenshot says otherwise: 8–11 is morning, 12 is
   noon, 1–7 is afternoon or evening.
@@ -127,14 +141,46 @@ export interface PromptContext {
   /** Weekday name of the capture date, so relative weekdays resolve correctly. */
   capturedWeekday: string;
   /**
-   * The same day on the Persian calendar, e.g. "۱ دی ۱۴۰۵ (1405-10-01)".
+   * The same day on the Persian calendar, as `[year, month (1-12), day]`.
    *
    * Without it the model has to work out today's Jalali date from the
    * Gregorian one before it can resolve "۲۸ بهمن" or "آخر هفته", and it gets
    * that wrong often enough to land events in the wrong month.
+   *
+   * Numbers rather than a formatted string because the bare-day rule below is
+   * arithmetic on them: a worked example written into the standing
+   * instructions gets copied verbatim onto whatever day number the screenshot
+   * happens to show.
    */
-  capturedJalali: string;
+  capturedJalali: [year: number, month: number, day: number];
   language: Language;
+}
+
+function pad2(value: number): string {
+  return String(value).padStart(2, '0');
+}
+
+/**
+ * The bare-day rule, worked out for this capture date.
+ *
+ * "۱۵ ام" with no month is the single most common way a Persian chat names a
+ * day, and deciding which month it falls in is calendar arithmetic — the part
+ * of the job the model is worst at. So the two candidate months are named
+ * here, with the day number that separates them, and nothing is left for it to
+ * work out.
+ */
+function bareDayRule([year, month, day]: PromptContext['capturedJalali']): string {
+  const thisMonth = JALALI_MONTHS[month - 1];
+  const nextMonth = JALALI_MONTHS[month % 12];
+  const nextYear = month === 12 ? year + 1 : year;
+
+  return [
+    'A day number written with no month, in Persian text, means a day of',
+    `${thisMonth} ${faDigits(year)} when that number is ${day} or higher`,
+    `(${day} is today, and today has not gone past),`,
+    `and a day of ${nextMonth} ${faDigits(nextYear)} only when it is lower than ${day}.`,
+    'Those are the only two months it can land in.',
+  ].join(' ');
 }
 
 /** The per-screenshot half of the prompt: the facts only this image comes with. */
@@ -145,10 +191,15 @@ export function buildUserPrompt({
   capturedJalali,
   language,
 }: PromptContext): string {
+  const [year, month, day] = capturedJalali;
+  const jalaliDate = `${faDigits(day)} ${JALALI_MONTHS[month - 1]} ${faDigits(year)} (${year}-${pad2(month)}-${pad2(day)})`;
+
   return [
     `This screenshot was taken on ${capturedDate} (${capturedWeekday}) at ${capturedTime} local time.`,
-    `That same day on the Persian calendar is ${capturedJalali}.`,
-    'Resolve every relative date and time against that moment, and return the Gregorian result.',
+    `That same day on the Persian calendar is ${jalaliDate}.`,
+    'Resolve every relative date and time against that moment.',
+    bareDayRule(capturedJalali),
+    'Report each Persian date in "entities.jalaliDates" and let the app convert it; do not convert it yourself.',
     'Search the image for a date or a time first, before you read anything else in it.',
     `Write "title", "summary" and every action "label" in ${LANGUAGE_NAMES[language]}.`,
     'Keep names, brands, places and URLs in the script they appear in.',

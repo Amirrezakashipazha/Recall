@@ -2,7 +2,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
 import { config, metisEndpoint } from '@/services/config';
 import { civilToDays } from '@/services/datevision/calendar';
-import { MONTHS as JALALI_MONTHS, parts } from '@/services/datevision/resolver';
+import { parts } from '@/services/datevision/resolver';
 import { log } from '@/services/logger';
 import type { ScreenshotAnalysis } from '@/types';
 
@@ -42,11 +42,10 @@ function pad(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-/** The capture day on the Persian calendar, named and numbered. */
-function jalaliAnchor(captured: Date): string {
+/** The capture day on the Persian calendar, as year, month and day. */
+function jalaliAnchor(captured: Date): [number, number, number] {
   const days = civilToDays(captured.getFullYear(), captured.getMonth() + 1, captured.getDate());
-  const [year, month, day] = parts(days, 'jalali');
-  return `${day} ${JALALI_MONTHS[month - 1]} ${year} (${year}-${pad(month)}-${pad(day)})`;
+  return parts(days, 'jalali');
 }
 
 function promptContextFor(context: AnalysisContext): PromptContext {

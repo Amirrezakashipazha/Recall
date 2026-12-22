@@ -19,7 +19,8 @@
     "library": "کتابخانه",
     "inbox": "صندوق ورودی",
     "search": "جستجو",
-    "settings": "تنظیمات"
+    "settings": "تنظیمات",
+    "calendar": "تقویم"
   },
 
   "status": {
@@ -42,6 +43,22 @@
     "entertainment": "تماشا",
     "receipts": "رسیدها",
     "other": "بقیه موارد"
+  },
+
+  "calendar": {
+    "savedThisMonth_one": "{{count}} مورد در این ماه",
+    "savedThisMonth_other": "{{count}} مورد در این ماه",
+    "noneThisMonth": "این ماه چیزی ذخیره نشده",
+    "today": "امروز",
+    "previousMonth": "ماه قبل",
+    "nextMonth": "ماه بعد",
+    "allDay": "تمام روز",
+    "more_one": "+{{count}}",
+    "more_other": "+{{count}}",
+    "untitled": "اسکرین‌شات",
+    "nothingOnDay": "برای این روز چیزی ذخیره نشده است.",
+    "emptyTitle": "هنوز تاریخی نیست",
+    "emptyBody": "وقتی اسکرین‌شاتی تاریخی داشته باشد، همان‌جا در روزی که به آن اشاره می‌کند دیده می‌شود."
   },
 
   "home": {

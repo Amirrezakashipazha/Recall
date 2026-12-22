@@ -91,13 +91,14 @@ modules/screenshot-monitor/     Expo native module — the only native code
 
 src/
   app/                          Expo Router routes
-    (tabs)/                     Home · Library · Inbox · Search · Settings
+    (tabs)/                     Home · Calendar · Library · Inbox · Search · Settings
     screenshot/[id].tsx         Detail
     collection/[category].tsx   Smart collection
     onboarding/                 5-step first run
   components/                   UI, all styled with NativeWind
   services/
     ai/                         Both readers, and the choice between them
+    calendar/                   The month grid, and the dates read out of the library
     database/                   SQLite schema and repositories
     screenshots/                Permissions, monitor, queue, pipeline
     privacy/                    On-device sensitive-content scanner

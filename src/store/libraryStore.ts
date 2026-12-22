@@ -34,6 +34,7 @@ interface LibraryState {
   undoDelete(): void;
   commitDelete(): Promise<void>;
   /** Every screenshot that is not archived, not just the loaded page. */
+  listAll(): Promise<ScreenshotRecord[]>;
   allIds(): Promise<string[]>;
 }
 
@@ -156,8 +157,12 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
     await get().refresh();
   },
 
+  async listAll() {
+    return screenshotRepository.list({ limit: 1_000_000 });
+  },
+
   async allIds() {
-    const records = await screenshotRepository.list({ limit: 1_000_000 });
+    const records = await get().listAll();
     return records.map((record) => record.id);
   },
 }));
