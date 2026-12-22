@@ -34,6 +34,14 @@ export const config = {
   metisApiKey: process.env.EXPO_PUBLIC_METIS_API_KEY || undefined,
   /** Overrides where Metis itself lives. Only needed for testing. */
   metisBaseUrl: process.env.EXPO_PUBLIC_METIS_BASE_URL || undefined,
+  /**
+   * Pretends the user holds this plan, so paid features can be tried without
+   * buying one. `monthly` or `sixMonths`; anything else is ignored.
+   *
+   * Only a development build honours it (see `devForcedPlan` in billing): a
+   * release ignores it however it was built, so no APK can hand itself a plan.
+   */
+  devForcePlan: process.env.EXPO_PUBLIC_DEV_FORCE_PLAN || undefined,
 } as const;
 
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey);

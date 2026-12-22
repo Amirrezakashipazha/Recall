@@ -8,6 +8,12 @@ export const PRODUCT_IDS = {
 
 export type PlanId = keyof typeof PRODUCT_IDS;
 
+/** Whether a string names a plan, for values that come from outside the code. */
+export function isPlanId(value: unknown): value is PlanId {
+  // `hasOwn`, not `in`: `in` would accept 'toString' and every other inherited key.
+  return typeof value === 'string' && Object.hasOwn(PRODUCT_IDS, value);
+}
+
 export const FREE_REMINDERS_PER_MONTH = 5;
 
 /** How long a Bazaar answer is used without asking again. */

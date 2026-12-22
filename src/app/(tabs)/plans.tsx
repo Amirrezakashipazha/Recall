@@ -49,8 +49,10 @@ export default function PlansScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!billingAvailable) return;
+      // Asked even where plans cannot be bought: a plan forced on in
+      // development has to show as active here like a bought one does.
       void currentPlan().then(setPlan);
+      if (!billingAvailable) return;
       // Without an answer the built-in prices stay.
       storePrices().then(setPrices, () => {});
     }, [])

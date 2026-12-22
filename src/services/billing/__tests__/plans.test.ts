@@ -7,6 +7,7 @@ import {
   cloudAllowance,
   cloudRemaining,
   isFresh,
+  isPlanId,
   planFromPurchases,
   planWhileOffline,
   takeCloudAnalysis,
@@ -87,4 +88,15 @@ test('a lapsed subscription takes the allowance away without going negative', ()
   const usage: CloudUsage = { month: '1405-9', used: 50 };
   assert.equal(cloudRemaining(usage, '1405-9', null), 0);
   assert.equal(takeCloudAnalysis(usage, '1405-9', null), null);
+});
+
+test('only a real plan name can be forced on in development', () => {
+  assert.equal(isPlanId('monthly'), true);
+  assert.equal(isPlanId('sixMonths'), true);
+  // A typo, or a leftover value, must leave the user free rather than throw.
+  assert.equal(isPlanId('yearly'), false);
+  assert.equal(isPlanId(''), false);
+  assert.equal(isPlanId(undefined), false);
+  // Inherited object keys are not plans either.
+  assert.equal(isPlanId('toString'), false);
 });

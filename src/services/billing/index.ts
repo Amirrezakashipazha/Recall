@@ -11,6 +11,7 @@ import {
   cloudAllowance,
   cloudRemaining,
   isFresh,
+  isPlanId,
   planFromPurchases,
   planWhileOffline,
   takeCloudAnalysis,
@@ -39,6 +40,25 @@ const CLOUD_USAGE_KEY = 'billing.cloudAnalyses';
  */
 export const billingAvailable = Boolean(bazaarModule && config.bazaarRsaKey);
 
+/**
+ * A plan handed out by `EXPO_PUBLIC_DEV_FORCE_PLAN` instead of being bought.
+ *
+ * It stands in for a real purchase everywhere, so the app looks and behaves
+ * exactly as it does for a subscriber — the plan shows as active, reminders
+ * stop being counted, online analysis gets its monthly allowance. That is the
+ * point: testing the paid app through a different code path would only prove
+ * the different code path works.
+ *
+ * `null` unless this is a development build, whatever the variable says. The
+ * Bazaar key can stay in `.env` alongside it, so buying can still be tested.
+ */
+export const devForcedPlan: PlanId | null =
+  __DEV__ && isPlanId(config.devForcePlan) ? config.devForcePlan : null;
+
+if (devForcedPlan) {
+  log.warn('billing', `pretending to hold the ${devForcedPlan} plan (EXPO_PUBLIC_DEV_FORCE_PLAN)`);
+}
+
 function bazaar() {
   if (!bazaarModule || !config.bazaarRsaKey) throw new Error('Billing is not configured');
   return { billing: bazaarModule, key: config.bazaarRsaKey };
@@ -61,6 +81,9 @@ export async function refreshPlan(): Promise<PlanId | null> {
 
 /** The current plan, from the last answer if it is recent. Never throws. */
 export async function currentPlan(): Promise<PlanId | null> {
+  // Before everything else, and before Bazaar is asked: a forced plan is meant
+  // to be indistinguishable from a bought one.
+  if (devForcedPlan) return devForcedPlan;
   if (!billingAvailable) return null;
   const entitlement = await cached();
   if (isFresh(entitlement, Date.now())) return entitlement.plan;
@@ -143,9 +166,12 @@ const cloudUsage = () => keyValueStore.get<CloudUsage>(CLOUD_USAGE_KEY, { month:
  * all, which would leave online analysis impossible to try. A release build
  * gets no such help: without billing every user is free, so nothing is
  * uploaded and nothing is charged.
+ *
+ * With a Bazaar key present but nothing bought, `EXPO_PUBLIC_DEV_FORCE_PLAN`
+ * is the way in — `currentPlan()` returns it.
  */
 async function planForCloud(): Promise<PlanId | null> {
-  if (!billingAvailable && __DEV__) return 'monthly';
+  if (!billingAvailable && __DEV__ && !devForcedPlan) return 'monthly';
   return currentPlan();
 }
 
