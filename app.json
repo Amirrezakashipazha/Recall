@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.recallapp.recall",
+      "bundleIdentifier": "com.recallquill.app",
       "supportsTablet": true,
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Recall needs access to your photo library so it can detect new screenshots and let you pick photos to analyze.",
@@ -18,7 +18,7 @@
       }
     },
     "android": {
-      "package": "com.recallapp.recall",
+      "package": "com.recallquill.app",
       "adaptiveIcon": {
         "backgroundColor": "#6950E5",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

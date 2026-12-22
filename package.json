@@ -75,6 +75,7 @@
     "apk:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Dev",
     "apk:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Production",
     "aab:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk-docker.ps1 -Production -Aab",
+    "bin:bazaar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sign-aab-bazaar.ps1",
     "train": "node scripts/train-all.js",
     "train:ocr": "node scripts/train-ocr.js",
     "datevision:start": "docker compose -f datevision/compose.yaml up -d --build",

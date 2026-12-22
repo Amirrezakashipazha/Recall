@@ -50,3 +50,6 @@ credentials.json
 
 # OCR training: downloads, generated lines, your own screenshots, old models
 /training/
+
+# Cafe Bazaar bundle-signer jar (downloaded)
+/tools/bundlesigner.jar
