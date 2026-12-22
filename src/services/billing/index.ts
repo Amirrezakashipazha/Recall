@@ -10,8 +10,8 @@ import {
   PRODUCT_IDS,
   cloudAllowance,
   cloudRemaining,
+  forcedPlan,
   isFresh,
-  isPlanId,
   planFromPurchases,
   planWhileOffline,
   takeCloudAnalysis,
@@ -49,11 +49,13 @@ export const billingAvailable = Boolean(bazaarModule && config.bazaarRsaKey);
  * point: testing the paid app through a different code path would only prove
  * the different code path works.
  *
- * `null` unless this is a development build, whatever the variable says. The
- * Bazaar key can stay in `.env` alongside it, so buying can still be tested.
+ * `null` in a store build, whatever the variable says — that is the line this
+ * does not cross. Every other build honours it, the sideloaded APK from
+ * `pnpm apk` included, which is the one that matters: paid features are only
+ * really tested on a real phone. The Bazaar key can stay in `.env` alongside
+ * it, so buying can still be tested too.
  */
-export const devForcedPlan: PlanId | null =
-  __DEV__ && isPlanId(config.devForcePlan) ? config.devForcePlan : null;
+export const devForcedPlan: PlanId | null = forcedPlan(config.devForcePlan, config.storeBuild);
 
 if (devForcedPlan) {
   log.warn('billing', `pretending to hold the ${devForcedPlan} plan (EXPO_PUBLIC_DEV_FORCE_PLAN)`);
@@ -162,13 +164,12 @@ const cloudUsage = () => keyValueStore.get<CloudUsage>(CLOUD_USAGE_KEY, { month:
 /**
  * The plan the online allowance is read from.
  *
- * In a development build with no Bazaar key there is no way to hold a plan at
- * all, which would leave online analysis impossible to try. A release build
- * gets no such help: without billing every user is free, so nothing is
- * uploaded and nothing is charged.
- *
- * With a Bazaar key present but nothing bought, `EXPO_PUBLIC_DEV_FORCE_PLAN`
- * is the way in — `currentPlan()` returns it.
+ * Running from Metro with no Bazaar key, there is no way to hold a plan at all,
+ * which would leave online analysis impossible to try. Every built APK takes
+ * the normal route instead: either a bought plan, or the one
+ * `EXPO_PUBLIC_DEV_FORCE_PLAN` hands it, which `pnpm apk` sets. A store build
+ * gets no help of either kind — without billing every user there is free, so
+ * nothing is uploaded and nothing is charged.
  */
 async function planForCloud(): Promise<PlanId | null> {
   if (!billingAvailable && __DEV__ && !devForcedPlan) return 'monthly';

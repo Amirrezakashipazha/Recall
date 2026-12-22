@@ -38,10 +38,21 @@ export const config = {
    * Pretends the user holds this plan, so paid features can be tried without
    * buying one. `monthly` or `sixMonths`; anything else is ignored.
    *
-   * Only a development build honours it (see `devForcedPlan` in billing): a
-   * release ignores it however it was built, so no APK can hand itself a plan.
+   * `pnpm apk` sets it to `monthly` by default, so a sideloaded APK can use
+   * online analysis out of the box. `storeBuild` below is what stops it ever
+   * reaching a paying user (see `forcedPlan` in billing).
    */
   devForcePlan: process.env.EXPO_PUBLIC_DEV_FORCE_PLAN || undefined,
+  /**
+   * Whether this build is headed for a store (Cafe Bazaar, Google Play).
+   *
+   * Set by the builds that produce a store artifact and by nothing else:
+   * `pnpm apk:prod` and `pnpm aab:prod` pass it as a Docker build arg, and
+   * eas.json sets it on the production profile. Both put it in the build
+   * environment rather than `.env`, which cannot override it, so a store
+   * artifact can never pick up a forced plan left in a local `.env`.
+   */
+  storeBuild: process.env.EXPO_PUBLIC_STORE_BUILD === '1',
 } as const;
 
 export const hasSupabase = Boolean(config.supabaseUrl && config.supabaseAnonKey);

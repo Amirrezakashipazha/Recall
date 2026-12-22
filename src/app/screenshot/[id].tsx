@@ -288,22 +288,29 @@ function Details({
     if (cleaned.length) rows.push({ label, value: cleaned.join(', ') });
   };
 
+  // When and where lead: that is what the screenshot was kept for, and the
+  // times row is the only place a time shows up when there is no date to pair
+  // it with into a calendar action.
+  push(
+    t('screenshotDetail.dates'),
+    analysis.entities.dates?.map((date) => describeDay(date, language))
+  );
+  push(
+    t('screenshotDetail.times'),
+    analysis.entities.times?.map((time) => localizeNumber(time, language))
+  );
+  push(t('screenshotDetail.places'), analysis.entities.locations);
   if (analysis.likelyIntent) {
     rows.push({ label: t('screenshotDetail.probableIntent'), value: analysis.likelyIntent.replace(/_/g, ' ') });
   }
   push(t('screenshotDetail.people'), analysis.entities.people);
   push(t('screenshotDetail.products'), analysis.entities.products);
   push(t('screenshotDetail.brands'), analysis.entities.brands);
-  push(t('screenshotDetail.places'), analysis.entities.locations);
   push(
     t('screenshotDetail.prices'),
     analysis.entities.prices?.map((price) =>
       [price.currency, localizeNumber(price.amount.toFixed(2), language)].filter(Boolean).join(' ')
     )
-  );
-  push(
-    t('screenshotDetail.dates'),
-    analysis.entities.dates?.map((date) => describeDay(date, language))
   );
   push(t('screenshotDetail.links'), analysis.entities.urls);
 

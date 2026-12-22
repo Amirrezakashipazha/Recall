@@ -26,48 +26,56 @@ const ACTION_TYPES: SuggestedActionType[] = [
  * Every field is `required` and empty values are used for "not present" —
  * structured outputs need `additionalProperties: false` everywhere, and a fully
  * required schema is far easier for the model to satisfy than a sparse one.
+ *
+ * Field order is load-bearing, not cosmetic. The model fills the object in the
+ * order it is written (see `propertyOrdering` in visionPrompt.ts), so every
+ * field it writes early is one it has to commit to before reading the rest of
+ * the image. "When" comes first for that reason: a title written before the
+ * date has been found describes the app the screenshot was taken in, while one
+ * written after it names the plan the user actually screenshotted.
  */
 export const SCREENSHOT_ANALYSIS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: [
+    'entities',
+    'category',
+    'likelyIntent',
     'title',
     'summary',
-    'category',
     'confidence',
-    'likelyIntent',
-    'entities',
     'tags',
     'suggestedActions',
   ],
   properties: {
-    title: {
-      type: 'string',
-      description: 'Short, human title for the screenshot. No trailing punctuation.',
-    },
-    summary: {
-      type: 'string',
-      description: 'One or two sentences describing what this screenshot contains.',
-    },
-    category: { type: 'string', enum: SCREENSHOT_CATEGORIES },
-    confidence: {
-      type: 'number',
-      description: 'How confident you are in the category, from 0 to 1.',
-    },
-    likelyIntent: {
-      type: 'string',
-      description:
-        'Why the user probably took this screenshot, as a snake_case verb phrase such as consider_purchase, visit_later, reply_later, attend_event, catch_flight, read_later, keep_record. Empty string if genuinely unclear.',
-    },
     entities: {
       type: 'object',
       additionalProperties: false,
-      required: ['people', 'products', 'brands', 'locations', 'prices', 'dates', 'times', 'urls'],
+      // Dates and times first: everything else in the screenshot is read in
+      // the light of whether there is a plan in it.
+      required: ['dates', 'times', 'locations', 'people', 'products', 'brands', 'prices', 'urls'],
       properties: {
+        dates: {
+          type: 'array',
+          description:
+            'Every calendar date the screenshot refers to — the first search of the image, before anything else is read. Look for them anywhere: message text, captions, posters, tickets, forms, headings.',
+          items: { type: 'string', description: 'ISO 8601 date (YYYY-MM-DD) where resolvable.' },
+        },
+        times: {
+          type: 'array',
+          description:
+            'Every clock time the screenshot refers to, in the same order as the dates they belong with.',
+          items: { type: 'string', description: '24h HH:MM.' },
+        },
+        locations: {
+          type: 'array',
+          description:
+            'Where the thing happens: venue, shop, clinic, street, city or branch. When a date or time was found, the place that goes with it comes first.',
+          items: { type: 'string' },
+        },
         people: { type: 'array', items: { type: 'string' } },
         products: { type: 'array', items: { type: 'string' } },
         brands: { type: 'array', items: { type: 'string' } },
-        locations: { type: 'array', items: { type: 'string' } },
         prices: {
           type: 'array',
           items: {
@@ -80,13 +88,28 @@ export const SCREENSHOT_ANALYSIS_SCHEMA = {
             },
           },
         },
-        dates: {
-          type: 'array',
-          items: { type: 'string', description: 'ISO 8601 date (YYYY-MM-DD) where resolvable.' },
-        },
-        times: { type: 'array', items: { type: 'string', description: '24h HH:MM.' } },
         urls: { type: 'array', items: { type: 'string' } },
       },
+    },
+    category: { type: 'string', enum: SCREENSHOT_CATEGORIES },
+    likelyIntent: {
+      type: 'string',
+      description:
+        'Why the user probably took this screenshot, as a snake_case verb phrase. When entities.dates or entities.times has anything in it, this is almost always a plan the user has to be somewhere or do something: attend_event, catch_flight, keep_appointment, meet_someone, set_reminder. Otherwise: consider_purchase, visit_later, reply_later, read_later, keep_record. Empty string if genuinely unclear.',
+    },
+    title: {
+      type: 'string',
+      description:
+        'Short, human title. When a date or a time was found, the title is that plan — what happens and when, e.g. "Cafe with Raja, tomorrow 19:40" — never the name of the app or screen it was taken in. No trailing punctuation.',
+    },
+    summary: {
+      type: 'string',
+      description:
+        'One or two sentences. When a date or a time was found, the first sentence says when and where, and nothing else in the screenshot is mentioned unless it belongs to that plan. Otherwise, what the screenshot contains.',
+    },
+    confidence: {
+      type: 'number',
+      description: 'How confident you are in the category, from 0 to 1.',
     },
     tags: {
       type: 'array',

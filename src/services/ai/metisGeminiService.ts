@@ -1,6 +1,8 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
 import { config, metisEndpoint } from '@/services/config';
+import { civilToDays } from '@/services/datevision/calendar';
+import { MONTHS as JALALI_MONTHS, parts } from '@/services/datevision/resolver';
 import { log } from '@/services/logger';
 import type { ScreenshotAnalysis } from '@/types';
 
@@ -40,12 +42,20 @@ function pad(n: number): string {
   return String(n).padStart(2, '0');
 }
 
+/** The capture day on the Persian calendar, named and numbered. */
+function jalaliAnchor(captured: Date): string {
+  const days = civilToDays(captured.getFullYear(), captured.getMonth() + 1, captured.getDate());
+  const [year, month, day] = parts(days, 'jalali');
+  return `${day} ${JALALI_MONTHS[month - 1]} ${year} (${year}-${pad(month)}-${pad(day)})`;
+}
+
 function promptContextFor(context: AnalysisContext): PromptContext {
   const captured = new Date(context.capturedAt ?? Date.now());
   return {
     capturedDate: `${captured.getFullYear()}-${pad(captured.getMonth() + 1)}-${pad(captured.getDate())}`,
     capturedTime: `${pad(captured.getHours())}:${pad(captured.getMinutes())}`,
     capturedWeekday: WEEKDAYS[captured.getDay()],
+    capturedJalali: jalaliAnchor(captured),
     language: context.language ?? 'en',
   };
 }

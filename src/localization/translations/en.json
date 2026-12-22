@@ -248,6 +248,8 @@
     "places": "Places",
     "prices": "Prices",
     "dates": "Dates",
+
+    "times": "Times",
     "links": "Links",
     "localTitle": "Read on this phone — may not be accurate",
     "localOffline": "There was no internet connection, so Recall read this screenshot by itself. It finds dates and times only, and gets them wrong more often than the online reading does.",

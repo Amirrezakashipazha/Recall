@@ -49,7 +49,8 @@
       "channel": "production",
       "autoIncrement": true,
       "env": {
-        "NPM_CONFIG_NODE_LINKER": "hoisted"
+        "NPM_CONFIG_NODE_LINKER": "hoisted",
+        "EXPO_PUBLIC_STORE_BUILD": "1"
       }
     }
   },

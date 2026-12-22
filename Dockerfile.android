@@ -31,6 +31,11 @@ FROM ghcr.io/cirruslabs/android-sdk:36 AS builder
 # old URLs 404 (this is what broke the first version of this Dockerfile).
 # Gradle/AGP will still auto-download anything extra it needs (e.g. NDK/cmake
 # for reanimated/worklets) since the SDK licenses are pre-accepted.
+#
+# scripts/build-apk-docker.ps1 pulls this image (with retries) before invoking
+# `docker build`. BuildKit's own "load metadata" step has no retry, so a single
+# slow TLS handshake to ghcr.io otherwise fails the build in 10 seconds flat.
+# Keep this as the file's first FROM: the script reads the image name from it.
 ENV ANDROID_HOME=/opt/android-sdk-linux \
     ANDROID_SDK_ROOT=/opt/android-sdk-linux \
     GRADLE_USER_HOME=/root/.gradle
@@ -115,6 +120,22 @@ ARG UPDATE_CHANNEL=
 ARG VARIANT=release
 # "aab" builds an Android App Bundle (bundleRelease) for Google Play instead of an APK.
 ARG FORMAT=apk
+
+# --- Paid plan, handed to builds that are not for a store ---------------------
+# A sideloaded APK is for trying the app, and the paid half of it (online Gemini
+# analysis, unlimited reminders) can only really be tried on a phone, so
+# scripts/build-apk-docker.ps1 fills FORCE_PLAN with "monthly" for every build
+# except -Production, which clears it and sets STORE_BUILD=1 instead.
+#
+# Both are set here as ENV rather than left to .env on purpose: a value in the
+# environment wins over .env (@expo/env never overwrites what is already set),
+# so an EXPO_PUBLIC_DEV_FORCE_PLAN left in a local .env cannot follow a store
+# build out of the door. The script is the only thing that decides.
+ARG FORCE_PLAN=
+ARG STORE_BUILD=
+ENV EXPO_PUBLIC_DEV_FORCE_PLAN=$FORCE_PLAN \
+    EXPO_PUBLIC_STORE_BUILD=$STORE_BUILD
+
 RUN node -e "const fs=require('fs'),c=JSON.parse(fs.readFileSync('app.json')),e=process.env; \
     if(e.VARIANT==='debug'){c.expo.android.package+='.dev';c.expo.name='Recall Dev'} \
     if(e.VERSION_CODE)c.expo.android.versionCode=Number(e.VERSION_CODE); \

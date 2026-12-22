@@ -6,6 +6,7 @@ import {
   FREE_REMINDERS_PER_MONTH,
   cloudAllowance,
   cloudRemaining,
+  forcedPlan,
   isFresh,
   isPlanId,
   planFromPurchases,
@@ -90,7 +91,7 @@ test('a lapsed subscription takes the allowance away without going negative', ()
   assert.equal(takeCloudAnalysis(usage, '1405-9', null), null);
 });
 
-test('only a real plan name can be forced on in development', () => {
+test('only a real plan name is a plan', () => {
   assert.equal(isPlanId('monthly'), true);
   assert.equal(isPlanId('sixMonths'), true);
   // A typo, or a leftover value, must leave the user free rather than throw.
@@ -99,4 +100,18 @@ test('only a real plan name can be forced on in development', () => {
   assert.equal(isPlanId(undefined), false);
   // Inherited object keys are not plans either.
   assert.equal(isPlanId('toString'), false);
+});
+
+test('a forced plan is honoured everywhere except a store build', () => {
+  // What `pnpm apk` builds: the paid app, without a purchase.
+  assert.equal(forcedPlan('monthly', false), 'monthly');
+  assert.equal(forcedPlan('sixMonths', false), 'sixMonths');
+  // What `pnpm apk:prod` and the EAS production profile build: never a plan,
+  // whatever was left in .env. This is the one that must not regress.
+  assert.equal(forcedPlan('monthly', true), null);
+  assert.equal(forcedPlan('sixMonths', true), null);
+  // Unset, or a value that is not a plan, leaves the user free.
+  assert.equal(forcedPlan(undefined, false), null);
+  assert.equal(forcedPlan('', false), null);
+  assert.equal(forcedPlan('yearly', false), null);
 });

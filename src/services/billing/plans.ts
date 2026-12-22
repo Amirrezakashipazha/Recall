@@ -14,6 +14,21 @@ export function isPlanId(value: unknown): value is PlanId {
   return typeof value === 'string' && Object.hasOwn(PRODUCT_IDS, value);
 }
 
+/**
+ * The plan a build hands itself instead of one being bought, from
+ * `EXPO_PUBLIC_DEV_FORCE_PLAN`, or `null` for a free user.
+ *
+ * `storeBuild` is what keeps this honest: a build headed for Cafe Bazaar or
+ * Google Play gets no plan whatever the variable says. Everything else — the
+ * dev client and the sideloaded APK from `pnpm apk` — honours it, because
+ * trying the paid features on a real phone is the whole point, and a
+ * sideloaded APK is not something a stranger installs.
+ */
+export function forcedPlan(value: unknown, storeBuild: boolean): PlanId | null {
+  if (storeBuild) return null;
+  return isPlanId(value) ? value : null;
+}
+
 export const FREE_REMINDERS_PER_MONTH = 5;
 
 /** How long a Bazaar answer is used without asking again. */
