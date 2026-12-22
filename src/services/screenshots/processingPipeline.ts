@@ -1,7 +1,7 @@
 import ScreenshotMonitor from '@modules/screenshot-monitor';
 
 import { claimAutoReminder, shouldTellAboutLimit } from '@/services/billing';
-import { getAIService, PermanentAIError, TransientAIError } from '@/services/ai';
+import { analyzeScreenshot, PermanentAIError, TransientAIError } from '@/services/ai';
 import { screenshotRepository } from '@/services/database';
 import { resolveAttention } from '@/services/intent';
 import { log } from '@/services/logger';
@@ -89,8 +89,10 @@ export async function processJob(job: ScreenshotJob): Promise<ProcessOutcome> {
     privacyReason: privacy.reason ?? null,
   });
 
-  // 4. Analysis.
-  const analysis = await getAIService().analyze(prepared.uri, {
+  // 4. Analysis — online through Metis where that is available, on the phone
+  //    otherwise. Only a screenshot the privacy check cleared gets this far,
+  //    which is what makes it safe for the online route to upload it.
+  const analysis = await analyzeScreenshot(prepared.uri, {
     assetId: job.assetId,
     base64: prepared.base64,
     mimeType: prepared.mimeType,

@@ -146,7 +146,7 @@
     "analyzerDatevision": "On-device (no screenshots leave this phone)",
     "sectionSync": "Sync",
     "cloudSync": "Back up to Supabase",
-    "cloudSyncDetail": "Uploads titles and analysis only. Screenshots never leave the device.",
+    "cloudSyncDetail": "Uploads titles and analysis only, never the picture itself.",
     "sectionMaintenance": "Maintenance",
     "retryFailed": "Retry failed analyses",
     "retryFailedDetail": "Put everything that failed back in the queue.",
@@ -158,7 +158,16 @@
     "resetDetail": "Clears everything Recall has organised. Your screenshots are untouched.",
     "resetPromptTitle": "Reset Recall?",
     "resetPromptBody": "Everything Recall has organised will be deleted. Your photo library is not affected.",
-    "resetConfirm": "Reset"
+    "resetConfirm": "Reset",
+    "analyzerOnline": "Gemini online, with on-phone reading as the fallback",
+    "analyzerLocalOnly": "On-phone only (no screenshots leave this phone)",
+    "cloudAnalysis": "Online analysis",
+    "cloudAnalysisDetail": "Sends screenshots that passed the privacy check to Gemini, which reads them far more accurately. Turn it off to keep everything on this phone.",
+    "cloudAnalysisUnavailable": "Not available in this version.",
+    "sectionAnalysis": "Analysis",
+    "cloudRemaining": "{{remaining}} of {{total}} online analyses left this month",
+    "cloudRemainingNone": "No online analyses left this month — reading on the phone",
+    "cloudRemainingFree": "Online analysis is part of the paid plans"
   },
 
   "deleteAll": {
@@ -201,12 +210,12 @@
     "example3To": "Reply later",
     "example4From": "Flight",
     "example4To": "Travel",
-    "page3Title": "No uploads.\nNo organising.",
+    "page3Title": "Nothing to organise.",
     "page3Body1": "Take screenshots exactly like you already do.",
     "page3Body2": "Recall handles everything else.",
     "page4Title": "One permission.",
     "page4Body": "Recall needs access to detect new screenshots and organise them automatically.",
-    "page4Detail": "It only ever reads screenshots — and anything that looks sensitive never leaves your device.",
+    "page4Detail": "It only ever reads screenshots — and anything that looks sensitive is never sent anywhere.",
     "permissionBlocked": "Recall was not granted full photo access. Automatic discovery can’t work without it.",
     "openDeviceSettings": "Open device settings",
     "page5Title": "You’re all set.",
@@ -239,7 +248,17 @@
     "places": "Places",
     "prices": "Prices",
     "dates": "Dates",
-    "links": "Links"
+    "links": "Links",
+    "localTitle": "Read on this phone — may not be accurate",
+    "localOffline": "There was no internet connection, so Recall read this screenshot by itself. It finds dates and times only, and gets them wrong more often than the online reading does.",
+    "localQuota": "This month’s online analyses are all used up, so Recall read this screenshot by itself. It finds dates and times only, and gets them wrong more often.",
+    "localFailed": "The online analysis could not be reached, so Recall read this screenshot by itself. It finds dates and times only, and gets them wrong more often.",
+    "localOff": "Online analysis is turned off in Settings, so Recall read this screenshot on the phone. It finds dates and times only, and gets them wrong more often.",
+    "localUnconfigured": "This build has no online analysis, so Recall read this screenshot on the phone. It finds dates and times only.",
+    "localRetryHint": "Tap “Run again” below to read it online instead.",
+    "checkDetails": "Check the date and time before you rely on them.",
+    "localFreePlan": "Accurate online reading is part of the paid plans. On the free plan Recall reads every screenshot on this phone, which finds dates and times only and gets them wrong more often.",
+    "localUpgradeHint": "See Plans to read screenshots online."
   },
 
   "screenshotRow": {
@@ -295,7 +314,7 @@
 
   "pricing": {
     "title": "Plans",
-    "subtitle": "Everything is read on your phone. No account, no uploads.",
+    "subtitle": "Read on your phone for free, or online for accuracy with a plan.",
     "free": "Free",
     "comingSoon": "Coming soon",
     "everythingFree": "Everything in Free, and:",
@@ -307,7 +326,10 @@
       "library": "Library, inbox and search",
       "jalali": "Persian and Jalali calendar",
       "privacy": "Privacy protection and pause",
-      "unlimitedReminders": "Unlimited automatic reminders"
+      "unlimitedReminders": "Unlimited automatic reminders",
+      "localUnlimited": "Unlimited on-phone reading, online or not",
+      "onlineIncluded": "{{count}} accurate online analyses a month",
+      "localOnly": "On-phone reading of dates and times, unlimited"
     },
     "monthly": "Monthly",
     "sixMonths": "6 months",
@@ -325,6 +347,6 @@
 
   "watching": {
     "title": "Recall is watching for screenshots",
-    "body": "Everything is analysed on this phone."
+    "body": "Analysed on this phone, or online for accuracy with a plan."
   }
 }

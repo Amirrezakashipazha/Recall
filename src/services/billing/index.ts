@@ -8,20 +8,30 @@ import { log } from '@/services/logger';
 
 import {
   PRODUCT_IDS,
+  cloudAllowance,
+  cloudRemaining,
   isFresh,
   planFromPurchases,
   planWhileOffline,
+  takeCloudAnalysis,
   takeFreeReminder,
+  type CloudUsage,
   type Entitlement,
   type PlanId,
   type ReminderUsage,
 } from './plans';
 
-export { PRODUCT_IDS, type PlanId } from './plans';
+export {
+  CLOUD_ANALYSES_PER_MONTH,
+  PRODUCT_IDS,
+  cloudAllowance,
+  type PlanId,
+} from './plans';
 
 const ENTITLEMENT_KEY = 'billing.entitlement';
 const USAGE_KEY = 'billing.reminders';
 const LIMIT_TOLD_KEY = 'billing.limitTold';
+const CLOUD_USAGE_KEY = 'billing.cloudAnalyses';
 
 /**
  * Whether plans can be bought at all. While they cannot, nothing is limited:
@@ -85,7 +95,7 @@ export async function storePrices(): Promise<Record<string, string>> {
 }
 
 /** The month of the Persian calendar, which is how users here count months. */
-function monthKey(date = new Date()): string {
+export function monthKey(date = new Date()): string {
   const [year, month] = parts(
     civilToDays(date.getFullYear(), date.getMonth() + 1, date.getDate()),
     'jalali'
@@ -111,5 +121,55 @@ export async function shouldTellAboutLimit(): Promise<boolean> {
   const month = monthKey();
   if ((await keyValueStore.get<string>(LIMIT_TOLD_KEY, '')) === month) return false;
   await keyValueStore.set(LIMIT_TOLD_KEY, month);
+  return true;
+}
+
+// ------------------------------------------------- online (Gemini) analyses
+
+export interface CloudAllowance {
+  plan: PlanId | null;
+  /** Online analyses this plan includes each month. */
+  total: number;
+  /** Still unspent this month. */
+  remaining: number;
+}
+
+const cloudUsage = () => keyValueStore.get<CloudUsage>(CLOUD_USAGE_KEY, { month: '', used: 0 });
+
+/**
+ * The plan the online allowance is read from.
+ *
+ * In a development build with no Bazaar key there is no way to hold a plan at
+ * all, which would leave online analysis impossible to try. A release build
+ * gets no such help: without billing every user is free, so nothing is
+ * uploaded and nothing is charged.
+ */
+async function planForCloud(): Promise<PlanId | null> {
+  if (!billingAvailable && __DEV__) return 'monthly';
+  return currentPlan();
+}
+
+/** What is left of this month's online analyses. Never throws. */
+export async function cloudAnalysisAllowance(): Promise<CloudAllowance> {
+  const plan = await planForCloud();
+  const usage = await cloudUsage();
+  return {
+    plan,
+    total: cloudAllowance(plan),
+    remaining: cloudRemaining(usage, monthKey(), plan),
+  };
+}
+
+/**
+ * Spends one online analysis, returning `false` when the month's are gone.
+ *
+ * Call this only once the request has actually succeeded: a call that never
+ * reached Metis was never charged, and must not cost the user an analysis.
+ */
+export async function claimCloudAnalysis(): Promise<boolean> {
+  const plan = await planForCloud();
+  const next = takeCloudAnalysis(await cloudUsage(), monthKey(), plan);
+  if (!next) return false;
+  await keyValueStore.set(CLOUD_USAGE_KEY, next);
   return true;
 }

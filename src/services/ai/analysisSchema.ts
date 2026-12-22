@@ -1,5 +1,6 @@
 import {
   SCREENSHOT_CATEGORIES,
+  type AnalysisSource,
   type ScreenshotAnalysis,
   type ScreenshotCategory,
   type SuggestedAction,
@@ -133,10 +134,7 @@ function stringArray(value: unknown, limit = 12): string[] {
  * put a half-shaped object into the database — a bad analysis would be visible
  * on Home forever.
  */
-export function normalizeAnalysis(
-  raw: unknown,
-  source: 'mock' | 'vision' | 'datevision'
-): ScreenshotAnalysis {
+export function normalizeAnalysis(raw: unknown, source: AnalysisSource): ScreenshotAnalysis {
   const input = (raw ?? {}) as Record<string, unknown>;
   const entities = (input.entities ?? {}) as Record<string, unknown>;
 

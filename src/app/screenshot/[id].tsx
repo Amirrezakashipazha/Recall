@@ -14,7 +14,7 @@ import { runSuggestedAction } from '@/services/actions';
 import { screenshotRepository } from '@/services/database';
 import { describeDay, resolveAttention } from '@/services/intent';
 import { useLibraryStore } from '@/store/libraryStore';
-import type { Language, ScreenshotRecord } from '@/types';
+import type { DegradedReason, Language, ScreenshotRecord } from '@/types';
 
 export default function ScreenshotDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -92,6 +92,10 @@ export default function ScreenshotDetailScreen() {
           />
         </View>
       )}
+
+      {analysis?.degradedReason ? (
+        <AccuracyNotice reason={analysis.degradedReason} t={t} />
+      ) : null}
 
       {record.summary ? (
         <View className="px-5 pt-6">
@@ -197,6 +201,54 @@ export default function ScreenshotDetailScreen() {
         </Text>
       </View>
     </Screen>
+  );
+}
+
+const DEGRADED_BODY: Record<DegradedReason, string> = {
+  offline: 'screenshotDetail.localOffline',
+  free_plan: 'screenshotDetail.localFreePlan',
+  quota: 'screenshotDetail.localQuota',
+  cloud_failed: 'screenshotDetail.localFailed',
+  cloud_off: 'screenshotDetail.localOff',
+  cloud_unconfigured: 'screenshotDetail.localUnconfigured',
+};
+
+/**
+ * Says plainly that this screenshot got the weaker reading.
+ *
+ * Shown above the summary rather than tucked away at the bottom: a date read on
+ * the phone is the one the user is most likely to act on and most likely to
+ * find wrong, so the warning has to arrive before the date does.
+ */
+function AccuracyNotice({
+  reason,
+  t,
+}: {
+  reason: DegradedReason;
+  t: ReturnType<typeof useTranslation>['t'];
+}) {
+  // Running it again only helps where the online route could actually answer:
+  // a free user would get the same reading back, and should be told why.
+  const hint =
+    reason === 'free_plan'
+      ? 'screenshotDetail.localUpgradeHint'
+      : reason === 'offline' || reason === 'quota' || reason === 'cloud_failed'
+        ? 'screenshotDetail.localRetryHint'
+        : null;
+
+  return (
+    <Card className="mx-5 mt-5 p-4">
+      <Text variant="body" className="font-medium">
+        {t('screenshotDetail.localTitle')}
+      </Text>
+      <Text variant="footnote" tone="secondary" className="mt-1">
+        {t(DEGRADED_BODY[reason])}
+      </Text>
+      <Text variant="footnote" tone="secondary" className="mt-2">
+        {t('screenshotDetail.checkDetails')}
+        {hint ? ` ${t(hint)}` : ''}
+      </Text>
+    </Card>
   );
 }
 

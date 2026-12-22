@@ -2,11 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  CLOUD_ANALYSES_PER_MONTH,
   FREE_REMINDERS_PER_MONTH,
+  cloudAllowance,
+  cloudRemaining,
   isFresh,
   planFromPurchases,
   planWhileOffline,
+  takeCloudAnalysis,
   takeFreeReminder,
+  type CloudUsage,
   type ReminderUsage,
 } from '../plans';
 
@@ -39,4 +44,47 @@ test('free reminders run out, and return the next month', () => {
   assert.equal(takeFreeReminder(usage, '1405-9', 'new'), null);
   assert.equal(takeFreeReminder(usage, '1405-9', 's0')?.ids.length, FREE_REMINDERS_PER_MONTH);
   assert.deepEqual(takeFreeReminder(usage, '1405-10', 'new'), { month: '1405-10', ids: ['new'] });
+});
+
+test('online analysis is a paid feature: the free plan gets none at all', () => {
+  assert.equal(cloudAllowance(null), 0);
+  assert.equal(cloudAllowance('monthly'), 50);
+  assert.equal(cloudAllowance('sixMonths'), 50);
+  // Both paid plans buy the same thing; only the period differs.
+  assert.equal(CLOUD_ANALYSES_PER_MONTH.monthly, CLOUD_ANALYSES_PER_MONTH.sixMonths);
+});
+
+test('a free user can never spend an online analysis', () => {
+  const fresh: CloudUsage = { month: '', used: 0 };
+  assert.equal(cloudRemaining(fresh, '1405-9', null), 0);
+  assert.equal(takeCloudAnalysis(fresh, '1405-9', null), null);
+  // Not even in a new month — there is nothing to reset to.
+  assert.equal(takeCloudAnalysis(fresh, '1405-10', null), null);
+});
+
+test('a subscriber’s online analyses run out and come back the next month', () => {
+  let usage: CloudUsage = { month: '', used: 0 };
+  for (let i = 0; i < 50; i++) {
+    assert.equal(cloudRemaining(usage, '1405-9', 'monthly'), 50 - i);
+    usage = takeCloudAnalysis(usage, '1405-9', 'monthly')!;
+  }
+  assert.equal(cloudRemaining(usage, '1405-9', 'monthly'), 0);
+  assert.equal(takeCloudAnalysis(usage, '1405-9', 'monthly'), null);
+
+  // The next Persian month starts the count again.
+  assert.equal(cloudRemaining(usage, '1405-10', 'monthly'), 50);
+  assert.deepEqual(takeCloudAnalysis(usage, '1405-10', 'monthly'), { month: '1405-10', used: 1 });
+});
+
+test('subscribing mid-month opens the allowance up from nothing', () => {
+  const usage: CloudUsage = { month: '1405-9', used: 0 };
+  assert.equal(takeCloudAnalysis(usage, '1405-9', null), null);
+  assert.equal(cloudRemaining(usage, '1405-9', 'monthly'), 50);
+  assert.deepEqual(takeCloudAnalysis(usage, '1405-9', 'monthly'), { month: '1405-9', used: 1 });
+});
+
+test('a lapsed subscription takes the allowance away without going negative', () => {
+  const usage: CloudUsage = { month: '1405-9', used: 50 };
+  assert.equal(cloudRemaining(usage, '1405-9', null), 0);
+  assert.equal(takeCloudAnalysis(usage, '1405-9', null), null);
 });

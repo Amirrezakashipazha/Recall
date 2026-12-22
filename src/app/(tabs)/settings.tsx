@@ -6,7 +6,10 @@ import { Touchable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { useTheme } from '@/hooks/use-theme';
+import { localizeNumber } from '@/localization/datetime';
 import { LANGUAGES, LANGUAGE_META } from '@/localization/languages';
+import { cloudAnalysisAllowance, type CloudAllowance } from '@/services/billing';
+import { hasCloudAnalysis } from '@/services/config';
 import { resetDatabase } from '@/services/database';
 import {
   isUsablePermission,
@@ -26,6 +29,7 @@ export default function SettingsScreen() {
   const { t, language } = useTranslation();
 
   const [permission, setPermission] = useState<MediaPermissionStatus>('undetermined');
+  const [allowance, setAllowance] = useState<CloudAllowance | null>(null);
 
   const loadPermission = useCallback(async () => {
     setPermission(await mediaPermissions.getStatus());
@@ -34,6 +38,13 @@ export default function SettingsScreen() {
   useEffect(() => {
     void loadPermission();
   }, [loadPermission]);
+
+  useEffect(() => {
+    if (!hasCloudAnalysis) return;
+    // Re-read whenever the switch moves: turning it back on should not show a
+    // count from before the screen was last opened.
+    void cloudAnalysisAllowance().then(setAllowance, () => setAllowance(null));
+  }, [settings.cloudAnalysis]);
 
   const pauseLabel = describePause(settings.pause, language);
 
@@ -158,8 +169,45 @@ export default function SettingsScreen() {
         <Separator className="ms-5" />
         <InfoRow
           label={t('settings.analyzer')}
-          detail={t('settings.analyzerDatevision')}
+          detail={t(
+            hasCloudAnalysis && settings.cloudAnalysis
+              ? 'settings.analyzerOnline'
+              : 'settings.analyzerLocalOnly'
+          )}
         />
+      </Group>
+
+      <SectionHeader title={t('settings.sectionAnalysis')} />
+      <Group>
+        <SwitchRow
+          label={t('settings.cloudAnalysis')}
+          detail={
+            hasCloudAnalysis
+              ? t('settings.cloudAnalysisDetail')
+              : t('settings.cloudAnalysisUnavailable')
+          }
+          value={hasCloudAnalysis && settings.cloudAnalysis}
+          onChange={(value) => settings.update({ cloudAnalysis: value })}
+          disabled={!hasCloudAnalysis}
+        />
+        {hasCloudAnalysis && settings.cloudAnalysis && allowance ? (
+          <>
+            <Separator className="ms-5" />
+            <InfoRow
+              label={t('settings.cloudAnalysis')}
+              detail={
+                allowance.total <= 0
+                  ? t('settings.cloudRemainingFree')
+                  : allowance.remaining > 0
+                    ? t('settings.cloudRemaining', {
+                        remaining: localizeNumber(allowance.remaining, language),
+                        total: localizeNumber(allowance.total, language),
+                      })
+                    : t('settings.cloudRemainingNone')
+              }
+            />
+          </>
+        ) : null}
       </Group>
 
       <SectionHeader title={t('settings.sectionSync')} />
@@ -267,24 +315,29 @@ function SwitchRow({
   detail,
   value,
   onChange,
+  disabled,
 }: {
   label: string;
   detail: string;
   value: boolean;
   onChange: (value: boolean) => void | Promise<void>;
+  disabled?: boolean;
 }) {
   const theme = useTheme();
 
   return (
     <View className="flex-row items-center gap-4 px-5 py-4">
       <View className="flex-1">
-        <Text variant="body">{label}</Text>
+        <Text variant="body" tone={disabled ? 'tertiary' : undefined}>
+          {label}
+        </Text>
         <Text variant="footnote" tone="tertiary" className="mt-1">
           {detail}
         </Text>
       </View>
       <Switch
         value={value}
+        disabled={disabled}
         onValueChange={(next) => void onChange(next)}
         trackColor={{ true: theme.accent, false: theme.hairline }}
       />

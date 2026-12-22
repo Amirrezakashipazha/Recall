@@ -57,3 +57,54 @@ export function takeFreeReminder(
   if (ids.includes(screenshotId)) return { month, ids };
   return ids.length < FREE_REMINDERS_PER_MONTH ? { month, ids: [...ids, screenshotId] } : null;
 }
+
+// ------------------------------------------------- online (Gemini) analyses
+
+/**
+ * Online analyses included each month, by plan.
+ *
+ * Online analysis is the paid feature: free users get none of it and read every
+ * screenshot on the phone instead. That is also what keeps the economics
+ * simple — a user who never pays never costs anything to serve.
+ *
+ * Unlike reminders, this is capped even when `billingAvailable` is false: every
+ * online analysis is paid for in real money whether or not the user could have
+ * bought a plan. Reading on the phone stays unlimited, so having none of these
+ * costs accuracy, never access.
+ */
+export const CLOUD_ANALYSES_PER_MONTH: Record<'free' | PlanId, number> = {
+  free: 0,
+  monthly: 50,
+  sixMonths: 50,
+};
+
+/** How many online analyses this month's plan includes. */
+export function cloudAllowance(plan: PlanId | null): number {
+  return CLOUD_ANALYSES_PER_MONTH[plan ?? 'free'];
+}
+
+export interface CloudUsage {
+  month: string;
+  /** Online analyses already spent this month. */
+  used: number;
+}
+
+export function cloudRemaining(usage: CloudUsage, month: string, plan: PlanId | null): number {
+  const used = usage.month === month ? usage.used : 0;
+  return Math.max(0, cloudAllowance(plan) - used);
+}
+
+/**
+ * Spends one online analysis, or returns `null` when the month's are gone.
+ *
+ * Counted per call rather than per screenshot: analysing the same screenshot
+ * again really does send a second request, and that is really charged.
+ */
+export function takeCloudAnalysis(
+  usage: CloudUsage,
+  month: string,
+  plan: PlanId | null
+): CloudUsage | null {
+  const used = usage.month === month ? usage.used : 0;
+  return used < cloudAllowance(plan) ? { month, used: used + 1 } : null;
+}

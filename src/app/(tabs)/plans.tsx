@@ -7,6 +7,7 @@ import { Text } from '@/components/ui/text';
 import { useTranslation } from '@/hooks/use-i18n';
 import { localizeNumber } from '@/localization/datetime';
 import {
+  CLOUD_ANALYSES_PER_MONTH,
   PRODUCT_IDS,
   billingAvailable,
   buyPlan,
@@ -20,17 +21,24 @@ import {
 const MONTHLY = 69_000;
 const SIX_MONTHS = 349_000;
 
-const FREE_FEATURES = [
-  'detection',
-  'dates',
-  'fiveReminders',
-  'library',
-  'jalali',
-  'privacy',
-] as const;
+/** A feature line, with the numbers it needs read from the plan rules. */
+type Feature = { key: string; params?: Record<string, string | number> };
+
+const FREE_FEATURES: Feature[] = [
+  { key: 'detection' },
+  { key: 'localOnly' },
+  { key: 'fiveReminders' },
+  { key: 'library' },
+  { key: 'jalali' },
+  { key: 'privacy' },
+];
 
 // Only what is built. Never sell a feature before it works.
-const PLUS_FEATURES = ['unlimitedReminders'] as const;
+// Online reading is the headline: it is the one thing free does not get at all.
+const PLUS_FEATURES: Feature[] = [
+  { key: 'onlineIncluded', params: { count: CLOUD_ANALYSES_PER_MONTH.monthly } },
+  { key: 'unlimitedReminders' },
+];
 
 export default function PlansScreen() {
   const { t, language } = useTranslation();
@@ -100,7 +108,7 @@ export default function PlansScreen() {
           </Text>
           <Text variant="headline">{price(0)}</Text>
         </View>
-        <Features keys={FREE_FEATURES} />
+        <Features features={FREE_FEATURES} />
       </Card>
 
       <View className="mx-5 mt-3 flex-row gap-3">
@@ -129,7 +137,7 @@ export default function PlansScreen() {
         <Text variant="footnote" tone="secondary">
           {t('pricing.everythingFree')}
         </Text>
-        <Features keys={PLUS_FEATURES} />
+        <Features features={PLUS_FEATURES} />
       </View>
 
       <Text variant="footnote" tone="tertiary" className="px-5 pt-3">
@@ -188,18 +196,29 @@ function PaidPlan({
   );
 }
 
-function Features({ keys }: { keys: readonly string[] }) {
-  const { t } = useTranslation();
+function Features({ features }: { features: readonly Feature[] }) {
+  const { t, language } = useTranslation();
 
   return (
     <View className="mt-2 gap-1">
-      {keys.map((key) => (
+      {features.map(({ key, params }) => (
         <View key={key} className="flex-row gap-2">
           <Text variant="footnote" tone="accent">
             ✓
           </Text>
           <Text variant="footnote" className="flex-1">
-            {t(`pricing.features.${key}`)}
+            {t(
+              `pricing.features.${key}`,
+              // Counts are written in the reader's own digits, as everywhere else.
+              params
+                ? Object.fromEntries(
+                    Object.entries(params).map(([name, value]) => [
+                      name,
+                      localizeNumber(value, language),
+                    ])
+                  )
+                : undefined
+            )}
           </Text>
         </View>
       ))}

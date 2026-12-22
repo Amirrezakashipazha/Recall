@@ -16,7 +16,9 @@ Asks "Analyse this screenshot?" (can be turned off in Settings)
         ↓
 Privacy pre-check              (on device, before anything is uploaded)
         ↓
-AI analyses it                 (on the phone: Tesseract OCR and date reading)
+AI analyses it                 (online: Gemini via Metis — accurate;
+                                offline or out of allowance: on the phone,
+                                Tesseract OCR and date reading)
         ↓
 Categorised + intent inferred
         ↓
@@ -56,9 +58,12 @@ Metro with `--dev-client`.
 > Metro's resolver and Expo's autolinking walk `node_modules` directly and do
 > not follow pnpm's default symlinked store. Do not remove that line.
 
-There is nothing to configure: screenshots are analysed on the device, and no
-image or recognised text is sent to a server. Analysis needs an Android build
-that includes the native OCR module.
+Recall runs with nothing configured: every screenshot is then read on the
+device, which needs an Android build that includes the native OCR module.
+
+Setting up online analysis (see [Analysis](#analysis) below) adds the accurate
+reading on top of it. Screenshots that pass the privacy check are then uploaded
+to Gemini while the phone is online; everything else still happens on the phone.
 
 ### Proving the zero-input flow
 
@@ -92,7 +97,7 @@ src/
     onboarding/                 5-step first run
   components/                   UI, all styled with NativeWind
   services/
-    ai/                         On-device analyzer
+    ai/                         Both readers, and the choice between them
     database/                   SQLite schema and repositories
     screenshots/                Permissions, monitor, queue, pipeline
     privacy/                    On-device sensitive-content scanner
@@ -147,14 +152,96 @@ mid-analysis when that happened is still queued on the next launch. Failures
 back off (30s → 2m → 8m → 32m) and jobs stranded in `processing` by a process
 kill are automatically requeued.
 
-Nothing is ever lost to a bad network: the screenshot is recorded locally first,
-and analysis is a separate, retryable step.
+Nothing is ever lost to a bad network: the screenshot is recorded locally
+first, and analysis is a separate, retryable step. Losing the network does not
+even delay it — the on-phone reader takes over, and *Run again* on the detail
+screen re-reads the screenshot online once the connection is back.
 
 ### Duplicate protection
 
 Two layers. The platform asset id stops the same screenshot being re-detected;
 a SHA-256 of the compressed image stops the same picture being analysed twice
 under a new id.
+
+---
+
+## Analysis
+
+Two readers, one interface (`services/ai/types.ts`). `analyzeScreenshot()` in
+`services/ai/index.ts` is the only way either of them is reached, and it picks
+between them per screenshot:
+
+| | Online reader | On-phone reader |
+|---|---|---|
+| Model | `gemini-3.5-flash-lite` via [Metis](https://metisai.ir) | DateVision + Tesseract OCR |
+| Reads | Title, summary, category, intent, dates, times, places, people, prices, brands, products, links | Dates and times only |
+| Needs internet | Yes | No |
+| Plans | Paid only | Everyone, free included |
+| Cost per screenshot | $0.0011, metered per plan | None |
+| Leaves the device | Yes, after the privacy check | No |
+
+The online reader wins whenever all four of these hold — a Metis endpoint is
+configured, *Online analysis* is on in Settings, the plan includes analyses that
+are not yet spent, and the phone is online. Otherwise the screenshot is read on
+the phone and the result is tagged with a `degradedReason`, which is what puts
+the **"Read on this phone — may not be accurate"** notice on the detail screen.
+
+### Monthly allowance
+
+| Plan | Online analyses | On-phone reading |
+|---|---|---|
+| Free | **None** | Unlimited |
+| Monthly / 6 months | 50 a month | Unlimited |
+
+**Online reading is the paid feature.** A free user never uploads anything and
+never costs anything to serve — every screenshot is read on the phone, and the
+notice on the detail screen says so and points at Plans. Having none costs
+accuracy, never access.
+
+The count is per Persian calendar month, matching reminders, and is spent only
+once a request has actually come back — a call that never reached Metis was
+never charged, so it must not cost the user an analysis.
+
+`chooseRoute()` checks the allowance *before* the network, so a free user is
+told that online reading needs a plan rather than that they are offline.
+
+One development-only exception, in `planForCloud()`: with no Bazaar key there is
+no way to hold a plan at all, so a `__DEV__` build is treated as `monthly` to
+make the feature testable. A release build gets no such help — without billing
+every user is free, so nothing is uploaded and nothing is charged.
+
+### Setting up online analysis
+
+One environment variable:
+
+```
+EXPO_PUBLIC_METIS_API_KEY=tpsg-...
+```
+
+Requests go straight from the phone to `api.metisai.ir`. Recall runs no server
+of its own, so there is nothing of Recall's to deploy, pay for, or have blocked
+between an Iranian user and Metis. Without the key the app reads every
+screenshot on the phone and uploads nothing.
+
+> **The key is in the APK, and that is a deliberate trade.** `EXPO_PUBLIC_*`
+> values are inlined into the JS bundle at build time, so anyone who unzips a
+> release can read the key and spend your Metis balance. Building it in is what
+> puts it there, not what hides it, and no amount of obfuscation changes that —
+> the app has to send the key, so the app has to contain it.
+>
+> What actually limits the damage:
+>
+> - **A hard spending cap on the Metis account.** This is the real protection.
+>   It turns a leaked key into a bounded loss plus a rotation, instead of an
+>   unbounded bill.
+> - **Watch the usage report.** Volume should track your subscriber count; only
+>   paid plans ever call Metis, so traffic from nowhere is a leak.
+> - **Rotate the key** on each release if usage ever looks wrong.
+>
+> The alternative is a proxy holding the key server-side, which is what
+> `EXPO_PUBLIC_METIS_BASE_URL` would point at. It was considered and dropped:
+> it means running a server, and a foreign-hosted one may be unreachable from
+> Iran — which would break online reading for exactly the users it is for.
 
 ---
 
@@ -178,6 +265,12 @@ Before anything leaves the device, every screenshot goes through
 recovery phrases, card and bank details, identity documents and medical records.
 Anything it flags is stored locally, marked *Kept private*, and never sent for
 analysis — its thumbnail is not even rendered.
+
+That check is what the online reader's safety rests on: it runs in
+`processingPipeline.ts` before the image is compressed, let alone uploaded, and
+clearing it is the only way a screenshot reaches Gemini. Turning *Online
+analysis* off in Settings stops uploads entirely and puts Recall back to reading
+everything on the phone.
 
 **Known limitation, stated plainly:** the shipped scanner is a heuristic that can
 only read file and album names, because there is no on-device text recognition

@@ -87,6 +87,29 @@ export interface ScreenshotEntities {
   urls?: string[];
 }
 
+/** Which analyzer produced a result, so a weaker one is never mistaken for Gemini. */
+export type AnalysisSource = 'mock' | 'vision' | 'datevision' | 'gemini';
+
+/**
+ * Why a screenshot was read on the phone instead of online.
+ *
+ * Present only on a reading that is known to be the weaker one, which is what
+ * the "may not be accurate" notice is driven by. An online reading has none.
+ */
+export type DegradedReason =
+  /** No internet connection when the screenshot was analysed. */
+  | 'offline'
+  /** Online analysis is a paid feature and this user is on the free plan. */
+  | 'free_plan'
+  /** This month's online analyses were already used up. */
+  | 'quota'
+  /** Online analysis was reachable in principle but the request failed. */
+  | 'cloud_failed'
+  /** The user turned online analysis off in Settings. */
+  | 'cloud_off'
+  /** No Metis endpoint is configured in this build. */
+  | 'cloud_unconfigured';
+
 export interface ScreenshotAnalysis {
   title: string;
   summary: string;
@@ -98,7 +121,9 @@ export interface ScreenshotAnalysis {
   tags: string[];
   suggestedActions: SuggestedAction[];
   /** Which analyzer produced this, so a mock result is never mistaken for real. */
-  source?: 'mock' | 'vision' | 'datevision';
+  source?: AnalysisSource;
+  /** Set when this is the on-phone reading standing in for the online one. */
+  degradedReason?: DegradedReason;
 }
 
 // ------------------------------------------------------------------- privacy
@@ -201,6 +226,11 @@ export interface RecallSettings {
   askBeforeAnalysing: boolean;
   notifications: boolean;
   sensitiveContentProtection: boolean;
+  /**
+   * Send screenshots that passed the privacy check to Gemini for the accurate
+   * reading. Off means everything is read on the phone, as it always was.
+   */
+  cloudAnalysis: boolean;
   cloudSync: boolean;
   onboardingCompleted: boolean;
   pause: PauseState | null;

@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 
-import { getAIService } from '@/services/ai';
+import { analyzeScreenshot } from '@/services/ai';
 import { screenshotRepository } from '@/services/database';
 import { resolveAttention } from '@/services/intent';
 import { log } from '@/services/logger';
@@ -90,7 +90,7 @@ export async function analyzeManualUpload(
       privacyReason: privacy.reason ?? null,
     });
 
-    const analysis = await getAIService().analyze(prepared.uri, {
+    const analysis = await analyzeScreenshot(prepared.uri, {
       assetId,
       base64: prepared.base64,
       mimeType: prepared.mimeType,
